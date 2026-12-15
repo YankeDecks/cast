@@ -1,6 +1,6 @@
 # CAST (Clinician Annotated Sketch Tool): roadmap
 
-State: v0.2.0, Dec 15 2026. Hub built. Foot orthotic (plantar) is the first device tool. AFO and KAFO tiles show as Coming. Landmark and preset placement needs a clinician's review.
+State: v0.2.1, Dec 15 2026. Hub built. Foot orthotic (plantar) is the first device tool. AFO and KAFO tiles show as Coming. Landmark and preset placement needs a clinician's review.
 
 ## What it is
 
@@ -54,6 +54,12 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
   - Help and Export close on a tap outside; Help has a second Close at the bottom. Welcome does not auto-open when storage is blocked.
   - Sheet text is wrapped by measured width, so capitals stay in their column. An amount of 0 counts as missing.
 
+## Shipped in v0.2.1 (Dec 15 2026)
+- Foot control group (from Michael's review): Pronation control (arch support plus heel ring, medial) and Supination control (heel ring). Mild, Moderate or Strong, or mm. Export warns if one foot has both.
+- Every mark turns: round turn handle above the selection, Turn left and Turn right 15 degree buttons, [ and ] keys. Works on drawn shapes. Resize follows the turn. Reset size and turn puts a mark back.
+- Updates always ask (Mot's rule): CAST checks on open, on return to the tab, every 10 minutes and when back online, and shows a Refresh now bar. It never reloads by itself. Tapping the badge still checks right away.
+- What's new bar after an update lists everything since that device last opened CAST. New marks and tools carry a NEW tag. Keep WHATSNEW in both pages and FEATURES in the hub current with every release.
+
 ## Shipped in v0.2.0 (Dec 15 2026)
 - Name: CAST, Clinician Annotated Sketch Tool. Repo: cast.
 - Hub at index.html: the name opens into its words once per visit, clinician initials field, device tiles grouped by body area, "Sheet in progress" line, AFO and KAFO marked Coming.
@@ -104,6 +110,8 @@ Added Dec 15 2026:
 
 ## Version bump checklist
 
-1. meta name="build" and meta name="build-date" in index.html
-2. The badge text in the HTML (it is also rewritten on load from the meta tags)
-3. CACHE in sw.js
+1. meta name="build" and meta name="build-date" in index.html AND fo.html (and any new device page)
+2. The badge text in each page (it is also rewritten on load from the meta tags)
+3. CACHE in sw.js, and add any new page to FILES
+4. WHATSNEW in every page: add a line for each change a clinician will notice
+5. FEATURES in index.html: set the tool's version when it gains something, so the hub tile shows NEW MARKS; a new device tile gets data-added set to its first version

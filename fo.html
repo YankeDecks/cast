@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="0.2.0">
+<meta name="build" content="0.2.1">
 <meta name="build-date" content="Dec 15 2026">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a1718">
@@ -32,7 +32,8 @@ h2:first-child{margin-top:0}
 .top h1{font-size:clamp(12px,2.2vw,15px)}
 .top .sp{flex:1}
 .devtag{font-size:12px;font-weight:700;color:var(--ink);background:var(--green);border-radius:4px;padding:2px 8px}
-a.btn{text-decoration:none;display:inline-flex;align-items:center}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;color:#f3f3f1}
+a.btn:visited{color:#f3f3f1}
 .badge{background:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;min-height:34px;font-size:12px;color:var(--dim);cursor:pointer}
 .badge:hover{border-color:var(--green);color:var(--text)}
 .btn{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;cursor:pointer;min-height:38px}
@@ -43,6 +44,17 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .btn.on{background:var(--green);color:var(--ink);border-color:var(--green);font-weight:700}
 .btn.danger:hover{border-color:var(--bad);color:var(--bad)}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+.newsbar{background:#000000;border-bottom:2px solid var(--green);color:#f3f3f1;padding:10px 14px;display:flex;gap:8px 14px;align-items:flex-start;flex-wrap:wrap;font-size:14px}
+.newsbar[hidden]{display:none}
+.newsbar .nb-t{flex:1 1 260px;min-width:0}
+.newsbar b{color:var(--green)}
+.newsbar ul{margin:4px 0 0;padding-left:18px}
+.newsbar li{margin:2px 0}
+.newsbar .nb-b{display:flex;gap:8px;flex-wrap:wrap}
+.psub{display:block;font-size:11px;font-weight:400;color:var(--dim);line-height:1.2}
+.newtag[hidden]{display:none}
+.newtag{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;letter-spacing:.04em;background:var(--green);color:#231f20;border-radius:3px;padding:1px 5px;vertical-align:middle}
 .banner{background:var(--warn);color:#1a1718;padding:8px 12px;font-weight:600;display:none}
 .banner.show{display:block}
 main{flex:1;min-height:0;display:grid;grid-template-columns:290px minmax(0,1fr) 310px}
@@ -73,6 +85,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 #sheet .mk{cursor:move}
 #sheet .hd{cursor:nwse-resize}
 #sheet .hdl{cursor:nesw-resize}
+#sheet .hr{cursor:grab}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pbtn{text-align:left;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:7px 8px;cursor:pointer;min-height:40px;
   display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.15}
@@ -193,6 +206,8 @@ body[data-mode=adjust] .top{border-bottom-color:var(--warn)}
 </style>
 </head>
 <body>
+<div class="newsbar" id="newsbar" role="status" hidden><div class="nb-t"><b id="news-h">Updated.</b><ul id="news-list"></ul></div><div class="nb-b"><button class="btn sm" id="news-ok" type="button">Got it</button></div></div>
+<div class="newsbar" id="updbar" role="status" hidden><div class="nb-t"><b id="upd-t">A new version is ready.</b></div><div class="nb-b"><button class="btn sm" id="upd-go" type="button">Refresh now</button><button class="btn sm" id="upd-later" type="button">Later</button></div></div>
 <div class="banner" id="banner"></div>
 <header class="top">
   <span id="logoslot"><span class="wm">YANKE BIONICS</span></span>
@@ -201,7 +216,7 @@ body[data-mode=adjust] .top{border-bottom-color:var(--warn)}
   <span class="sp"></span>
   <a class="btn sm" id="hubbtn" href="./">All devices</a>
   <button class="btn sm" id="helpbtn" type="button">Help</button>
-  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.2.0 · Dec 15 2026</button>
+  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.2.1 · Dec 15 2026</button>
 </header>
 <section class="coach" id="coach" hidden aria-label="Walkthrough">
   <div class="coach-req" id="coach-req"><b>Sample request (made up)</b>
@@ -329,6 +344,8 @@ body[data-mode=adjust] .top{border-bottom-color:var(--warn)}
   </details>
   <details><summary>Posts</summary>
     <p>Add a Post, then choose the part of the foot (forefoot, midfoot, hindfoot or full foot) and the side (medial or lateral).</p>
+    <p>Turn a mark with the round handle above it, or with Turn left and Turn right in Edit mark. Drag the square corner handle to resize. Both work on drawn shapes too. Reset size and turn puts a mark back.</p>
+    <p>Foot control sets the shell for a foot that rolls in or out. Pronation control adds arch support plus a heel ring. Supination control adds a heel ring. Pick Mild, Moderate or Strong, or switch the amount to mm. Mirror copies it to the other foot.</p>
     <p>Type the height in mm, inches or degrees, whichever you think in. The other boxes fill in. Degrees can only be turned into mm and inches when you also give the post width. The sheet prints the number you typed first.</p>
   </details>
   <details><summary>Drawing your own shape</summary>
@@ -364,7 +381,8 @@ body[data-mode=adjust] .top{border-bottom-color:var(--warn)}
   <details><summary>Views, installing and updates</summary>
     <p>The View button switches between one foot, both feet and the full sheet. One foot is the easiest on a phone.</p>
     <p>You can add this page to your home screen or install it from the browser menu, and it will open without a connection after that.</p>
-    <p>The version number at the top right checks for a newer version when you tap it.</p>
+    <p>CAST checks for a newer version when it opens, when you come back to it, and every 10 minutes. When there is one, a black bar asks you to refresh. Refresh now brings it in and your sheet comes with you. Later hides the bar until the next check. After an update a black bar lists what is new, and new marks carry a NEW tag.</p>
+    <p>The version number at the top right checks right away when you tap it.</p>
   </details>
   <details><summary>If something is not working</summary>
     <ul>
@@ -442,6 +460,9 @@ function half(poly, side, mid){
 var FF_BAND = [[-10,90],[270,90],[270,236],[180,226],[110,232],[60,248],[-10,262]];
 var HEEL_BOX = [[-10,410],[270,410],[270,570],[-10,570]];
 var FF_BOX = [[-10,90],[270,90],[270,250],[-10,268]];
+/* foot control shells: a heel ring, and a heel ring that runs up the medial arch. Simple U shapes, clipped to the sole. */
+var HEEL_RING = [[-10,410],[-10,600],[280,600],[280,410],[185,410],[186,440],[186,480],[181,505],[170,522],[152,533],[134,536],[116,533],[98,522],[88,505],[84,480],[83,440],[82,410]];
+var ARCH_RING = [[-10,410],[-10,600],[300,600],[300,220],[228,220],[208,240],[196,260],[185,280],[176,300],[170,320],[168,340],[170,360],[176,380],[182,400],[185,410],[186,440],[186,480],[181,505],[170,522],[152,533],[134,536],[116,533],[98,522],[88,505],[84,480],[83,440],[82,410]];
 var PRESETS = [
   {k:'metrel',  grp:'Reliefs',   label:'Metatarsal relief', act:'relief', unit:'mm', val:'5', digits:[2], dword:'met', geom:function(m){return {ell:ellsFrom(MH,m.digits)};}},
   {k:'toerel',  grp:'Reliefs',   label:'Toe relief',        act:'relief', unit:'mm', val:'3', digits:[1], dword:'toe', geom:function(m){return {ell:ellsFrom(TOEPAD,m.digits)};}},
@@ -456,7 +477,9 @@ var PRESETS = [
   {k:'post',    grp:'Posting and elevation', label:'Post', act:'build', unit:'mm', val:'', side:'medial', region:'hf', geom:function(m){ var r = POST_REGIONS[m.region] || POST_REGIONS.hf; return {poly:half([[-10,r.y0],[270,r.y0],[270,r.y1],[-10,r.y1]], m.side, r.mid),clip:true,body:true}; }},
   {k:'heelel',  grp:'Posting and elevation', label:'Heel elevation', act:'build', unit:'in', val:'1/4', geom:function(){return {poly:HEEL_BOX,clip:true,body:true};}},
   {k:'ffel',    grp:'Posting and elevation', label:'Forefoot elevation', act:'build', unit:'in', val:'1/8', geom:function(){return {poly:FF_BOX,clip:true,body:true};}},
-  {k:'poron',   grp:'Posting and elevation', label:'Poron forefoot pad', act:'build', unit:'in', val:'1/8', geom:function(){return {poly:FF_BOX,clip:true,body:true};}}
+  {k:'poron',   grp:'Posting and elevation', label:'Poron forefoot pad', act:'build', unit:'in', val:'1/8', geom:function(){return {poly:FF_BOX,clip:true,body:true};}},
+  {k:'pron',    grp:'Foot control', label:'Pronation control', sub:'arch support + heel ring', added:'0.2.1', act:'build', unit:'level', val:'Moderate', geom:function(){return {poly:ARCH_RING,clip:true,body:true};}},
+  {k:'sup',     grp:'Foot control', label:'Supination control', sub:'heel ring', added:'0.2.1', act:'build', unit:'level', val:'Moderate', geom:function(){return {poly:HEEL_RING,clip:true,body:true};}}
 ];
 /* a post is medial or lateral, in one region of the foot */
 var POST_REGIONS = {
@@ -552,7 +575,7 @@ function cleanMark(m){
   if(p && p.digits){ c.digits = Array.isArray(m.digits) ? m.digits.filter(function(d){return d>=1&&d<=5&&d===Math.floor(d);}).filter(function(d,i,a){return a.indexOf(d)===i;}).sort() : p.digits.slice(); if(!c.digits.length) c.digits = p.digits.slice(); }
   if(p && p.side){ c.side = m.side === 'lateral' ? 'lateral' : 'medial'; }
   var x = m.xf || {};
-  c.xf = { tx:num(x.tx,0,-300,300), ty:num(x.ty,0,-650,650), sx:num(x.sx,1,0.15,6), sy:num(x.sy,1,0.15,6) };
+  c.xf = { tx:num(x.tx,0,-300,300), ty:num(x.ty,0,-650,650), sx:num(x.sx,1,0.15,6), sy:num(x.sy,1,0.15,6), rot:num(x.rot,0,-180,180) };
   return c;
 }
 
@@ -571,13 +594,21 @@ function bboxOf(g){
 }
 function applyXf(m){
   var g = baseGeom(m), b = bboxOf(g), x = m.xf;
-  function tp(px,py){ return [b.cx + (px-b.cx)*x.sx + x.tx, b.cy + (py-b.cy)*x.sy + x.ty]; }
-  var out = {clip:!!g.clip, smooth:!!g.smooth, body:!!g.body, base:b};
-  if(g.ell) out.ell = g.ell.map(function(e){ var c = tp(e.cx,e.cy); return {cx:c[0],cy:c[1],rx:e.rx*x.sx,ry:e.ry*x.sy}; });
+  var rot = x.rot || 0, ccx = b.cx + x.tx, ccy = b.cy + x.ty, ca = Math.cos(rot*Math.PI/180), sa = Math.sin(rot*Math.PI/180);
+  /* scale about the mark's own centre, move, then turn about that centre */
+  function sp(px,py){ return [b.cx + (px-b.cx)*x.sx + x.tx, b.cy + (py-b.cy)*x.sy + x.ty]; }
+  function rt(p){ if(!rot) return p; var dx = p[0]-ccx, dy = p[1]-ccy; return [ccx + dx*ca - dy*sa, ccy + dx*sa + dy*ca]; }
+  function tp(px,py){ return rt(sp(px,py)); }
+  var out = {clip:!!g.clip, smooth:!!g.smooth, body:!!g.body, base:b, rot:rot, c:[ccx,ccy]};
+  if(g.ell) out.ell = g.ell.map(function(e){ var c = tp(e.cx,e.cy); return {cx:c[0],cy:c[1],rx:e.rx*x.sx,ry:e.ry*x.sy,rot:rot}; });
   if(g.poly) out.poly = g.poly.map(function(p){ return tp(p[0],p[1]); });
-  var c0 = tp(b.x0,b.y0), c1 = tp(b.x1,b.y1);
-  out.box = {x0:c0[0],y0:c0[1],x1:c1[0],y1:c1[1],cx:(c0[0]+c1[0])/2,cy:(c0[1]+c1[1])/2};
-  return out;
+  var s0 = sp(b.x0,b.y0), s1 = sp(b.x1,b.y1);
+  out.frame = {x0:s0[0],y0:s0[1],x1:s1[0],y1:s1[1]};   /* unturned box; drawn turned for the selection */
+  var cs = [tp(b.x0,b.y0), tp(b.x1,b.y0), tp(b.x1,b.y1), tp(b.x0,b.y1)];
+  var xs = cs.map(function(p){return p[0];}), ys = cs.map(function(p){return p[1];});
+  var bx0 = Math.min.apply(null,xs), bx1 = Math.max.apply(null,xs), by0 = Math.min.apply(null,ys), by1 = Math.max.apply(null,ys);
+  out.box = rot ? {x0:bx0,y0:by0,x1:bx1,y1:by1,cx:(bx0+bx1)/2,cy:(by0+by1)/2} : {x0:s0[0],y0:s0[1],x1:s1[0],y1:s1[1],cx:(s0[0]+s1[0])/2,cy:(s0[1]+s1[1])/2};
+  out.rp = rt; return out;
 }
 function r1(n){ return Math.round(n*10)/10; }
 function smoothPath(pts){
@@ -671,6 +702,7 @@ function legendText(m){
     if(m.k === 'free') s += ': ' + (m.act === 'build' ? 'build up' : 'relief') + (a ? ', ' + a : '');
     else if(m.k === 'prob') s += (m.prob ? ': ' + m.prob.toLowerCase() : '');
     else if(a) s += ': ' + a;
+    var pp = m.k === 'pron' || m.k === 'sup' ? preset(m.k) : null; if(pp) s = s.replace(pp.label, pp.label + ' (' + pp.sub + ')');
   }
   if(m.note) s += '. Note: ' + m.note;
   return s;
@@ -768,7 +800,7 @@ function markNode(foot, m, tag){
   else if(st === 'add'){ base.fill = 'url(#pat-add)'; base['stroke-width'] = '2.2'; }
   else { base.fill = '#ffffff'; base['fill-opacity'] = '0.35'; base['stroke-width'] = '3.2'; base['stroke-dasharray'] = '7 5'; }
   var kids = [];
-  (g.ell||[]).forEach(function(e){ kids.push(E('ellipse', Object.assign({cx:r1(e.cx),cy:r1(e.cy),rx:r1(Math.max(2,e.rx)),ry:r1(Math.max(2,e.ry))}, base))); });
+  (g.ell||[]).forEach(function(e){ kids.push(E('ellipse', Object.assign({cx:r1(e.cx),cy:r1(e.cy),rx:r1(Math.max(2,e.rx)),ry:r1(Math.max(2,e.ry)),transform: e.rot ? 'rotate(' + r1(e.rot) + ' ' + r1(e.cx) + ' ' + r1(e.cy) + ')' : null}, base))); });
   if(g.poly) kids.push(E('path', Object.assign({d: g.smooth ? smoothPath(g.poly) : polyPath(g.poly)}, base)));
   var node = E('g', {'clip-path': g.clip ? (g.body ? 'url(#clip-body)' : 'url(#clip-foot)') : null}, kids);
   var age = fxAge(m.id);
@@ -778,11 +810,19 @@ function markNode(foot, m, tag){
   });
   var wrapG = E('g', {}, [node]);
   if(sel){
-    var b = g.box, pad = 5;
-    wrapG.appendChild(E('rect', {'data-ui':'1', x:r1(Math.min(b.x0,b.x1)-pad), y:r1(Math.min(b.y0,b.y1)-pad), width:r1(Math.abs(b.x1-b.x0)+pad*2), height:r1(Math.abs(b.y1-b.y0)+pad*2),
+    var b = g.frame, pad = 5, turn = g.rot ? 'rotate(' + r1(g.rot) + ' ' + r1(g.c[0]) + ' ' + r1(g.c[1]) + ')' : null;
+    var fx0 = Math.min(b.x0,b.x1)-pad, fy0 = Math.min(b.y0,b.y1)-pad, fx1 = Math.max(b.x0,b.x1)+pad;
+    var sel = E('g', {'data-ui':'1', transform:turn});
+    sel.appendChild(E('rect', {x:r1(fx0), y:r1(fy0), width:r1(Math.abs(b.x1-b.x0)+pad*2), height:r1(Math.abs(b.y1-b.y0)+pad*2),
       fill:'none', stroke:'#1f7ae0', 'stroke-width':'1.6', 'stroke-dasharray':'5 4', 'pointer-events':'none'}));
-    wrapG.appendChild(E('circle', {'data-ui':'1', 'data-handle':m.id, 'class': foot === 'L' ? 'hd hdl' : 'hd', cx:r1(b.x1+pad), cy:r1(b.y1+pad), r:22, fill:'#ffffff', 'fill-opacity':'0'}));
-    wrapG.appendChild(E('rect', {'data-ui':'1', 'data-handle':m.id, 'class': foot === 'L' ? 'hd hdl' : 'hd', x:r1(b.x1+pad-8), y:r1(b.y1+pad-8), width:16, height:16, rx:3, fill:'#1f7ae0', stroke:'#ffffff', 'stroke-width':'2'}));
+    /* turn handle: a stalk up from the top edge */
+    var tx = (fx0 + fx1) / 2, ty = fy0 - 30;
+    sel.appendChild(E('line', {x1:r1(tx), y1:r1(fy0), x2:r1(tx), y2:r1(ty+8), stroke:'#1f7ae0', 'stroke-width':'1.6', 'pointer-events':'none'}));
+    sel.appendChild(E('circle', {'data-rotate':m.id, 'class':'hr', cx:r1(tx), cy:r1(ty), r:26, fill:'#ffffff', 'fill-opacity':'0'}));
+    sel.appendChild(E('circle', {'data-rotate':m.id, 'class':'hr', cx:r1(tx), cy:r1(ty), r:8, fill:'#ffffff', stroke:'#1f7ae0', 'stroke-width':'2.6'}));
+    sel.appendChild(E('circle', {'data-handle':m.id, 'class': foot === 'L' ? 'hd hdl' : 'hd', cx:r1(b.x1+pad), cy:r1(b.y1+pad), r:22, fill:'#ffffff', 'fill-opacity':'0'}));
+    sel.appendChild(E('rect', {'data-handle':m.id, 'class': foot === 'L' ? 'hd hdl' : 'hd', x:r1(b.x1+pad-8), y:r1(b.y1+pad-8), width:16, height:16, rx:3, fill:'#1f7ae0', stroke:'#ffffff', 'stroke-width':'2'}));
+    wrapG.appendChild(sel);
   }
   return wrapG;
 }
@@ -1005,7 +1045,7 @@ function render(){
     grp.appendChild(footArt(foot));
     if(inUse){
       /* wide region marks go underneath so smaller marks on top of them stay easy to grab */
-      var wide = function(m){ return ['post','heelel','ffel','poron'].indexOf(m.k) >= 0; };
+      var wide = function(m){ return ['post','heelel','ffel','poron','pron','sup'].indexOf(m.k) >= 0; };
       S.feet[foot].filter(wide).forEach(function(m){ grp.appendChild(markNode(foot, m)); });
       S.feet[foot].filter(function(m){ return !wide(m); }).forEach(function(m){ grp.appendChild(markNode(foot, m)); });
     }
@@ -1024,7 +1064,9 @@ function render(){
   if(sm && (S.side === 'B' || S.side === UI.sel.foot) && !(UI.view === 'foot' && UI.sel.foot !== UI.foot)){
     var sb = applyXf(sm).box, top = Math.min(sb.y0, sb.y1), tag = UI.sel.foot + (S.feet[UI.sel.foot].indexOf(sm) + 1), ct = chipText(sm);
     var label = tag + (ct ? '  ' + ct : ''), cw = Math.max(34, label.length * 6.4 + 16);
-    var cp = toSheet(UI.sel.foot, Math.min(Math.max(sb.cx, 30), 230), top), cy = cp[1] - 30 < 156 ? toSheet(UI.sel.foot, 0, Math.max(sb.y0, sb.y1))[1] + 12 : cp[1] - 30;
+    var cp = toSheet(UI.sel.foot, Math.min(Math.max(sb.cx, 30), 230), top), below = toSheet(UI.sel.foot, 0, Math.max(sb.y0, sb.y1))[1] + 12;
+    /* below the mark, clear of the turn handle above it; above the handle only when there is no room below */
+    var cy = below + 20 <= 176 + FOOT_H * FY + 30 ? below : Math.max(cp[1] - 70, 150);
     sheet.appendChild(E('g', {'data-ui':'1', 'pointer-events':'none'}, [
       E('rect', {x:r1(cp[0] - cw/2), y:r1(cy), width:r1(cw), height:20, rx:10, fill:'#1f7ae0'}),
       T(cp[0], cy + 14, label, 11, {fill:'#ffffff', anchor:'middle', bold:true})]));
@@ -1081,6 +1123,8 @@ function renderPalette(){
         focus:function(){ if(pb.matches(':focus-visible')) setGhost(p.k); },
         blur:function(){ setGhost(null); }}}, [H('span', {text:p.label})]);
       pb.insertBefore(miniFoot(p), pb.firstChild);
+      if(p.sub) pb.lastChild.appendChild(H('small', {'class':'psub', text:p.sub}));
+      if(p.added && FO_SEEN_AT_LOAD && cmpV(p.added, FO_SEEN_AT_LOAD) > 0) pb.lastChild.appendChild(H('span', {'class':'newtag', text:'NEW'}));
       grid.appendChild(pb);
     });
     root.appendChild(grid);
@@ -1189,7 +1233,9 @@ function renderEditor(){
   root.appendChild(nt);
   root.appendChild(H('div', {'class':'row', style:'margin-top:10px'}, [
     H('button', {type:'button', 'class':'btn sm', text:'Copy to other foot', on:{click:copySelToOther}}),
-    H('button', {type:'button', 'class':'btn sm', text:'Reset size', on:{click:function(){ m.xf.sx = 1; m.xf.sy = 1; commit(); }}}),
+    H('button', {type:'button', 'class':'btn sm', id:'turnl', text:'Turn left 15°', on:{click:function(){ turnSel(-15); }}}),
+    H('button', {type:'button', 'class':'btn sm', id:'turnr', text:'Turn right 15°', on:{click:function(){ turnSel(15); }}}),
+    H('button', {type:'button', 'class':'btn sm', text:'Reset size and turn', on:{click:function(){ m.xf.sx = 1; m.xf.sy = 1; m.xf.rot = 0; commit(); }}}),
     H('button', {type:'button', 'class':'btn sm danger', id:'delmark', text:'Delete', on:{click:deleteSel}})
   ]));
 }
@@ -1289,6 +1335,11 @@ function typed(key){
   if(UI.typing !== key){ undoStack.push(lastSnap); if(undoStack.length > 80) undoStack.shift(); redoStack.length = 0; UI.typing = key; }
   lastSnap = now; saveDraft(); COACH.typedAt = Date.now();
   render(); syncChrome(); coachSync();
+}
+function turnSel(d){
+  /* on the left foot the art is mirrored, so a turn to the right on screen is a turn the other way in its own frame */
+  var m = selMark(); if(!m) return; if(UI.sel.foot === 'L') d = -d;
+  var r = (m.xf.rot || 0) + d; if(r > 180) r -= 360; if(r <= -180) r += 360; m.xf.rot = r; commit();
 }
 function clampXf(m){
   var b = bboxOf(baseGeom(m));
@@ -1410,7 +1461,12 @@ sheet.addEventListener('pointerdown', function(ev){
   if(UI.tool === 'draw'){
     UI.foot = foot; UI.sel = null; UI.stroke = {foot:foot, pts:[[Math.min(256,Math.max(4,pt[0])), Math.min(556,Math.max(4,pt[1]))]]}; UI.drag = {type:'draw', foot:foot}; render(); return;
   }
-  var hid = t.getAttribute('data-handle'), mid = t.getAttribute('data-mark');
+  var hid = t.getAttribute('data-handle'), mid = t.getAttribute('data-mark'), rid = t.getAttribute('data-rotate');
+  if(rid){
+    var rm = findMark(foot, Number(rid)); if(!rm) return;
+    var rb = bboxOf(baseGeom(rm));
+    UI.drag = {type:'rotate', foot:foot, m:rm, base:rb, rot0:rm.xf.rot || 0, a0:Math.atan2(pt[1] - (rb.cy + rm.xf.ty), pt[0] - (rb.cx + rm.xf.tx)) * 180 / Math.PI, moved:false}; return;
+  }
   if(hid){
     var hm = findMark(foot, Number(hid)); if(!hm) return;
     UI.drag = {type:'resize', foot:foot, m:hm, base:bboxOf(baseGeom(hm)), moved:false}; return;
@@ -1439,9 +1495,20 @@ sheet.addEventListener('pointermove', function(ev){
   } else if(d.type === 'resize'){
     d.moved = true;
     var hw = Math.max(4, d.base.x1 - d.base.cx), hh = Math.max(4, d.base.y1 - d.base.cy);
-    d.m.xf.sx = Math.min(6, Math.max(0.15, (pt[0] - 5 - d.base.cx - d.m.xf.tx) / hw));
-    d.m.xf.sy = Math.min(6, Math.max(0.15, (pt[1] - 5 - d.base.cy - d.m.xf.ty) / hh));
+    /* read the pointer in the mark's own, unturned frame */
+    var ccx = d.base.cx + d.m.xf.tx, ccy = d.base.cy + d.m.xf.ty, a = -(d.m.xf.rot || 0) * Math.PI / 180;
+    var px = pt[0] - ccx, py = pt[1] - ccy, lx = px*Math.cos(a) - py*Math.sin(a), ly = px*Math.sin(a) + py*Math.cos(a);
+    d.m.xf.sx = Math.min(6, Math.max(0.15, (lx - 5) / hw));
+    d.m.xf.sy = Math.min(6, Math.max(0.15, (ly - 5) / hh));
     render();
+  } else if(d.type === 'rotate'){
+    var rcx = d.base.cx + d.m.xf.tx, rcy = d.base.cy + d.m.xf.ty;
+    var delta = Math.atan2(pt[1] - rcy, pt[0] - rcx) * 180 / Math.PI - d.a0;
+    while(delta > 180) delta -= 360; while(delta <= -180) delta += 360;
+    if(!d.moved && Math.abs(delta) < 3) return;   /* a tap on the handle does not turn the mark */
+    d.moved = true;
+    var deg = Math.round((d.rot0 + delta) / 5) * 5; if(deg > 180) deg -= 360; if(deg <= -180) deg += 360;
+    d.m.xf.rot = deg; render();
   }
 });
 function endDrag(ev){
@@ -1475,6 +1542,7 @@ document.addEventListener('keydown', function(ev){
   if(ev.key === 'Delete' || ev.key === 'Backspace'){ ev.preventDefault(); deleteSel(); return; }
   var step = ev.shiftKey ? 10 : 2, dir = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[ev.key];
   if(dir){ ev.preventDefault(); var sx = UI.sel.foot === 'L' ? -1 : 1; m.xf.tx += dir[0]*step*sx; m.xf.ty += dir[1]*step; clampXf(m); commit(); }
+  if(ev.key === '[' || ev.key === ']'){ ev.preventDefault(); turnSel(ev.key === ']' ? 15 : -15); }
 });
 
 /* ---------- export ---------- */
@@ -1560,6 +1628,7 @@ function exportProblems(){
   ['R','L'].forEach(function(f){ if(S.side === 'B' || S.side === f) S.feet[f].forEach(function(m){ if(isPost(m) && m.unit === 'deg' && (m.val || '').trim() && !isFinite(postValues(m).w)) degNoW++; }); });
   if(degNoW) p.push({text: degNoW + (degNoW === 1 ? ' post is' : ' posts are') + ' in degrees with no post width, so the sheet cannot show mm or inches for it.'});
   if(nofix) p.push({text: nofix + (nofix === 1 ? ' mark has' : ' marks have') + ' no fix chosen.'});
+  ['R','L'].forEach(function(f){ if((S.side === 'B' || S.side === f) && S.feet[f].some(function(m){ return m.k === 'pron'; }) && S.feet[f].some(function(m){ return m.k === 'sup'; })) p.push({text:'The ' + (f === 'R' ? 'right' : 'left') + ' foot has both pronation and supination control. Check that is what you want.'}); });
   sheetString();   /* draws the full sheet once, which measures the legend */
   if(LEG.cut) p.push({block:true, text:'There is more here than one sheet can hold. Shorten the notes, remove a few marks, or export one foot per sheet.'});
   var hidden = S.side === 'R' ? S.feet.L.length : (S.side === 'L' ? S.feet.R.length : 0);
@@ -1827,17 +1896,70 @@ function goToBuild(b){
 badge.addEventListener('click', function(){
   toast('Version ' + BUILD + ' (' + BUILD_DATE + '). Checking for an update.');
   fetchDeployedBuild().then(function(b){
-    if(b && b !== BUILD){ toast('Version ' + b + ' is available. Updating now.'); setTimeout(function(){ goToBuild(b); }, 900); }
+    if(b && cmpV(b, BUILD) > 0){ toast('Version ' + b + ' is available. Updating now.'); setTimeout(function(){ goToBuild(b); }, 900); }
     else toast('You have the newest version (' + BUILD + ').');
   }).catch(function(){ toast('Could not check for an update. No connection.'); });
 });
 (function buster(){
   if(location.protocol !== 'https:' && location.protocol !== 'http:') return;
   fetchDeployedBuild().then(function(b){
-    if(b && b !== BUILD && SS.get('lom.bust') !== b){ SS.set('lom.bust', b); goToBuild(b); }
+    if(b && cmpV(b, BUILD) > 0) autoCheck();   /* ask, never reload on its own */
   }).catch(function(){});
 })();
 if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+
+/* ---------- what's new and staying current ---------- */
+var WHATSNEW = [
+  {v:'0.2.1', items:['Foot orthotic: new Foot control marks. Pronation control (arch support plus heel ring) and Supination control (heel ring).',
+                     'Foot orthotic: turn any mark, drawn shapes included, with the round handle above it or the Turn buttons.',
+                     'CAST checks for a newer version and asks you to refresh when there is one. This list shows what changed.']},
+  {v:'0.2.0', items:['The CAST hub. Pick a device, and every sheet carries your clinician initials.']}
+];
+var K_SEENBUILD = 'cast.seenbuild';
+function cmpV(a, b){
+  a = String(a || '0').split('.').map(Number); b = String(b || '0').split('.').map(Number);
+  for(var i = 0; i < 3; i++){ var d = (a[i] || 0) - (b[i] || 0); if(d) return d; }
+  return 0;
+}
+var SEEN_AT_LOAD = LS.get(K_SEENBUILD);
+/* NEW tags on marks follow this tool's own record, so opening the hub first does not clear them */
+var FO_SEEN_AT_LOAD = LS.get('cast.fo.seenmarks') || SEEN_AT_LOAD;
+LS.set('cast.fo.seenmarks', BUILD);
+function showNews(){
+  var bar = document.getElementById('newsbar'); if(!bar) return;
+  if(SEEN_AT_LOAD && cmpV(BUILD, SEEN_AT_LOAD) > 0){
+    var items = []; WHATSNEW.forEach(function(w){ if(cmpV(w.v, SEEN_AT_LOAD) > 0) items = items.concat(w.items); });
+    if(items.length){
+      document.getElementById('news-h').textContent = 'Updated to v' + BUILD + '. New since you last opened CAST:';
+      var ul = document.getElementById('news-list'); ul.textContent = '';
+      items.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      bar.hidden = false;
+    }
+  }
+  LS.set(K_SEENBUILD, cmpV(BUILD, SEEN_AT_LOAD) > 0 || !SEEN_AT_LOAD ? BUILD : SEEN_AT_LOAD);
+}
+var PENDING = null;
+function autoCheck(){
+  if(location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  fetchDeployedBuild().then(function(b){
+    if(!b || cmpV(b, BUILD) <= 0) return;
+    /* never reload on its own: always ask */
+    PENDING = b;
+    document.getElementById('upd-t').textContent = 'A newer CAST is out (v' + b + '). Refresh to bring in what is new.' + (UPD_NOTE ? ' ' + UPD_NOTE : '');
+    document.getElementById('updbar').hidden = false;
+  }).catch(function(){});
+}
+setInterval(autoCheck, 10 * 60 * 1000);
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible') autoCheck();
+});
+window.addEventListener('online', autoCheck);
+var UPD_NOTE = 'Your sheet comes with you.';
+
+document.getElementById('news-ok').addEventListener('click', function(){ document.getElementById('newsbar').hidden = true; });
+document.getElementById('upd-go').addEventListener('click', function(){ if(PENDING) goToBuild(PENDING); });
+document.getElementById('upd-later').addEventListener('click', function(){ document.getElementById('updbar').hidden = true; });
+showNews();
 
 /* ---------- boot ---------- */
 (function boot(){
