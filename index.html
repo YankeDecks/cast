@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="build" content="0.2.0">
+<meta name="build-date" content="Dec 15 2026">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a1718">
+<title>CAST · Clinician Annotated Sketch Tool</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --field:#1a1718; --panel:#231f20; --panel2:#2e292a; --line:#453f40;
+  --text:#f3f3f1; --dim:#b9b3b4; --green:#b0d235; --ink:#231f20; --bad:#ff6b5e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--field);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:3px solid var(--green);flex-wrap:wrap}
+.top img{height:26px;width:auto;display:block}
+.top .wm{font-family:"Arial Black",Arial,sans-serif;color:var(--green);letter-spacing:.06em}
+.top .sp{flex:1}
+.badge{background:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;min-height:34px;font-size:12px;color:var(--dim);cursor:pointer}
+.badge:hover{border-color:var(--green);color:var(--text)}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px calc(28px + env(safe-area-inset-bottom))}
+
+/* the name, spelled out: each letter opens into its word */
+.name{margin:4px 0 22px}
+.name h1{margin:0;font:900 clamp(56px,17vw,112px)/.9 "Arial Black",Arial,sans-serif;letter-spacing:.06em;color:var(--green)}
+.spell{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:clamp(15px,3.6vw,19px)}
+.spell li{display:flex;align-items:baseline;white-space:nowrap}
+.spell b{color:var(--green);font-weight:900}
+.spell span{display:inline-block;overflow:hidden;color:var(--text)}
+.fx .spell span{max-width:0;opacity:0;animation:unfurl .5s cubic-bezier(.2,.8,.2,1) forwards}
+.fx .spell li:nth-child(1) span{animation-delay:.25s}
+.fx .spell li:nth-child(2) span{animation-delay:.4s}
+.fx .spell li:nth-child(3) span{animation-delay:.55s}
+.fx .spell li:nth-child(4) span{animation-delay:.7s}
+@keyframes unfurl{to{max-width:9em;opacity:1}}
+.lead{color:var(--dim);margin:10px 0 0;max-width:46em}
+
+.me{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:26px}
+.me label{font-weight:700}
+.me input{width:7.5em;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:42px;
+  font:700 20px/1 ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase}
+.me input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.me .hint{font-size:13px;color:var(--dim);flex:1 1 220px}
+.me .hint.err{color:var(--bad)}
+
+h2{font:900 13px/1.2 "Arial Black",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin:0 0 10px}
+.area{margin:0 0 22px}
+.area h3{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--dim)}
+.dev{display:flex;gap:14px;align-items:center;width:100%;text-align:left;text-decoration:none;color:var(--text);
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:64px;cursor:pointer;
+  transition:border-color .15s,transform .12s}
+.dev:active{transform:scale(.985)}
+.dev .ic{flex:none;width:44px;height:44px;border-radius:9px;background:#000000;display:grid;place-items:center;overflow:hidden}
+.dev .ic img{width:44px;height:44px;display:block;transition:filter .2s}
+.dev .tx{flex:1;min-width:0}
+.dev .t{font-weight:800;font-size:17px;display:block}
+.dev .s{font-size:13px;color:var(--dim);display:block}
+.dev .st{flex:none;font-size:12px;font-weight:700;border-radius:4px;padding:3px 8px}
+.dev.ready{border-color:var(--green);padding:16px}
+.dev.ready .ic{width:64px;height:64px}
+.dev.ready .ic img{width:64px;height:64px}
+.dev.ready .t{font-size:20px}
+.dev.ready .st{background:var(--green);color:var(--ink)}
+.dev.ready:hover .ic img{filter:brightness(1.25) drop-shadow(0 0 6px rgba(176,210,53,.55))}
+.dev.ready:hover{border-color:#d4f05a}
+.dev.soon{opacity:.62;border-style:dashed}
+.dev.soon .st{border:1px solid var(--line);color:var(--dim)}
+.dev.soon .ic{background:var(--panel2);color:var(--dim);font:900 13px "Arial Black",Arial,sans-serif}
+.draft{display:block;margin-top:6px;font-size:13px;color:var(--green);font-weight:700}
+.draft[hidden]{display:none}
+.foot{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000000;color:#fff;border:1px solid var(--green);
+  border-radius:8px;padding:10px 14px;max-width:min(92vw,460px);font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){ .fx .spell span{animation:none;max-width:none;opacity:1} .dev,.toast,.dev .ic img{transition:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <span id="logoslot"><span class="wm">YANKE BIONICS</span></span>
+  <span class="sp"></span>
+  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.2.0 · Dec 15 2026</button>
+</header>
+
+<div class="wrap">
+  <section class="name" aria-label="CAST">
+    <h1>CAST</h1>
+    <ol class="spell" aria-label="Clinician Annotated Sketch Tool">
+      <li><b>C</b><span>linician</span></li>
+      <li><b>A</b><span>nnotated</span></li>
+      <li><b>S</b><span>ketch</span></li>
+      <li><b>T</b><span>ool</span></li>
+    </ol>
+    <p class="lead">Draw what you want on the limb or the device, set the amounts, and send the lab a sheet it can build from. Pick the device below.</p>
+  </section>
+
+  <div class="me">
+    <label for="initials">Your initials</label>
+    <input type="text" id="initials" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="inithint">
+    <span class="hint" id="inithint">2 to 4 letters. Every sheet you send carries them, so the lab knows who to call. This device remembers them.</span>
+  </div>
+
+  <h2>Choose what to mark</h2>
+
+  <div class="area">
+    <h3>Foot</h3>
+    <a class="dev ready" href="fo.html" id="go-fo">
+      <span class="ic"><img src="icon-192.png" alt=""></span>
+      <span class="tx"><span class="t">Foot orthotic</span>
+        <span class="s">Bottom of the foot. Reliefs, build ups, posts and drawn shapes, for new orders and adjustments.</span>
+        <span class="draft" id="fo-draft" hidden></span></span>
+      <span class="st">Open</span>
+    </a>
+  </div>
+
+  <div class="area">
+    <h3>Ankle and lower leg</h3>
+    <button class="dev soon" type="button" data-soon="AFO">
+      <span class="ic" aria-hidden="true">AFO</span>
+      <span class="tx"><span class="t">AFO</span><span class="s">Ankle foot orthosis.</span></span>
+      <span class="st">Coming</span>
+    </button>
+  </div>
+
+  <div class="area">
+    <h3>Knee and thigh</h3>
+    <button class="dev soon" type="button" data-soon="KAFO">
+      <span class="ic" aria-hidden="true">KAFO</span>
+      <span class="tx"><span class="t">KAFO</span><span class="s">Knee ankle foot orthosis.</span></span>
+      <span class="st">Coming</span>
+    </button>
+  </div>
+
+  <p class="foot">Nothing you mark leaves this device until you export the sheet yourself. No patient names go on any sheet; the patient code does that job.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var BUILD = document.querySelector('meta[name=build]').content;
+var BUILD_DATE = document.querySelector('meta[name="build-date"]').content;
+var K_CLIN = 'lom.clinician.v1', K_FODRAFT = 'lom.fo.draft.v1';
+function makeStore(kind){
+  var s = null, mem = {}, ok = false;
+  try{ s = window[kind]; var t = '__t'; s.setItem(t, '1'); s.removeItem(t); ok = true; }catch(e){ s = null; }
+  return { ok:ok,
+    get:function(k){ try{ return s ? s.getItem(k) : (k in mem ? mem[k] : null); }catch(e){ return k in mem ? mem[k] : null; } },
+    set:function(k, v){ mem[k] = v; try{ if(s) s.setItem(k, v); }catch(e){} } };
+}
+var LS = makeStore('localStorage'), SS = makeStore('sessionStorage');
+var toastT = null;
+function toast(msg){ var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 3200); }
+
+/* the name opens once per visit */
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce && !SS.get('cast.intro')){ document.body.classList.add('fx'); SS.set('cast.intro', '1'); }
+
+/* initials, shared with every device tool */
+function toInitials(v){
+  v = String(v || '').trim();
+  if(/\s/.test(v)) v = v.split(/\s+/).map(function(w){ return w.replace(/[^A-Za-z]/g,'').charAt(0); }).join('');
+  else if(v.replace(/[^A-Za-z]/g,'').length > 4) return '';   /* a single long word is a name, not initials: ask again */
+  v = v.replace(/[^A-Za-z]/g,'').toUpperCase();
+  return v.length > 4 ? '' : v;
+}
+var ini = document.getElementById('initials'), hint = document.getElementById('inithint');
+ini.value = toInitials(LS.get(K_CLIN));
+function checkIni(){ hint.classList.toggle('err', !!ini.value && !/^[A-Z]{2,4}$/.test(ini.value)); }
+ini.addEventListener('input', function(){
+  var v = ini.value.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,4);
+  if(ini.value !== v) ini.value = v;
+  LS.set(K_CLIN, v); checkIni();
+});
+checkIni();
+if(!LS.ok) hint.textContent = '2 to 4 letters. This browser is not keeping them, so type them again in the foot orthotic tool.';
+ini.addEventListener('paste', function(ev){
+  var t = ev.clipboardData; if(!t) return;
+  ev.preventDefault(); ini.value = toInitials(t.getData('text')); LS.set(K_CLIN, ini.value); checkIni();
+});
+
+/* a sheet already started in this tab */
+try{
+  if(!SS.get(K_FODRAFT) && SS.get('lom.draft.v1')) SS.set(K_FODRAFT, SS.get('lom.draft.v1'));   /* a sheet saved by v0.1.x */
+  var d = JSON.parse(SS.get(K_FODRAFT) || 'null');
+  if(d && d.feet){
+    var n = (d.side !== 'L' ? (d.feet.R || []).length : 0) + (d.side !== 'R' ? (d.feet.L || []).length : 0);
+    if(n || d.code){
+      var el = document.getElementById('fo-draft');
+      el.textContent = 'Sheet in progress' + (d.code ? ': ' + String(d.code).replace(/[^a-z]/g,'').slice(0,4) : '') + (n ? ', ' + n + (n === 1 ? ' mark' : ' marks') : '');
+      el.hidden = false;
+    }
+  }
+}catch(e){}
+
+document.querySelectorAll('[data-soon]').forEach(function(b){
+  b.addEventListener('click', function(){ toast(b.dataset.soon + ' is not built yet. The foot orthotic tool comes first.'); });
+});
+
+/* logo */
+fetch('logo-rev.svg').then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(){
+  var img = new Image(); img.alt = 'Yanke Bionics'; img.onload = function(){ var s = document.getElementById('logoslot'); s.textContent = ''; s.appendChild(img); }; img.src = 'logo-rev.svg';
+}).catch(function(){});
+
+/* version badge and update check */
+var badge = document.getElementById('verbadge');
+badge.textContent = 'v' + BUILD + ' · ' + BUILD_DATE;
+function fetchDeployedBuild(){
+  return fetch(location.pathname + '?_=' + Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http'); return r.text(); })
+    .then(function(t){ var m = t.match(/<meta name="build" content="([^"]+)"/); return m ? m[1] : null; });
+}
+function goToBuild(b){
+  var done = function(){ location.replace(location.pathname + '?v=' + encodeURIComponent(b)); };
+  var jobs = [];
+  if('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistration().then(function(r){ return r ? r.update() : null; }).catch(function(){}));
+  if(window.caches) jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf('lomarkup-') === 0; }).map(function(k){ return caches.delete(k); })); }).catch(function(){}));
+  Promise.all(jobs).then(done, done);
+}
+badge.addEventListener('click', function(){
+  toast('Version ' + BUILD + ' (' + BUILD_DATE + '). Checking for an update.');
+  fetchDeployedBuild().then(function(b){
+    if(b && b !== BUILD){ toast('Version ' + b + ' is available. Updating now.'); setTimeout(function(){ goToBuild(b); }, 900); }
+    else toast('You have the newest version (' + BUILD + ').');
+  }).catch(function(){ toast('Could not check for an update. No connection.'); });
+});
+if(location.protocol === 'https:' || location.protocol === 'http:'){
+  fetchDeployedBuild().then(function(b){
+    if(b && b !== BUILD && SS.get('lom.bust.hub') !== b){ SS.set('lom.bust.hub', b); goToBuild(b); }
+  }).catch(function(){});
+}
+if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
+</script>
+</body>
+</html>

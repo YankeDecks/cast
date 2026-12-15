@@ -1,0 +1,109 @@
+# CAST (Clinician Annotated Sketch Tool): roadmap
+
+State: v0.2.0, Dec 15 2026. Hub built. Foot orthotic (plantar) is the first device tool. AFO and KAFO tiles show as Coming. Landmark and preset placement needs a clinician's review.
+
+## What it is
+
+A flat-file web app with a hub. The clinician opens CAST, picks a device, marks up its diagram and exports a one-page sheet for the lab. New devices are added as new tools as the build works up the leg.
+
+## Files (all flat, one folder)
+
+- index.html: the CAST hub (device picker, clinician initials)
+- fo.html: foot orthotic tool (plantar view)
+- sw.js: offline cache, name must match the version badge
+- manifest.webmanifest, icon-192.png, icon-512.png: install files
+- logo.svg, logo-rev.svg: brand logos, loaded at runtime
+- .nojekyll: empty, keeps Pages from processing the folder
+
+## Shipped in v0.1.0
+
+- Sole view of both feet, redrawn line art, landmarks toggle
+- 15 presets from the lab order list, freehand shapes (14 since v0.1.2, when the two post presets became one)
+- Amounts in mm, inch fractions, degrees, or a level
+- New order and adjustment modes
+- Mirror to the other foot, copy one mark across, undo and redo
+- ID stamp, numbered callouts, legend, pattern key
+- Export PDF, JPG, PNG, copy image, share
+- Working file save and open
+- Version badge with update check
+
+## Shipped in v0.1.1 (Dec 15 2026)
+
+- Foot art replaced with a trace of the outline drawing Mot supplied Dec 15 2026. All landmarks and preset positions re-placed on it.
+- Posts take mm, inch fractions, or degrees and convert between them. Degrees need the post width (height = width x tan of the angle). The sheet prints the typed value first and the conversions in brackets.
+
+## Shipped in v0.1.2 (Dec 15 2026)
+
+- One Post mark replaces Forefoot post and Hindfoot post. It takes a region (forefoot, midfoot, hindfoot, full foot) and a side (medial or lateral). Older working files load into it.
+
+## Shipped in v0.1.3 (Dec 15 2026)
+
+- Motion layer. The recurring move is the callout: a new mark draws on, its leader line runs out to the margin, its badge stamps.
+- Hovering a preset previews where it will land on the foot. Each preset button carries a small foot showing its spot.
+- View changes and foot switches glide instead of cutting.
+- The selected mark carries a tag with its number and amount. Amounts in mm show a gauge against the usual 3 to 10 mm.
+- Adjustment mode turns the top rule amber and shows a strip, so the mode is hard to miss.
+- Export preview feeds in like a printout. First load wipes the foot in from the heel.
+- First-time walkthrough: 14 steps through a sample foot orthotic request, each with a Show me button. Help guide opens from the Help button and from the Job panel.
+- All motion is off when the device asks for reduced motion. None of it reaches the exported sheet.
+
+- Second break review (Dec 15 2026, separate reviewer, whole app): 1 Break and 9 Fixes found, all fixed before delivery.
+  - The walkthrough is now a sandbox. Whatever was on the sheet (marks, job details, undo history) is put away at the start and put back at the end. Practice marks are never saved as the draft, and the practice sheet prints "Practice sheet. Not a real patient."
+  - Walkthrough steps wait until typing stops before moving on. Show me rebuilds a missing mark after an Undo or delete.
+  - Phone step 12 opens Edit mark and rings Delete. Bar is shorter on short screens. Load an example, Open working file and Start over end the walkthrough cleanly.
+  - Help and Export close on a tap outside; Help has a second Close at the bottom. Welcome does not auto-open when storage is blocked.
+  - Sheet text is wrapped by measured width, so capitals stay in their column. An amount of 0 counts as missing.
+
+## Shipped in v0.2.0 (Dec 15 2026)
+- Name: CAST, Clinician Annotated Sketch Tool. Repo: cast.
+- Hub at index.html: the name opens into its words once per visit, clinician initials field, device tiles grouped by body area, "Sheet in progress" line, AFO and KAFO marked Coming.
+- Foot tool moved to fo.html with an All devices link back to the hub.
+- Clinician initials required (2 to 4 letters). Shared by every tool and remembered on the device. Printed in the corner box and in the file name. Export is blocked without them. The walkthrough has a step for them (15 steps).
+- The device's own initials win over an older draft or an opened working file. A pasted full name becomes its initials. A single long word is refused.
+- A sheet saved by v0.1.x is carried over on update.
+- New app icon (neon green foot), from Mot's image.
+- Review (separate reviewer): 1 Break, 4 Fixes, all fixed and checked directly.
+
+## Locked decisions
+
+- Hub plus one tool per device, all in one app. No login. Clinician initials identify the sender (Dec 15 2026)
+
+- A post is medial or lateral, in the forefoot, midfoot, hindfoot, or full foot (Dec 15 2026)
+
+- Sole view: right foot on the left, big toes toward the middle (confirmed Dec 15 2026)
+
+- Plantar surface first, then up the leg
+- Skin surface view, not bones
+- Patient code is first initial plus first three letters of the last name. No patient names.
+- Output must read in black and white
+- Nothing is stored or sent except the exported file. Work in progress lives in the browser tab only.
+- Marks are stored in right-foot coordinates. The left foot is the same art mirrored.
+
+## Open queue
+
+- Diagram review by a clinician
+- Compliance answer on the patient code
+- Hosting location and rollout approval
+- Presets the lab order has that are not here yet
+- Rotate handle for marks
+- Up the leg: AFO next (fo.html pattern, its own page and diagrams), then KAFO
+- Pull shared code (stamp, export, Help, badge) into one file when the second tool is built
+
+## Known limits (from the Dec 14 2026 break review)
+
+- Phone landscape is cramped. Portrait or a laptop is the intended use.
+- Landmark labels show through marks placed on top of them.
+- Not yet tried on a real iPad or iPhone. Share and Copy image need a real device check.
+- Marks cannot be rotated yet.
+- With storage blocked, the How it works box opens on every load.
+
+Added Dec 15 2026:
+- Phone held sideways (about 800 x 360) leaves the foot too small to mark by hand, with or without the walkthrough. Portrait phone, tablet and laptop are fine.
+- The mm box shows 6.35 while typing and the sheet shows 6.4 until you leave the box.
+- Not tested on a real phone, iPad or Safari. Share, Copy image, install and offline are untested on real devices.
+
+## Version bump checklist
+
+1. meta name="build" and meta name="build-date" in index.html
+2. The badge text in the HTML (it is also rewritten on load from the meta tags)
+3. CACHE in sw.js

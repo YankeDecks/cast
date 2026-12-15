@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="build" content="0.2.0">
+<meta name="build-date" content="Dec 15 2026">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a1718">
+<title>Foot orthotic · CAST</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --field:#1a1718; --panel:#231f20; --panel2:#2e292a; --line:#453f40;
+  --text:#f3f3f1; --dim:#b9b3b4; --green:#b0d235; --ink:#231f20; --warn:#ffb020; --bad:#ff6b5e;
+  --r:8px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--field);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  display:flex;flex-direction:column;overscroll-behavior:none}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Arial Black",Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin:0}
+h2{font-size:12px;color:var(--green);margin:14px 0 6px}
+h2:first-child{margin-top:0}
+.top{display:flex;align-items:center;gap:12px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));
+  border-bottom:3px solid var(--green);flex-wrap:wrap}
+.top img{height:26px;width:auto;display:block}
+.top .wm{font-family:"Arial Black",Arial,sans-serif;color:var(--green);letter-spacing:.06em}
+.top h1{font-size:clamp(12px,2.2vw,15px)}
+.top .sp{flex:1}
+.devtag{font-size:12px;font-weight:700;color:var(--ink);background:var(--green);border-radius:4px;padding:2px 8px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.badge{background:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;min-height:34px;font-size:12px;color:var(--dim);cursor:pointer}
+.badge:hover{border-color:var(--green);color:var(--text)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;cursor:pointer;min-height:38px}
+.btn:hover{border-color:var(--green)}
+.btn:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+.btn.go{background:var(--green);color:var(--ink);border-color:var(--green);font-weight:700}
+.btn.sm{padding:5px 9px;min-height:32px;font-size:13px}
+.btn.on{background:var(--green);color:var(--ink);border-color:var(--green);font-weight:700}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.banner{background:var(--warn);color:#1a1718;padding:8px 12px;font-weight:600;display:none}
+.banner.show{display:block}
+main{flex:1;min-height:0;display:grid;grid-template-columns:290px minmax(0,1fr) 310px}
+.panel{background:var(--panel);overflow:auto;padding:12px}
+#p-job{border-right:1px solid var(--line)}
+.right{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:var(--panel)}
+.right .panel{flex:1 1 50%}
+#p-edit{border-top:3px solid var(--line)}
+label{display:block;font-size:12px;color:var(--dim);margin:8px 0 3px}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;background:var(--field);border:1px solid var(--line);
+  border-radius:6px;padding:8px;min-height:38px}
+textarea{min-height:60px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+#clin{font:700 18px/1 ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase}
+#code{font:700 20px/1 ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:lowercase}
+.hint{font-size:12px;color:var(--dim);margin-top:3px}
+.err{color:var(--bad)}
+.seg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{flex:1;background:var(--field);border:0;border-right:1px solid var(--line);padding:8px 6px;cursor:pointer;min-height:38px}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--green);color:var(--ink);font-weight:700}
+.stage{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column}
+.stagebar{display:flex;gap:6px;padding:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.stagebar .sp{flex:1}
+.sheetwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+#sheet{background:#ffffff;box-shadow:0 6px 30px rgba(0,0,0,.55);flex:none;touch-action:none;user-select:none;-webkit-user-select:none;display:block}
+#sheet.draw{cursor:crosshair}
+#sheet .mk{cursor:move}
+#sheet .hd{cursor:nwse-resize}
+#sheet .hdl{cursor:nesw-resize}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pbtn{text-align:left;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:7px 8px;cursor:pointer;min-height:40px;
+  display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.15}
+.pbtn:hover{border-color:var(--green)}
+.pbtn i{flex:0 0 14px;height:14px;border:2px solid var(--text);border-radius:3px}
+.pbtn i.cut{background:repeating-linear-gradient(45deg,transparent 0 2px,var(--text) 2px 3.5px)}
+.pbtn i.add{background:var(--green);border-color:var(--green)}
+.pbtn i.flag{border-style:dashed}
+.pbtn.wide{grid-column:1/-1}
+.digits{display:flex;gap:5px}
+.digits button{flex:1;min-height:38px;background:var(--field);border:1px solid var(--line);border-radius:6px;cursor:pointer;font-weight:700}
+.digits button.on{background:var(--green);color:var(--ink);border-color:var(--green)}
+.amt{display:flex;gap:6px;align-items:center}
+.amt input{font-size:18px;font-weight:700;text-align:center}
+.amt .btn{min-width:42px;font-size:18px;font-weight:700}
+.empty{color:var(--dim);font-size:13px;padding:6px 0}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#000000;color:#fff;border:1px solid var(--green);
+  padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s, margin-bottom .2s;margin-bottom:-10px;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;margin-bottom:0}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:0;max-width:min(680px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dlg{padding:16px}
+.dlg h3{font-size:15px;color:var(--green);margin-bottom:8px}
+.dlg p{margin:6px 0}
+.dlg ol{margin:6px 0;padding-left:20px}
+.dlg li{margin:4px 0}
+#prevwrap{background:var(--field);border-radius:8px;padding:8px;display:flex;justify-content:center;margin:10px 0}
+#prev{max-height:46vh;max-width:100%;background:#fff}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.tabs{display:none}
+.coach{background:#1f7ae0;color:#ffffff;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.coach[hidden]{display:none}
+.coach-req{grid-column:1/-1;font-size:13px;background:rgba(0,0,0,.22);border-radius:6px;padding:6px 10px}
+.coach-req b{display:block;font-size:11px;letter-spacing:.04em}
+.coach-step{font-size:15px;line-height:1.35}
+.coach-step b{font-weight:800;margin-right:4px}
+.coach-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.coach .btn{background:#ffffff;color:#12324f;border-color:#ffffff;font-weight:700}
+.coach .btn:disabled{opacity:.45}
+.coach #coach-end,.coach #coach-reqbtn{background:transparent;color:#ffffff;border-color:rgba(255,255,255,.6);font-weight:400}
+#coach-reqbtn{display:none}
+@keyframes fxring{0%,100%{outline-offset:2px}50%{outline-offset:6px}}
+@media (max-height:480px){.coach{grid-template-columns:minmax(0,1fr) auto;padding:3px 10px;gap:2px 10px}.coach-step{font-size:12.5px;line-height:1.25}.coach-req{display:none}.coach.showreq .coach-req{display:block;font-size:11.5px;padding:3px 8px}#coach-reqbtn{display:inline-block}.coach-btns{justify-content:flex-end;flex-wrap:nowrap}.coach .btn{min-height:32px;padding:3px 8px;font-size:12.5px}}
+.coach-target{outline:3px solid #1f7ae0 !important;outline-offset:3px;border-radius:6px;animation:fxring 1.1s ease-in-out infinite;position:relative;z-index:1}
+.help details{border-top:1px solid var(--line);padding:2px 0}
+.help summary{cursor:pointer;padding:10px 2px;font-weight:700;min-height:40px}
+.help summary:hover{color:var(--green)}
+.help details p,.help details li{color:var(--text);font-size:14px}
+.help ul{margin:6px 0;padding-left:20px}
+.help .startbox{background:var(--field);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+dialog#helpdlg{max-height:88vh;overflow:auto}
+@media (max-height:480px){
+  .top{padding:4px 10px} .top h1,#helpbtn{display:none} .top img{height:20px}
+  .stagebar{padding:4px 8px} .sheetwrap{padding:2px}
+  .tabs button{min-height:44px}
+  #p-job,.right .panel{bottom:calc(44px + env(safe-area-inset-bottom));max-height:62vh}
+}
+/* ---- motion. The recurring move is the callout: a mark draws on, its leader runs out, its badge stamps. ---- */
+@keyframes fxdraw{from{stroke-dashoffset:100}}
+@keyframes fxfill{from{fill-opacity:0}}
+@keyframes fxpop{from{transform:scale(.4);opacity:0}}
+@keyframes fxstamp{from{transform:scale(1.8);opacity:0}}
+@keyframes fxants{to{stroke-dashoffset:-22}}
+@keyframes fxintro{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxfeed{from{clip-path:inset(0 0 100% 0);transform:translateY(-16px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes fxsheet{from{transform:translateY(18px) rotate(-1.2deg);opacity:0}}
+@keyframes fxpanel{from{transform:translateY(40px);opacity:0}}
+#sheet .fx-draw{stroke-dasharray:100;animation:fxdraw .42s ease-out backwards, fxfill .3s ease-out backwards}
+#sheet .fx-pop{transform-box:fill-box;transform-origin:center;animation:fxpop .26s ease-out backwards}
+#sheet .fx-lead{stroke-dasharray:100;animation:fxdraw .28s ease-out backwards}
+#sheet .fx-stamp{transform-box:fill-box;transform-origin:center;animation:fxstamp .2s ease-out backwards}
+#sheet .fx-ants{animation:fxants .7s linear infinite}
+#sheet .fx-intro{animation:fxintro .75s cubic-bezier(.3,.7,.2,1) backwards}
+#sheet.fx-sheet{animation:fxsheet .5s cubic-bezier(.2,.8,.2,1) backwards}
+#prev.fx-feed{animation:fxfeed .55s ease-out backwards}
+.btn,.pbtn,.seg button,.digits button,.tabs button,.badge{transition:transform .07s ease-out, background-color .12s, border-color .12s, color .12s}
+.btn:active,.pbtn:active,.seg button:active,.digits button:active,.badge:active{transform:scale(.96)}
+.tabs button:active{transform:scale(.98)}
+.pbtn svg{flex:0 0 20px;display:block}
+.pbtn{min-height:54px}
+.gauge{position:relative;height:34px;margin-top:10px}
+.gauge .track{position:absolute;left:0;right:0;top:6px;height:8px;background:var(--field);border:1px solid var(--line);border-radius:4px}
+.gauge .band{position:absolute;left:20%;width:46.7%;top:7px;height:6px;background:var(--green);opacity:.6;border-radius:2px}
+.gauge .mk{position:absolute;top:0;width:4px;height:20px;margin-left:-2px;background:#ffffff;border-radius:2px;transition:left .28s cubic-bezier(.2,.8,.2,1), opacity .2s}
+.gauge .mk.over{background:var(--warn)}
+.gauge .lab{position:absolute;top:20px;font-size:10px;color:var(--dim);transform:translateX(-50%)}
+.modestrip{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease-out;background:var(--warn);color:#1a1718;font-weight:700;font-size:13px}
+.modestrip > div{overflow:hidden;min-height:0}
+.modestrip span{display:block;padding:6px 10px}
+body[data-mode=adjust] .modestrip{grid-template-rows:1fr}
+body[data-mode=adjust] .top{border-bottom-color:var(--warn)}
+.top{transition:border-color .22s}
+@media (prefers-reduced-motion:reduce){
+  #sheet .fx-draw,#sheet .fx-pop,#sheet .fx-lead,#sheet .fx-stamp,#sheet .fx-ants,#sheet .fx-intro,#sheet.fx-sheet,#prev.fx-feed{animation:none}
+  .toast,.gauge .mk,.modestrip,.btn,.pbtn,.seg button,.digits button,.tabs button,.badge{transition:none}
+  #p-job,.right .panel{animation:none !important}
+  .coach-target{animation:none}
+}
+@media (max-width:1050px){
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #p-job,.right .panel{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));max-height:46vh;z-index:20;display:none;
+    border-top:3px solid var(--green);border-left:0;border-right:0;box-shadow:0 -10px 30px rgba(0,0,0,.6)}
+  .right{display:contents}
+  body[data-open=job] #p-job,body[data-open=add] #p-add,body[data-open=edit] #p-edit{display:block;animation:fxpanel .2s ease-out}
+  .tabs{display:flex;border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom);z-index:21}
+  .tabs button{flex:1;background:none;border:0;border-right:1px solid var(--line);min-height:56px;cursor:pointer;font-weight:700;font-size:13px}
+  .tabs button:last-child{border-right:0;background:var(--green);color:var(--ink)}
+  .tabs button.on{box-shadow:inset 0 3px 0 var(--green);color:var(--green)}
+  .coach{grid-template-columns:minmax(0,1fr);padding:6px 10px}
+  .coach-req{display:none;font-size:12px}
+  .coach.showreq .coach-req{display:block}
+  #coach-reqbtn{display:inline-block}
+  .coach-step{font-size:14px}
+  .coach-btns{justify-content:flex-start}
+  .stagebar .hidesm{display:none}
+  .sheetwrap{padding:6px}
+}
+</style>
+</head>
+<body>
+<div class="banner" id="banner"></div>
+<header class="top">
+  <span id="logoslot"><span class="wm">YANKE BIONICS</span></span>
+  <h1>CAST</h1>
+  <span class="devtag">Foot orthotic</span>
+  <span class="sp"></span>
+  <a class="btn sm" id="hubbtn" href="./">All devices</a>
+  <button class="btn sm" id="helpbtn" type="button">Help</button>
+  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.2.0 · Dec 15 2026</button>
+</header>
+<section class="coach" id="coach" hidden aria-label="Walkthrough">
+  <div class="coach-req" id="coach-req"><b>Sample request (made up)</b>
+    <span>Bilateral foot orthotics, patient code jsmi. Both feet: metatarsal relief under mets 2 and 3, 6 mm, and a moderate metatarsal arch. Right foot only: healing ulcer on the heel, relieve 4 mm.</span></div>
+  <div class="coach-step" aria-live="polite"><b id="coach-n"></b> <span id="coach-t"></span></div>
+  <div class="coach-btns">
+    <button class="btn sm" id="coach-reqbtn" type="button">Request</button>
+    <button class="btn sm" id="coach-show" type="button">Show me</button>
+    <button class="btn sm" id="coach-next" type="button">Next</button>
+    <button class="btn sm" id="coach-end" type="button">End walkthrough</button>
+  </div>
+</section>
+<main>
+  <section class="panel" id="p-job" aria-label="Job details">
+    <h2>Order type</h2>
+    <div class="seg" id="modeseg">
+      <button type="button" data-mode="new">New order</button>
+      <button type="button" data-mode="adjust">Adjustment</button>
+    </div>
+    <h2>Side</h2>
+    <div class="seg" id="sideseg">
+      <button type="button" data-side="R">Right</button>
+      <button type="button" data-side="L">Left</button>
+      <button type="button" data-side="B">Bilateral</button>
+    </div>
+    <h2>Who is this for</h2>
+    <label for="code">Patient code (required)</label>
+    <input type="text" id="code" maxlength="4" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="jsmi">
+    <div class="hint" id="codehint">First initial plus first 3 letters of the last name. John Smith is jsmi. No full names.</div>
+    <label for="invoice">Invoice number (optional)</label>
+    <input type="text" id="invoice" maxlength="20" autocomplete="off" inputmode="numeric">
+    <label for="pid">Patient ID number (optional)</label>
+    <input type="text" id="pid" maxlength="20" autocomplete="off">
+    <label for="visit">Date of patient visit (optional)</label>
+    <input type="date" id="visit">
+    <label for="clin">Clinician initials (required)</label>
+    <input type="text" id="clin" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="hint" id="clinhint">2 to 4 letters, such as MB. They print on the sheet so the lab knows who sent it. This device remembers them.</div>
+    <label for="gnote">Note to the lab (optional)</label>
+    <textarea id="gnote" maxlength="220" placeholder="Anything the marks do not cover"></textarea>
+    <h2>Working file</h2>
+    <div class="row">
+      <button class="btn sm" id="savejob" type="button">Save working file</button>
+      <button class="btn sm" id="loadjob" type="button">Open working file</button>
+      <input type="file" id="jobfile" accept=".json,application/json" hidden>
+    </div>
+    <div class="hint">A working file reopens this markup later, for example to mark an adjustment. It holds the same details as the image.</div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn sm" id="example" type="button">Load an example</button>
+      <button class="btn sm" id="helpbtn2" type="button">Help and walkthrough</button>
+      <button class="btn sm danger" id="clearall" type="button">Start over</button>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="stagebar">
+      <div class="seg" id="footseg" style="min-width:150px">
+        <button type="button" data-foot="R">Right foot</button>
+        <button type="button" data-foot="L">Left foot</button>
+      </div>
+      <button class="btn sm" id="undo" type="button" title="Undo (Ctrl Z)">Undo</button>
+      <button class="btn sm" id="redo" type="button" title="Redo (Ctrl Y)">Redo</button>
+      <button class="btn sm" id="mirror" type="button" title="Copy this foot's marks to the other foot, mirrored">Mirror to other foot</button>
+      <span class="sp"></span>
+      <button class="btn sm hidesm" id="lmk" type="button">Landmarks</button>
+      <button class="btn sm" id="viewbtn" type="button" title="Change how much of the sheet you see">View: both feet</button>
+      <button class="btn go hidesm" id="exportbtn" type="button">Export</button>
+    </div>
+    <div class="modestrip" id="modestrip" aria-live="polite"><div><span>Adjustment: you are marking a device that came back</span></div></div>
+    <div class="sheetwrap" id="sheetwrap">
+      <svg id="sheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 1100" role="img" aria-label="Markup sheet"></svg>
+    </div>
+  </section>
+
+  <div class="right">
+    <section class="panel" id="p-add" aria-label="Add a mark">
+      <div id="palette"></div>
+    </section>
+    <section class="panel" id="p-edit" aria-label="Selected mark">
+      <div id="editor"></div>
+    </section>
+  </div>
+</main>
+<nav class="tabs" id="tabs">
+  <button type="button" data-tab="job">Job</button>
+  <button type="button" data-tab="add">Add mark</button>
+  <button type="button" data-tab="edit">Edit mark</button>
+  <button type="button" data-tab="export">Export</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="helpdlg" aria-labelledby="helptitle"><div class="dlg help">
+  <h3 id="helptitle">Help</h3>
+  <div class="startbox">
+    <p id="helplead">New here? The walkthrough marks up a sample foot orthotic request with you, one step at a time. You can stop it whenever you like. Anything already on your sheet is put away while you practice and comes back when you finish.</p>
+    <div class="row"><button class="btn go" id="helptour" type="button">Start the walkthrough</button><button class="btn" id="helpex" type="button">Load a finished example</button><button class="btn" id="helpok" type="button">Close</button></div>
+  </div>
+  <details open><summary>The short version</summary>
+    <ol>
+      <li>Pick New order or Adjustment, pick the side, and type the patient code and your initials.</li>
+      <li>Choose a mark from the list. It lands on the foot in its usual spot.</li>
+      <li>Drag it to move it. Drag the blue square to resize it. Set the amount.</li>
+      <li>For anything unusual, choose Draw a shape and trace it on the foot.</li>
+      <li>Press Export, then save or share the sheet with the lab.</li>
+    </ol>
+  </details>
+  <details><summary>Reading the foot</summary>
+    <p>You are looking at the sole, the bottom of the foot. The right foot is on the left of the page and the big toes point toward the middle, the way the feet look when a patient lies on their back in front of you.</p>
+    <p>The dashed circles are landmarks: toe pads, metatarsal heads 1 to 5 (1 is the big toe side), the base of the 5th, the arch and the heel pad. The Landmarks button turns them off and on. They never print darker than the marks.</p>
+  </details>
+  <details><summary>Adding and changing marks</summary>
+    <p>Hold the pointer over a mark in the list to see where it will land before you add it. The small foot on each button shows the same thing.</p>
+    <p>Tap a mark on the foot, or its numbered badge in the margin, to select it. Then:</p>
+    <ul>
+      <li>Drag the mark to move it. Arrow keys nudge it. Shift with an arrow moves it further.</li>
+      <li>Drag the blue square at its corner to make it bigger, smaller, wider or taller.</li>
+      <li>Delete removes it. So does the Delete key.</li>
+      <li>Undo and Redo are at the top. Ctrl Z and Ctrl Y work too.</li>
+    </ul>
+    <p>Hatched marks take material away (relief). Dotted green marks add material (build up). Dashed outlines flag a problem.</p>
+  </details>
+  <details><summary>Amounts</summary>
+    <p>Every relief and build up needs an amount. Use the plus and minus buttons or type a number. The gauge shows it against the usual 3 to 10 mm, and numbers outside that are allowed.</p>
+    <p>If you leave an amount empty the sheet prints AMOUNT? in its place, and Export warns you first.</p>
+  </details>
+  <details><summary>Posts</summary>
+    <p>Add a Post, then choose the part of the foot (forefoot, midfoot, hindfoot or full foot) and the side (medial or lateral).</p>
+    <p>Type the height in mm, inches or degrees, whichever you think in. The other boxes fill in. Degrees can only be turned into mm and inches when you also give the post width. The sheet prints the number you typed first.</p>
+  </details>
+  <details><summary>Drawing your own shape</summary>
+    <p>Choose Draw a shape, then trace around the area on the foot and lift. Use it for ulcers, scars, healing wounds and anything else the list does not cover. Then say whether it is a relief or a build up, give the amount, and add a short note so the lab knows what it is.</p>
+  </details>
+  <details><summary>Both feet</summary>
+    <p>Set the side to Bilateral to mark both. The Right foot and Left foot buttons choose which one new marks go on.</p>
+    <p>Mirror to other foot copies every mark across, flipped. Copy to other foot does the same for one mark. Each side can still be changed on its own afterwards.</p>
+  </details>
+  <details><summary>New order or Adjustment</summary>
+    <p>Use New order for a device that has not been made yet. Use Adjustment for a device that came back. In Adjustment each mark says what is wrong and what the lab should do, and the sheet is labeled ADJUSTMENT so it cannot be mistaken for a new job.</p>
+  </details>
+  <details><summary>The patient code, your initials and other details</summary>
+    <p>The code is the first initial plus the first 3 letters of the last name, the same way scans are named. John Smith is jsmi. Do not type a full name anywhere.</p>
+    <p>Your clinician initials are required too. They print in the corner box and in the file name, so the lab can tell who sent the sheet and call the right person with questions. Type them once and this device keeps them.</p>
+    <p>Invoice number, patient ID and visit date are optional. Fill in what you have. They print in the corner box so the lab can match the sheet to the job even when it arrives on its own.</p>
+    <p>The code is not a name, but it still points to a person. Send sheets the way Yanke's rules for patient information say to.</p>
+  </details>
+  <details><summary>Exporting and sending</summary>
+    <p>Export shows the full page first. Then:</p>
+    <ul>
+      <li>Save PDF for attaching to a lab order or printing.</li>
+      <li>Save JPG or PNG for a picture file.</li>
+      <li>Copy image, then paste straight into an email.</li>
+      <li>Share opens your device's share menu, where it has one.</li>
+    </ul>
+    <p>Export will not open without a patient code, your clinician initials and at least one mark. If the sheet is too full to print every instruction, it tells you to split it into one sheet per foot.</p>
+  </details>
+  <details><summary>Saving your work</summary>
+    <p>Your markup stays in this browser tab. Closing the tab clears it. Nothing is sent anywhere unless you export it.</p>
+    <p>Save working file keeps a copy you can reopen later with Open working file, for example to mark an adjustment on the same patient. Your clinician initials are remembered on this device.</p>
+  </details>
+  <details><summary>Views, installing and updates</summary>
+    <p>The View button switches between one foot, both feet and the full sheet. One foot is the easiest on a phone.</p>
+    <p>You can add this page to your home screen or install it from the browser menu, and it will open without a connection after that.</p>
+    <p>The version number at the top right checks for a newer version when you tap it.</p>
+  </details>
+  <details><summary>If something is not working</summary>
+    <ul>
+      <li>Export will not open: add the patient code or your initials, or add a mark.</li>
+      <li>Copy image does nothing: this browser does not allow it. Use Save JPG.</li>
+      <li>A mark is hidden under a bigger one: tap its numbered badge in the margin.</li>
+      <li>A yellow bar at the top: the browser is not keeping your work between reloads. Save a working file before you close the tab.</li>
+    </ul>
+  </details>
+  <div class="row" style="margin-top:14px"><button class="btn" id="helpok2" type="button">Close help</button></div>
+</div></dialog>
+
+<dialog id="exdlg"><div class="dlg">
+  <h3>Export for the lab</h3>
+  <div id="exwarn"></div>
+  <div id="prevwrap"><img id="prev" alt="Preview of the sheet"></div>
+  <div class="exgrid">
+    <button class="btn go" data-ex="pdf" type="button">Save PDF</button>
+    <button class="btn" data-ex="jpg" type="button">Save JPG</button>
+    <button class="btn" data-ex="png" type="button">Save PNG</button>
+    <button class="btn" data-ex="copy" type="button">Copy image</button>
+    <button class="btn" data-ex="share" type="button" id="sharebtn">Share</button>
+    <button class="btn" data-ex="close" type="button">Back to marking</button>
+  </div>
+  <p class="hint" id="exhint">Copy image lets you paste the picture straight into an email. Share opens your device's share menu where one is available.</p>
+</div></dialog>
+
+<script>
+'use strict';
+/* ============ CAST: foot orthotic ============ */
+var BUILD = document.querySelector('meta[name=build]').content;
+var BUILD_DATE = document.querySelector('meta[name="build-date"]').content;
+var NS = 'http://www.w3.org/2000/svg';
+var INK = '#231f20', GREEN = '#b0d235', GREY = '#8a8a8a';
+
+/* ---------- guarded storage ---------- */
+function makeStore(kind){
+  var mem = {}, ok = false, s = null;
+  try{ s = window[kind]; s.setItem('lom_probe','1'); ok = s.getItem('lom_probe') === '1'; s.removeItem('lom_probe'); }catch(e){ ok = false; }
+  return {
+    ok: ok,
+    get: function(k){ try{ if(ok){ var v = s.getItem(k); return v === null ? null : v; } }catch(e){} return (k in mem) ? mem[k] : null; },
+    set: function(k,v){ mem[k] = v; try{ if(ok) s.setItem(k,v); }catch(e){} },
+    del: function(k){ delete mem[k]; try{ if(ok) s.removeItem(k); }catch(e){} }
+  };
+}
+var LS = makeStore('localStorage'), SS = makeStore('sessionStorage');
+var K_DRAFT = 'lom.fo.draft.v1', K_CLIN = 'lom.clinician.v1', K_PREF = 'lom.prefs.v1', K_SEEN = 'lom.seen.v1';
+
+/* ---------- foot geometry: right foot, sole view, 260 x 600 ---------- */
+/* Left foot is the same art mirrored. All marks are stored in these coordinates. */
+var FOOT_W = 260, FOOT_H = 560, FY = 1;
+/* Foot art traced from the outline drawing Mot supplied Dec 15 2026. SIL is the silhouette, BODY is the
+   sole below the toe crease, LINES is the line work. */
+var SIL = 'M195.2 0 L186.2 0.3 L181.7 1.7 L177.9 3.8 L170.6 11.1 L167.5 16 L164.7 22.2 L162.3 30.5 L161.2 37.1 L160.9 54.5 L161.6 62.5 L165 76.3 L165 84.3 L163.7 87.4 L160.5 89.5 L157.1 88.8 L154.6 86.4 L152.6 81.2 L150.5 72.2 L150.1 67.3 L151.9 63.1 L153.2 54.8 L152.9 38.2 L151.2 29.8 L149.1 24.3 L145.3 18.7 L141.8 16 L133.5 12.5 L125.5 12.1 L118.2 14.2 L113.3 17.3 L109.2 21.9 L106.1 27.8 L105.4 30.9 L105.4 38.2 L106.4 44.1 L105 45.1 L98.1 38.5 L90.4 35.4 L82.5 35.4 L76.9 38.2 L70.3 45.5 L66.2 53.8 L63.4 65.2 L63 73.6 L58.9 76 L55.4 79.1 L51.2 85.7 L45.7 102 L44.3 109.6 L44.3 113.1 L38.4 116.9 L33.2 122.1 L30.4 125.9 L24.9 136.4 L23.1 141.2 L22.1 146.8 L22.4 156.5 L26.3 172.1 L26.3 176.3 L23.1 190.8 L21.1 204.7 L20.4 224.5 L21.4 236.6 L25.9 258.8 L33.5 290.4 L43.6 322.3 L55.1 354.6 L59.2 369.9 L62.3 384.8 L64.8 407.3 L65.1 474.6 L66.5 489.9 L68.9 503.1 L72.8 514.9 L78 525.7 L84.2 535 L93.2 544.4 L100.2 549.6 L109.2 554.4 L117.2 557.2 L128.6 559.3 L144.6 559.3 L152.9 557.9 L158.5 556.2 L163.7 553.8 L170.2 549.6 L179.6 540.9 L189 528.1 L195.2 515.6 L200.1 501.4 L203.9 481.6 L204.9 469.4 L204.9 441.3 L203.6 418.8 L203.6 401.1 L208.4 345.6 L209.5 316.4 L211.2 294.6 L216.7 254.3 L221.3 231.8 L222.6 228.3 L227.5 221.7 L230.6 215.1 L236.2 195.7 L238.9 177 L239.3 157.9 L238.3 149.5 L236.5 142.3 L231.7 129.4 L227.8 122.1 L227.1 116.9 L226.5 96.5 L227.8 91.3 L232.7 79.1 L235.1 67 L235.1 56.6 L233.4 46.1 L230.6 37.1 L227.1 28.8 L222.6 20.5 L217.4 13.2 L211.5 7.3 L206 3.5 L200.1 1 Z';
+var BODY = 'M160.2 97.1 L139.7 99.9 L101.5 115.2 L66.9 141.2 L34.9 173.1 L25.2 181.5 L22.1 196.7 L20.7 209.2 L20.4 224.5 L21.4 236.6 L30.4 278.3 L38.4 306.7 L55.1 354.6 L60.6 375.8 L63 388.9 L64.8 407.3 L65.1 474.6 L67.2 494.8 L70.3 508 L74.8 519.8 L80 529.1 L85.9 537.1 L95.3 546.1 L104.3 552 L114.7 556.5 L121.3 558.3 L133.5 559.7 L144.6 559.3 L155.3 557.2 L166.1 552.4 L174.1 546.5 L181.7 538.5 L189 528.1 L195.2 515.6 L200.1 501.4 L203.2 486.8 L204.9 469.4 L204.9 441.3 L203.6 418.8 L203.6 401.1 L208.4 345.6 L209.5 316.4 L211.9 288.3 L216.7 254.3 L220.2 235.9 L221.9 229.7 L227.5 221.7 L230.6 215.1 L233.4 206.8 L237.2 190.5 L239.3 172.1 L239.3 157.9 L238.6 151.6 L236.5 142.3 L234.4 137.1 L200.1 107.9 Z';
+var LINES = 'M131.7 560.4C99.5 558.5 75.3 535.3 67.8 499.1C65.2 486.7 64.8 479 64.4 437.7C64.2 418.2 64 401.8 63.9 401.3C63.8 400.7 63.5 397.9 63.2 395C61.3 377.1 57 361.2 45.8 329.4C35 299.2 29.8 279.8 22.6 244.4C18.7 225.4 19.2 208.8 24.4 183.5C26.2 174.5 26.2 174 24.5 167.2C20.4 150.7 20.8 143.9 26.4 132.5C30.5 124.3 36.6 117.1 41.6 114.5L43.9 113.3 L44 111.7C44 105.2 48.7 89.3 52.6 82.6C54.6 79.2 57.8 76.1 60.5 74.8L62.7 73.8 L62.7 71C62.7 63.2 65.9 51.8 69.6 46.2C75.4 37.4 80.6 34.3 88.2 34.8C95.5 35.4 102.1 39.4 105.7 45.5C106.3 46.5 106.7 47 106.6 46.7C104.9 40.1 104.6 31.2 105.9 27.4C108.2 21 113.8 15.5 120.6 13C124.9 11.5 132.5 11.5 136.8 13C145.4 16 150.2 21.6 152.6 31.7C155.1 42.3 154.9 57.2 152.2 65.4C151 68.9 151 70.1 152.9 77.7C155.1 86.8 157.8 90.2 161.4 88.7C165.5 86.9 165.8 80.4 162.3 66.6C159.7 56.6 160 38 162.8 27.4C166.7 12.7 175.6 2.3 185.9 0.2C203.1 -3.3 218.4 7.4 228.6 29.9C234.2 42.2 236.4 52.4 236.1 63.8C235.8 72.7 234.6 77.7 230.4 88.3C227.4 95.9 227.3 96.7 227.8 105.5C228 109.4 228.3 114.5 228.4 116.9L228.6 121.2 L230.5 125C238.3 140.8 240.6 151.1 240.2 167.9C239.9 181 238.8 189.5 235.6 201.9C232.5 214.5 229.8 220.9 225 227.2C222.4 230.6 220.8 237.2 217.8 256.1C212.7 287.7 211.2 302.4 210 332C209.5 344 208.3 359.8 207.2 370.9C204.4 398.2 204.1 409.2 205.5 433.9C206.1 444.7 206.1 466 205.6 473.1C203.5 502.7 194.5 526.5 179.3 542.7C166.8 556.1 151.8 561.7 131.7 560.4ZM149.7 556.9C178 550.8 197.8 521.3 202.8 478.1C203.5 471.2 203.6 443.9 202.9 429.4C201.9 409.6 202.3 396 204.6 371.9C206.6 351.4 207.2 342.8 207.9 327.2C209.1 299.9 211.6 278 216.9 247.4C219.5 232.6 220.6 228.9 223.5 225.1C232 214 238.5 184.9 237.8 161.5C237.4 149.5 235.2 140.8 229.2 128.3L226.3 122.4 L225.9 114.4C224.8 94.3 224.7 95.7 227.7 88C232.3 76.6 233.7 70.1 233.7 61.8C233.7 42.1 221.4 15.7 208.1 6.8C199.1 0.8 187.2 0.1 179.7 5.1C172.7 9.7 166.7 20.2 164.4 31.9C162.3 42.4 162.5 56.8 164.9 67C167.1 76.2 167.6 81.2 166.6 85.1C164.7 93.5 155.7 93.3 152.6 84.8C151.5 82 149.9 75.5 149.4 72.2L149 69.5 L146.8 70.5C143.9 71.9 140.3 72.1 140.1 70.9C140 70.3 140.2 70.1 141.5 69.9C148.9 68.7 150.8 65.6 151.9 53.8C153.1 39.6 150 25.7 144.2 20.1C138 14 126.2 12.4 118.4 16.6C114.1 18.9 109.2 25 108 29.7C106.5 35.4 108.8 48 113.6 60.5C116.2 67 119.8 70 126.9 71.4C129.8 72 130.4 72.5 128.8 73.3C127.4 73.9 123.3 73.1 120.1 71.5C118.6 70.7 117.3 70.2 117.2 70.3C117.2 70.3 117.4 71.9 117.8 73.8C120.3 86.1 119.5 90.6 113.9 93.4C111.4 94.7 111.3 93.4 113.7 91.5C115.7 90 116.7 88.6 115.4 89.1C113.9 89.6 111.7 89.4 110.7 88.6C108 86.7 107.3 82.7 107.6 71.9C108.1 52.8 104.6 43.5 95.1 39C90.6 36.9 84.5 36.5 81 38.1C77.8 39.5 72.7 45.2 70.2 50.2C66.8 56.9 64.2 69.6 65.1 74.8C67.3 87.5 77.3 94.5 90.9 92.9C93.1 92.6 93.2 92.6 93.2 93.3C93.2 94.6 91.2 95.2 86.6 95.2L82.6 95.2 L83.8 97.5C86.6 103.2 87.8 112.3 86.5 118.1C85.4 123 83.8 123 84.7 118.1C85.6 112.9 85.2 107.8 83.1 101.5C81.4 96.2 80.5 95 77.7 94C71.2 92 65 85.2 63.4 78.3C62.9 76.5 62.8 76.4 61.2 77.2C56.5 79.7 52.8 86.2 49.2 98.1C45.4 110.7 45.3 117.5 48.8 124.7C52.6 132.6 58.2 134.7 65.6 131C67.4 130.1 69.2 129.4 69.6 129.4C70.8 129.4 70.4 130.8 68.8 131.8C67.9 132.5 67.6 132.7 68 132.8C69.4 133.1 68.2 134.9 59.8 146.2C53.2 155 50.6 158 45.8 162.4C35.4 172.1 34.2 173.2 33.8 172.8C33.1 172.1 34.2 170.6 38.3 166.7C55.6 150.4 58.3 146.1 55.6 138.4C54.5 135.3 54.5 135.3 55.4 135.3C56.6 135.3 57.9 138.7 58.2 142.1L58.4 144.8 L60.1 142.4C61.1 141.1 63.1 138.5 64.6 136.6C66 134.7 67.2 133.1 67.2 133C67.2 133 66.2 133.3 65 133.8C61.5 135.3 57.2 135.4 54.3 134C49.2 131.6 45.1 125.2 44.1 118.1C43.8 115.9 43.9 115.9 41.7 117.3C36.3 120.7 29 131.3 26.1 139.9C23.5 147.8 23.6 153.4 27 166.2C28.7 172.8 28.6 175.4 26.3 186.8C21.5 210.6 21.3 225.3 25.6 246.3C32.7 280.9 38 299.7 50.5 335C58.3 357.1 61.6 369.4 64.4 386.2C66.5 398.9 66.6 400.7 66.9 437.9C67.2 474.7 67.4 480 69 491C74.5 528.6 96.2 553.2 127.6 557.6C131.7 558.1 146.1 557.7 149.7 556.9ZM66.3 141.7C65.7 140.2 81.1 126.6 92.1 118.9C114 103.6 134.5 96 155.8 95.5L162.7 95.4 L164.3 94.2C165.9 93 167.6 89.5 168.9 84.7C169.3 83.2 170.6 82.5 170.6 83.9C170.6 84.9 169.6 88.5 168.9 90.1C168.2 91.5 168.2 91.7 168.8 91.4C171.8 90.3 177.2 89.8 177.2 90.7C177.2 91 176.7 91.4 175.9 91.5C175.2 91.7 173.7 92 172.7 92.3C170.8 92.7 167.6 94.2 166.3 95.2C165.4 95.8 165.2 95.7 171.1 96.6C182 98.3 195.9 103.1 204.8 108.2C210.9 111.7 214.9 114.7 219.5 119.3C225.1 124.9 230.1 132.1 228.9 132.9C228.2 133.3 228.2 133.3 225.6 129.5C217.4 117.1 203.5 107.8 184.4 101.9C160.9 94.6 138.7 96.4 115 107.7C101.3 114.2 85.7 125.1 71 138.6C67.2 142.1 66.6 142.5 66.3 141.7ZM115.1 86.6C116.4 85.9 116.8 85.1 116.8 83.2C116.8 79.8 114.3 68.3 113.1 65.7C112.6 64.8 111.5 62.1 110.7 59.9C109.8 57.6 109.3 56.2 109.4 56.9C109.5 57.6 109.7 63.7 109.8 70.6C110.1 81.3 110.2 83.3 110.7 84.4C111.9 87 113.1 87.6 115.1 86.6Z';
+var TOEFULL = {1:[198,50,36,48],2:[131,54,24,42],3:[88,66,22,30],4:[64,106,20,30],5:[36,148,13,32]};
+var TOEPAD  = {1:[198,46,25,32],2:[131,44,18,24],3:[88,62,16,21],4:[62,104,13,21],5:[35,148,8,19]};
+var MH      = {1:[200,160,24,22],2:[150,135,16,15],3:[112,148,15,14],4:[80,168,14,14],5:[50,196,14,14]};
+var SUL     = {1:[198,96,30,8],2:[132,90,22,8],3:[90,98,18,8],4:[66,128,15,8],5:[40,164,12,8]};
+var FRAME = { R:{x:120,y:176}, L:{x:470,y:176} };   /* sheet position of each foot's 260x600 box */
+
+function toSheet(foot, x, y){ var f = FRAME[foot]; return foot === 'R' ? [f.x + x, f.y + y * FY] : [f.x + FOOT_W - x, f.y + y * FY]; }
+
+/* ---------- presets ---------- */
+function ellsFrom(table, digits){ return digits.map(function(d){ var t = table[d]; return {cx:t[0],cy:t[1],rx:t[2],ry:t[3]}; }); }
+function half(poly, side, mid){
+  if(side === 'full') return poly;
+  /* medial is the big-toe side, larger x in these coordinates */
+  var x0 = side === 'medial' ? mid : -20, x1 = side === 'medial' ? 300 : mid;
+  var ys = poly.map(function(p){return p[1];}), y0 = Math.min.apply(null,ys), y1 = Math.max.apply(null,ys);
+  return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+}
+var FF_BAND = [[-10,90],[270,90],[270,236],[180,226],[110,232],[60,248],[-10,262]];
+var HEEL_BOX = [[-10,410],[270,410],[270,570],[-10,570]];
+var FF_BOX = [[-10,90],[270,90],[270,250],[-10,268]];
+var PRESETS = [
+  {k:'metrel',  grp:'Reliefs',   label:'Metatarsal relief', act:'relief', unit:'mm', val:'5', digits:[2], dword:'met', geom:function(m){return {ell:ellsFrom(MH,m.digits)};}},
+  {k:'toerel',  grp:'Reliefs',   label:'Toe relief',        act:'relief', unit:'mm', val:'3', digits:[1], dword:'toe', geom:function(m){return {ell:ellsFrom(TOEPAD,m.digits)};}},
+  {k:'b5',      grp:'Reliefs',   label:'Base of 5th relief',act:'relief', unit:'mm', val:'5', geom:function(){return {ell:[{cx:60,cy:330,rx:13,ry:24}],clip:true};}},
+  {k:'nav',     grp:'Reliefs',   label:'Navicular relief',  act:'relief', unit:'mm', val:'5', geom:function(){return {ell:[{cx:194,cy:345,rx:15,ry:26}],clip:true};}},
+  {k:'spotrel', grp:'Reliefs',   label:'Spot relief',       act:'relief', unit:'mm', val:'5', geom:function(){return {ell:[{cx:135,cy:480,rx:20,ry:20}]};}},
+  {k:'metarch', grp:'Build ups', label:'Metatarsal arch',   act:'build',  unit:'level', val:'Moderate', geom:function(){return {poly:[[92,190],[124,178],[158,176],[170,204],[160,246],[134,276],[106,256],[90,222]],smooth:true};}},
+  {k:'crest',   grp:'Build ups', label:'Toe crest',         act:'build',  unit:'none', val:'', digits:[2,3,4], dword:'toe', geom:function(m){return {ell:ellsFrom(SUL,m.digits)};}},
+  {k:'filler',  grp:'Build ups', label:'Toe filler',        act:'build',  unit:'none', val:'', digits:[2], dword:'toe', geom:function(m){return {ell:ellsFrom(TOEFULL,m.digits),clip:true};}},
+  {k:'morton',  grp:'Build ups', label:'Morton extension',  act:'build',  unit:'in', val:'1/8', geom:function(){return {poly:[[172,190],[228,186],[244,140],[240,56],[216,6],[180,6],[160,56],[164,140]],smooth:true,clip:true};}},
+  {k:'spotbld', grp:'Build ups', label:'Spot build up',     act:'build',  unit:'mm', val:'3', geom:function(){return {ell:[{cx:128,cy:330,rx:20,ry:20}]};}},
+  {k:'post',    grp:'Posting and elevation', label:'Post', act:'build', unit:'mm', val:'', side:'medial', region:'hf', geom:function(m){ var r = POST_REGIONS[m.region] || POST_REGIONS.hf; return {poly:half([[-10,r.y0],[270,r.y0],[270,r.y1],[-10,r.y1]], m.side, r.mid),clip:true,body:true}; }},
+  {k:'heelel',  grp:'Posting and elevation', label:'Heel elevation', act:'build', unit:'in', val:'1/4', geom:function(){return {poly:HEEL_BOX,clip:true,body:true};}},
+  {k:'ffel',    grp:'Posting and elevation', label:'Forefoot elevation', act:'build', unit:'in', val:'1/8', geom:function(){return {poly:FF_BOX,clip:true,body:true};}},
+  {k:'poron',   grp:'Posting and elevation', label:'Poron forefoot pad', act:'build', unit:'in', val:'1/8', geom:function(){return {poly:FF_BOX,clip:true,body:true};}}
+];
+/* a post is medial or lateral, in one region of the foot */
+var POST_REGIONS = {
+  ff:  {label:'Forefoot', y0:90,  y1:250, mid:128},
+  mf:  {label:'Midfoot',  y0:250, y1:410, mid:136},
+  hf:  {label:'Hindfoot', y0:410, y1:570, mid:135},
+  full:{label:'Full foot', y0:90, y1:570, mid:132}
+};
+var PROBLEMS = ['Rubbing','Pinching','Pressure spot','Too high','Too low','Too tight','Edge digging in','Other'];
+var FIXES = [
+  {k:'deepen', label:'Deepen relief', cls:'cut'},
+  {k:'addrel', label:'Add relief', cls:'cut'},
+  {k:'addbld', label:'Add build up', cls:'add'},
+  {k:'reduce', label:'Reduce build up', cls:'flag'},
+  {k:'remove', label:'Remove', cls:'flag'},
+  {k:'smooth', label:'Smooth or trim', cls:'flag'},
+  {k:'assess', label:'Lab to assess', cls:'flag'}
+];
+var UNITS = {mm:'mm', 'in':'inch', deg:'degrees', level:'level', none:'no amount'};
+var FRACS = ['1/16','1/8','3/16','1/4','3/8','1/2','5/8','3/4','1'];
+var LEVELS = ['Mild','Moderate','Strong'];
+function preset(k){ for(var i=0;i<PRESETS.length;i++) if(PRESETS[i].k === k) return PRESETS[i]; return null; }
+
+/* ---------- state ---------- */
+var S = blankState();
+var UI = { foot:'R', sel:null, tool:'select', view:'feet', landmarks:true, ghost:null, drag:null, stroke:null, typing:null };
+var undoStack = [], redoStack = [], nextId = 1;
+var COACH = { on:false, i:0, timer:null, last:null, saved:null, typedAt:0 };
+/* motion bookkeeping. Start times are kept so a redraw in the middle of an animation carries on instead of restarting. */
+var FX = { fresh:{}, intro:0, reduce: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) };
+function fxMark(id, delay){ FX.fresh[id] = performance.now() + (delay || 0); }
+function fxAge(id){
+  var t = FX.fresh[id]; if(t === undefined || FX.reduce) return null;
+  var a = performance.now() - t; if(a > 1500){ delete FX.fresh[id]; return null; }
+  return a;
+}
+var VB = { cur:null, anim:null };
+var GAUGE_PREV = {};
+function toInitials(v){
+  /* clinician initials: 2 to 4 capital letters. An older full name becomes its initials. */
+  v = String(v || '').trim();
+  if(/\s/.test(v)) v = v.split(/\s+/).map(function(w){ return w.replace(/[^A-Za-z]/g,'').charAt(0); }).join('');
+  else if(v.replace(/[^A-Za-z]/g,'').length > 4) return '';   /* a single long word is a name, not initials: ask again */
+  v = v.replace(/[^A-Za-z]/g,'').toUpperCase();
+  return v.length > 4 ? '' : v;
+}
+function deviceInitials(){ var c = toInitials(LS.get(K_CLIN)); return /^[A-Z]{2,4}$/.test(c) ? c : ''; }
+function clinOk(){ return /^[A-Z]{2,4}$/.test(S.clin); }
+function blankState(){ return { v:1, mode:'new', side:'R', code:'', invoice:'', pid:'', visit:'', clin:'', gnote:'', feet:{R:[],L:[]} }; }
+
+function cleanState(o){
+  /* accept only known fields with safe types; used for drafts and working files */
+  var s = blankState();
+  if(!o || typeof o !== 'object') return s;
+  if(o.mode === 'adjust') s.mode = 'adjust';
+  if(o.side === 'L' || o.side === 'B') s.side = o.side;
+  ['code','invoice','pid','visit','clin','gnote'].forEach(function(k){ if(typeof o[k] === 'string') s[k] = o[k].slice(0, k === 'gnote' ? 220 : 40); });
+  s.clin = toInitials(s.clin);
+  s.code = s.code.toLowerCase().replace(/[^a-z]/g,'').slice(0,4);
+  if(!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s.visit)) s.visit = '';
+  ['R','L'].forEach(function(f){
+    var arr = o.feet && Array.isArray(o.feet[f]) ? o.feet[f] : [];
+    arr.slice(0,40).forEach(function(m){ var c = cleanMark(m); if(c) s.feet[f].push(c); });
+  });
+  return s;
+}
+function num(v, d, lo, hi){ v = Number(v); if(!isFinite(v)) return d; return Math.min(hi, Math.max(lo, v)); }
+function cleanMark(m){
+  if(!m || typeof m !== 'object') return null;
+  var c = { id: nextId++, k: 'free', act:'relief', unit:'mm', val:'', note:'', prob:'', fix:'', xf:{tx:0,ty:0,sx:1,sy:1} };
+  var oldPost = m.k === 'ffpost' ? 'ff' : (m.k === 'hfpost' ? 'hf' : '');   /* v0.1.0 and v0.1.1 working files */
+  var p = preset(oldPost ? 'post' : m.k);
+  if(p){ c.k = p.k; c.act = p.act; }
+  else if(m.k === 'prob'){ c.k = 'prob'; c.act = 'flag'; }
+  else {
+    c.k = 'free'; c.act = m.act === 'build' ? 'build' : 'relief';
+    if(!Array.isArray(m.pts) || m.pts.length < 3) return null;
+    c.pts = m.pts.slice(0,400).map(function(q){ return [num(q && q[0],0,-50,310), num(q && q[1],0,-50,650)]; });
+  }
+  if(m.k === 'prob'){ c.cx = num(m.cx,128,0,260); c.cy = num(m.cy,330,0,560); }
+  c.unit = UNITS.hasOwnProperty(m.unit) ? m.unit : (p ? p.unit : 'mm');
+  c.val = typeof m.val === 'string' ? m.val.slice(0,12) : '';
+  if(/^\s*-/.test(c.val)) c.val = '';
+  if(c.k === 'post'){
+    c.region = oldPost || (POST_REGIONS.hasOwnProperty(m.region) ? m.region : 'hf');
+    if(c.unit !== 'mm' && c.unit !== 'in' && c.unit !== 'deg'){ c.unit = 'mm'; c.val = ''; }
+    if(c.val && !isFinite(c.unit === 'in' ? fracToNum(c.val) : Number(c.val))) c.val = '';
+    var pwn = parseFloat(m.pw); c.pw = (isFinite(pwn) && pwn > 0 && pwn <= 200) ? String(Math.round(pwn * 10) / 10) : '';
+  }
+  c.note = typeof m.note === 'string' ? m.note.slice(0,90) : '';
+  c.prob = PROBLEMS.indexOf(m.prob) >= 0 ? m.prob : '';
+  c.fix = FIXES.some(function(f){return f.k === m.fix;}) ? m.fix : '';
+  if(p && p.digits){ c.digits = Array.isArray(m.digits) ? m.digits.filter(function(d){return d>=1&&d<=5&&d===Math.floor(d);}).filter(function(d,i,a){return a.indexOf(d)===i;}).sort() : p.digits.slice(); if(!c.digits.length) c.digits = p.digits.slice(); }
+  if(p && p.side){ c.side = m.side === 'lateral' ? 'lateral' : 'medial'; }
+  var x = m.xf || {};
+  c.xf = { tx:num(x.tx,0,-300,300), ty:num(x.ty,0,-650,650), sx:num(x.sx,1,0.15,6), sy:num(x.sy,1,0.15,6) };
+  return c;
+}
+
+/* ---------- geometry helpers ---------- */
+function baseGeom(m){
+  if(m.k === 'free') return {poly:m.pts, smooth:true};
+  if(m.k === 'prob') return {ell:[{cx:m.cx,cy:m.cy,rx:20,ry:20}]};
+  return preset(m.k).geom(m);
+}
+function bboxOf(g){
+  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  (g.ell||[]).forEach(function(e){ x0=Math.min(x0,e.cx-e.rx); x1=Math.max(x1,e.cx+e.rx); y0=Math.min(y0,e.cy-e.ry); y1=Math.max(y1,e.cy+e.ry); });
+  (g.poly||[]).forEach(function(p){ x0=Math.min(x0,p[0]); x1=Math.max(x1,p[0]); y0=Math.min(y0,p[1]); y1=Math.max(y1,p[1]); });
+  if(g.body){ x0=Math.max(x0,20); x1=Math.min(x1,240); y0=Math.max(y0,97); y1=Math.min(y1,560); }
+  return {x0:x0,y0:y0,x1:x1,y1:y1,cx:(x0+x1)/2,cy:(y0+y1)/2};
+}
+function applyXf(m){
+  var g = baseGeom(m), b = bboxOf(g), x = m.xf;
+  function tp(px,py){ return [b.cx + (px-b.cx)*x.sx + x.tx, b.cy + (py-b.cy)*x.sy + x.ty]; }
+  var out = {clip:!!g.clip, smooth:!!g.smooth, body:!!g.body, base:b};
+  if(g.ell) out.ell = g.ell.map(function(e){ var c = tp(e.cx,e.cy); return {cx:c[0],cy:c[1],rx:e.rx*x.sx,ry:e.ry*x.sy}; });
+  if(g.poly) out.poly = g.poly.map(function(p){ return tp(p[0],p[1]); });
+  var c0 = tp(b.x0,b.y0), c1 = tp(b.x1,b.y1);
+  out.box = {x0:c0[0],y0:c0[1],x1:c1[0],y1:c1[1],cx:(c0[0]+c1[0])/2,cy:(c0[1]+c1[1])/2};
+  return out;
+}
+function r1(n){ return Math.round(n*10)/10; }
+function smoothPath(pts){
+  var n = pts.length, d = 'M' + r1(pts[0][0]) + ' ' + r1(pts[0][1]);
+  for(var i=0;i<n;i++){
+    var p0=pts[(i-1+n)%n], p1=pts[i], p2=pts[(i+1)%n], p3=pts[(i+2)%n];
+    d += ' C' + r1(p1[0]+(p2[0]-p0[0])/6) + ' ' + r1(p1[1]+(p2[1]-p0[1])/6) + ' ' + r1(p2[0]-(p3[0]-p1[0])/6) + ' ' + r1(p2[1]-(p3[1]-p1[1])/6) + ' ' + r1(p2[0]) + ' ' + r1(p2[1]);
+  }
+  return d + ' Z';
+}
+function polyPath(pts){ return 'M' + pts.map(function(p){return r1(p[0])+' '+r1(p[1]);}).join(' L') + ' Z'; }
+function simplify(pts, minD){
+  var out = [pts[0]];
+  for(var i=1;i<pts.length;i++){ var l = out[out.length-1]; if(Math.hypot(pts[i][0]-l[0], pts[i][1]-l[1]) >= minD) out.push(pts[i]); }
+  return out;
+}
+
+/* ---------- wording ---------- */
+function listWords(a){ if(a.length <= 1) return a.join(''); return a.slice(0,-1).join(', ') + ' and ' + a[a.length-1]; }
+function markName(m){
+  if(m.k === 'free') return 'Drawn shape';
+  if(m.k === 'prob') return 'Problem area';
+  var p = preset(m.k), s = p.label;
+  if(m.k === 'post') s = (POST_REGIONS[m.region] || POST_REGIONS.hf).label + ' post';
+  if(m.digits) s += ', ' + p.dword + (m.digits.length > 1 ? 's ' : ' ') + listWords(m.digits);
+  if(m.side) s += ', ' + m.side + ' side';
+  return s;
+}
+/* ---------- post conversions: mm, inch fractions, degrees ---------- */
+function isPost(m){ return m.k === 'post'; }
+function fracToNum(f){ var p = String(f).trim().split(/[ -]/), n = 0; p.forEach(function(t){ var q = t.split('/'); n += q.length === 2 ? Number(q[0]) / Number(q[1]) : Number(q[0]); }); return isFinite(n) ? n : NaN; }
+function sixteenths(n){ /* 3 -> 3/16, 4 -> 1/4, 20 -> 1-1/4 (hyphen so a line break can never split it) */
+  var whole = Math.floor(n / 16), r = n % 16, d = 16;
+  while(r && r % 2 === 0){ r /= 2; d /= 2; }
+  return (whole ? String(whole) : '') + (whole && r ? '-' : '') + (r ? r + '/' + d : '');
+}
+function postValues(m){
+  /* returns the post height in all three units from whichever one was typed.
+     Degrees need the post width: height = width x tan(angle). */
+  var v = (m.val || '').trim(), w = parseFloat(m.pw), out = {mm:NaN, deg:NaN, inch:'', inchExact:false, w: (isFinite(w) && w > 0) ? w : NaN};
+  if(!v) return out;
+  if(m.unit === 'mm') out.mm = parseFloat(v);
+  else if(m.unit === 'in') out.mm = fracToNum(v) * 25.4;
+  else if(m.unit === 'deg'){ out.deg = parseFloat(v); if(isFinite(out.w) && out.deg >= 0 && out.deg < 80) out.mm = out.w * Math.tan(out.deg * Math.PI / 180); }
+  if(isFinite(out.mm)){
+    if(m.unit !== 'deg' && isFinite(out.w)) out.deg = Math.atan(out.mm / out.w) * 180 / Math.PI;
+    var n = Math.round(out.mm / 25.4 * 16);
+    if(n >= 1){ out.inch = sixteenths(n); out.inchExact = Math.abs(n / 16 * 25.4 - out.mm) < 0.06; }
+    else if(out.mm > 0) out.inch = 'under 1/16';
+  }
+  return out;
+}
+function fix1(n){ return String(Math.round(n * 10) / 10); }
+function postText(m){
+  var v = (m.val || '').trim(); if(!v) return 'AMOUNT?';
+  var pv = postValues(m), main, extra = [], nb = '\u00a0';   /* non-breaking space keeps a number with its unit */
+  if(m.unit === 'mm') main = v + nb + 'mm'; else if(m.unit === 'in') main = v + nb + 'inch'; else main = v + nb + 'degrees';
+  if(m.unit !== 'mm' && isFinite(pv.mm)) extra.push(fix1(pv.mm) + nb + 'mm');
+  if(m.unit !== 'in' && pv.inch) extra.push((pv.inchExact || pv.inch.indexOf('under') === 0 ? '' : 'about' + nb) + pv.inch.replace(' ', nb) + nb + 'inch');
+  if(m.unit !== 'deg' && isFinite(pv.deg)) extra.push(fix1(pv.deg) + nb + 'degrees');
+  if(isFinite(pv.w) && (m.unit === 'deg' || isFinite(pv.deg))) extra.push('post width ' + fix1(pv.w) + nb + 'mm');
+  return main + (extra.length ? ' (' + extra.join(', ') + ')' : '');
+}
+function amountText(m){
+  if(m.unit === 'none') return '';
+  if(isPost(m)) return postText(m);
+  var v = (m.val || '').trim();
+  if(!v) return 'AMOUNT?';
+  if(m.unit === 'mm') return v + ' mm';
+  if(m.unit === 'in') return v + ' inch';
+  if(m.unit === 'deg') return v + ' degrees';
+  return v;
+}
+function needsAmount(m){
+  if(m.unit === 'none') return false;
+  if(S.mode === 'adjust' && (m.fix === 'remove' || m.fix === 'smooth' || m.fix === 'assess' || !m.fix)) return false;
+  var v = (m.val || '').trim();
+  if(!v) return true;
+  if(m.unit === 'mm' || m.unit === 'in' || m.unit === 'deg'){ var n = m.unit === 'in' ? fracToNum(v) : Number(v); if(isFinite(n) && n <= 0) return true; }
+  return false;
+}
+function fixOf(k){ for(var i=0;i<FIXES.length;i++) if(FIXES[i].k === k) return FIXES[i]; return null; }
+function legendText(m){
+  var s = markName(m), a = amountText(m);
+  if(S.mode === 'adjust'){
+    if(m.prob) s += '. Problem: ' + m.prob.toLowerCase();
+    var f = fixOf(m.fix);
+    if(f){ s += '. Fix: ' + f.label.toLowerCase(); if(a && !(f.k === 'remove' || f.k === 'smooth' || f.k === 'assess')) s += ' ' + a; }
+    else s += '. Fix: NOT SET';
+  } else {
+    if(m.k === 'free') s += ': ' + (m.act === 'build' ? 'build up' : 'relief') + (a ? ', ' + a : '');
+    else if(m.k === 'prob') s += (m.prob ? ': ' + m.prob.toLowerCase() : '');
+    else if(a) s += ': ' + a;
+  }
+  if(m.note) s += '. Note: ' + m.note;
+  return s;
+}
+function styleOf(m){
+  if(S.mode === 'adjust'){ var f = fixOf(m.fix); return f ? f.cls : 'flag'; }
+  if(m.k === 'prob') return 'flag';
+  return m.act === 'build' ? 'add' : 'cut';
+}
+function fmtDate(iso){
+  if(!iso) return '';
+  var p = iso.split('-'), mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(p[1])-1];
+  return mo + ' ' + Number(p[2]) + ' ' + p[0];
+}
+var measCtx = null;
+function textW(str, size, bold){
+  /* real width of a line on the sheet, so capitals and wide letters wrap in time */
+  try{ if(!measCtx) measCtx = document.createElement('canvas').getContext('2d'); measCtx.font = (bold ? '700 ' : '') + size + 'px Arial, Helvetica, sans-serif'; return measCtx.measureText(str).width; }
+  catch(e){ return str.length * size * 0.62; }
+}
+function wrapW(text, maxW, size, bold){
+  var words = text.split(/[ \t\n\r]+/), lines = [], cur = '';   /* a non-breaking space is not a break point */
+  words.forEach(function(w){
+    while(textW(w, size, bold) > maxW && w.length > 1){
+      if(cur){ lines.push(cur); cur = ''; }
+      var n = w.length - 1; while(n > 1 && textW(w.slice(0,n), size, bold) > maxW) n--;
+      lines.push(w.slice(0,n)); w = w.slice(n);
+    }
+    if(!cur) cur = w; else if(textW(cur + ' ' + w, size, bold) <= maxW) cur += ' ' + w; else { lines.push(cur); cur = w; }
+  });
+  if(cur) lines.push(cur);
+  return lines;
+}
+function wrap(text, max){
+  var words = text.split(/[ \t\n\r]+/), lines = [], cur = '';   /* a non-breaking space is not a break point */
+  words.forEach(function(w){
+    while(w.length > max){ if(cur){ lines.push(cur); cur = ''; } lines.push(w.slice(0,max)); w = w.slice(max); }
+    if(!cur) cur = w; else if((cur + ' ' + w).length <= max) cur += ' ' + w; else { lines.push(cur); cur = w; }
+  });
+  if(cur) lines.push(cur);
+  return lines;
+}
+
+/* ---------- svg building ---------- */
+function E(name, attrs, kids){
+  var e = document.createElementNS(NS, name);
+  if(attrs) for(var k in attrs) if(attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k]);
+  if(kids !== undefined && kids !== null){
+    if(typeof kids === 'string') e.textContent = kids;
+    else kids.forEach(function(c){ if(c) e.appendChild(c); });
+  }
+  return e;
+}
+function T(x, y, str, size, o){
+  o = o || {};
+  return E('text', {x:x, y:y, 'font-family': o.black ? 'Arial Black, Arial, Helvetica, sans-serif' : (o.mono ? 'Consolas, Menlo, monospace' : 'Arial, Helvetica, sans-serif'),
+    'font-size':size, 'font-weight':o.bold ? '700' : (o.black ? '900' : '400'), fill:o.fill || INK, 'text-anchor':o.anchor || 'start',
+    'letter-spacing':o.ls || null, 'pointer-events':'none'}, str);
+}
+var sheet = document.getElementById('sheet');
+var logoNode = null;   /* parsed logo svg, cloned into the sheet */
+
+function footArt(foot){
+  var g = [];
+  var dim = (S.side !== 'B' && S.side !== foot);
+  g.push(E('path', {d:SIL, fill:'#f4f4f4'}));
+  g.push(E('path', {d:LINES, fill:INK}));
+  if(UI.landmarks){
+    var lm = {fill:'none', stroke:GREY, 'stroke-width':'1.1', 'stroke-dasharray':'4 3'};
+    [1,2,3,4,5].forEach(function(d){ var t = MH[d]; g.push(E('ellipse', Object.assign({cx:t[0],cy:t[1],rx:t[2],ry:t[3]}, lm))); });
+    [1,2,3,4,5].forEach(function(d){ var t = TOEPAD[d]; g.push(E('ellipse', Object.assign({cx:t[0],cy:t[1],rx:t[2]*0.8,ry:t[3]*0.8}, lm))); });
+    g.push(E('ellipse', Object.assign({cx:135,cy:486,rx:56,ry:60}, lm)));
+    g.push(E('ellipse', Object.assign({cx:60,cy:330,rx:11,ry:21}, lm)));
+    g.push(E('path', Object.assign({d:'M222 238 C186 258 166 300 168 344 C170 384 184 410 202 418'}, lm)));
+  }
+  var grp = E('g', {id:'art-'+foot, opacity: dim ? '0.22' : '1'}, g);
+  var ia = performance.now() - FX.intro;
+  if(FX.intro && !FX.reduce && ia < 1100){ grp.classList.add('fx-intro'); grp.style.animationDelay = r1((foot === 'L' ? 140 : 0) - ia) + 'ms'; }
+  return grp;
+}
+function landmarkLabels(foot){
+  /* upright text in sheet space, so the mirrored foot still reads correctly */
+  if(!UI.landmarks) return null;
+  if(S.side !== 'B' && S.side !== foot) return null;
+  var items = [[200,163,'1'],[150,138,'2'],[112,151,'3'],[80,171,'4'],[50,199,'5'],[135,490,'HEEL PAD'],[190,300,'ARCH']];
+  var g = [];
+  items.forEach(function(it){ var p = toSheet(foot, it[0], it[1]); g.push(T(p[0], p[1], it[2], it[2].length > 1 ? 9 : 10, {fill:GREY, anchor:'middle', ls: it[2].length > 1 ? '1' : null})); });
+  return E('g', {'pointer-events':'none'}, g);
+}
+
+function markNode(foot, m, tag){
+  var g = applyXf(m), st = styleOf(m), sel = (UI.sel && UI.sel.foot === foot && UI.sel.id === m.id);
+  var base = {stroke:INK, 'stroke-linejoin':'round', 'data-mark':m.id, 'class':'mk'};
+  if(st === 'cut'){ base.fill = 'url(#pat-cut)'; base['stroke-width'] = '2.2'; }
+  else if(st === 'add'){ base.fill = 'url(#pat-add)'; base['stroke-width'] = '2.2'; }
+  else { base.fill = '#ffffff'; base['fill-opacity'] = '0.35'; base['stroke-width'] = '3.2'; base['stroke-dasharray'] = '7 5'; }
+  var kids = [];
+  (g.ell||[]).forEach(function(e){ kids.push(E('ellipse', Object.assign({cx:r1(e.cx),cy:r1(e.cy),rx:r1(Math.max(2,e.rx)),ry:r1(Math.max(2,e.ry))}, base))); });
+  if(g.poly) kids.push(E('path', Object.assign({d: g.smooth ? smoothPath(g.poly) : polyPath(g.poly)}, base)));
+  var node = E('g', {'clip-path': g.clip ? (g.body ? 'url(#clip-body)' : 'url(#clip-foot)') : null}, kids);
+  var age = fxAge(m.id);
+  if(age !== null) kids.forEach(function(k){
+    if(st !== 'flag'){ k.setAttribute('pathLength','100'); k.classList.add('fx-draw'); k.style.animationDelay = r1(-age) + 'ms, ' + r1(220 - age) + 'ms'; }
+    else { k.classList.add('fx-pop'); k.style.animationDelay = r1(-age) + 'ms'; }
+  });
+  var wrapG = E('g', {}, [node]);
+  if(sel){
+    var b = g.box, pad = 5;
+    wrapG.appendChild(E('rect', {'data-ui':'1', x:r1(Math.min(b.x0,b.x1)-pad), y:r1(Math.min(b.y0,b.y1)-pad), width:r1(Math.abs(b.x1-b.x0)+pad*2), height:r1(Math.abs(b.y1-b.y0)+pad*2),
+      fill:'none', stroke:'#1f7ae0', 'stroke-width':'1.6', 'stroke-dasharray':'5 4', 'pointer-events':'none'}));
+    wrapG.appendChild(E('circle', {'data-ui':'1', 'data-handle':m.id, 'class': foot === 'L' ? 'hd hdl' : 'hd', cx:r1(b.x1+pad), cy:r1(b.y1+pad), r:22, fill:'#ffffff', 'fill-opacity':'0'}));
+    wrapG.appendChild(E('rect', {'data-ui':'1', 'data-handle':m.id, 'class': foot === 'L' ? 'hd hdl' : 'hd', x:r1(b.x1+pad-8), y:r1(b.y1+pad-8), width:16, height:16, rx:3, fill:'#1f7ae0', stroke:'#ffffff', 'stroke-width':'2'}));
+  }
+  return wrapG;
+}
+
+function calloutLayer(){
+  /* numbered badges in the margins with leader lines */
+  var g = [], legend = {R:[],L:[]};
+  ['R','L'].forEach(function(foot){
+    if(!(S.side === 'B' || S.side === foot)) return;
+    var cols = {lat:[], med:[]};
+    S.feet[foot].forEach(function(m, i){
+      var b = applyXf(m).box, ax = Math.min(Math.max(b.cx,24),238), ay = Math.min(Math.max(b.cy,10),552);
+      var tag = foot + (i+1);
+      legend[foot].push({tag:tag, m:m});
+      (ax < 128 ? cols.lat : cols.med).push({tag:tag, m:m, ax:ax, ay:ay});
+    });
+    if(UI.view === 'foot' && foot !== UI.foot && !VB.anim) return;
+    ['lat','med'].forEach(function(side){
+      var arr = cols[side].sort(function(a,b){ return a.ay - b.ay; });
+      var bx = side === 'lat' ? (foot === 'R' ? 84 : 766) : (foot === 'R' ? 404 : 446);
+      var lastY = 150, ys = [];
+      arr.forEach(function(c){ var p = toSheet(foot, c.ax, c.ay), by = Math.max(p[1], lastY + 29); lastY = by; ys.push(by); c.p = p; });
+      /* if the column ran past the bottom, walk back up so no two badges share a spot */
+      for(var j = ys.length - 1, lim = 760; j >= 0; j--){ ys[j] = Math.min(ys[j], lim); lim = ys[j] - 29; }
+      arr.forEach(function(c, j){
+        var p = c.p, by = ys[j];
+        var sel = UI.sel && UI.sel.foot === foot && UI.sel.id === c.m.id;
+        var age = fxAge(c.m.id);
+        /* the leader is drawn from the mark out to the margin */
+        var lead = E('line', {x1:r1(p[0]), y1:r1(p[1]), x2:bx, y2:by, stroke:INK, 'stroke-width':'1.1', 'pointer-events':'none'});
+        var dot = E('circle', {cx:r1(p[0]), cy:r1(p[1]), r:2.6, fill:INK, 'pointer-events':'none'});
+        var badge = E('g', {}, [
+          E('circle', {cx:bx, cy:by, r:13, fill:INK, stroke: sel ? '#1f7ae0' : '#ffffff', 'stroke-width': sel ? '3' : '1.5', 'data-badge':foot+':'+c.m.id, style:'cursor:pointer'}),
+          T(bx, by+4, c.tag, 11, {fill:'#ffffff', anchor:'middle', bold:true})]);
+        if(age !== null){
+          lead.setAttribute('pathLength','100'); lead.classList.add('fx-lead'); lead.style.animationDelay = r1(380 - age) + 'ms';
+          dot.classList.add('fx-pop'); dot.style.animationDelay = r1(300 - age) + 'ms';
+          badge.classList.add('fx-stamp'); badge.style.animationDelay = r1(620 - age) + 'ms';
+        }
+        g.push(lead); g.push(dot);
+        g.push(E('circle', {'data-ui':'1', cx:bx, cy:by, r:20, fill:'#ffffff', 'fill-opacity':'0', 'data-badge':foot+':'+c.m.id, style:'cursor:pointer'}));
+        g.push(badge);
+      });
+    });
+  });
+  return {node:E('g', {id:'callouts'}, g), legend:legend};
+}
+
+var LEG = {cut:false};   /* set when the sheet cannot hold every legend line or the whole note */
+function legendLayer(legend){
+  var g = [], top = 796;
+  LEG.cut = false;
+  g.push(E('line', {x1:40, y1:782, x2:810, y2:782, stroke:INK, 'stroke-width':'2'}));
+  /* note to the lab sits just above the key, up to three lines */
+  var noteLines = [];
+  if(S.gnote.trim()){
+    noteLines = wrapW('Note to lab: ' + S.gnote.trim().replace(/\s+/g,' '), 766, 11, true);
+    if(noteLines.length > 3){ noteLines = noteLines.slice(0,3); LEG.cut = true; }
+  }
+  var bottom = noteLines.length ? 1040 - noteLines.length * 13.5 - 6 : 1040;
+  noteLines.forEach(function(ln, i){ g.push(T(40, 1040 - (noteLines.length - 1 - i) * 13.5, ln, 11, {bold:true})); });
+  var feet = ['R','L'].filter(function(f){ return S.side === 'B' || S.side === f; });
+  var titles = {R:'RIGHT FOOT', L:'LEFT FOOT'}, colX = [40, 440];
+  var size = 13, cols, room = bottom - top - 20;
+  for(var tries = 0; tries < 8; tries++){
+    var maxW = 352 - size * 2.4, maxLines = Math.floor(room / (size + 4.5));
+    var lists = feet.map(function(f){
+      var lines = [];
+      legend[f].forEach(function(it){ wrapW(legendText(it.m), maxW, size, false).forEach(function(ln, i){ lines.push({tag: i === 0 ? it.tag : '', text: ln}); }); });
+      return lines;
+    });
+    cols = [];
+    if(feet.length === 2){ cols = [{title:titles.R, lines:lists[0]}, {title:titles.L, lines:lists[1]}]; }
+    else { /* one foot: its legend may run on into the second column */
+      cols = [{title:titles[feet[0]], lines:lists[0].slice(0, maxLines)}];
+      if(lists[0].length > maxLines) cols.push({title:titles[feet[0]] + ' (continued)', lines:lists[0].slice(maxLines)});
+    }
+    var fits = cols.every(function(c){ return c.lines.length <= maxLines; });
+    if(fits || size <= 8.7) { if(!fits) LEG.cut = true; break; }
+    size -= 0.7;
+  }
+  var lh = size + 4.5, cap = Math.floor(room / lh);
+  cols.forEach(function(c, ci){
+    var x = colX[ci];
+    g.push(T(x, top, c.title, 11, {black:true, ls:'1'}));
+    if(!c.lines.length) g.push(T(x, top + 20, 'No marks.', 11.5, {fill:GREY}));
+    c.lines.slice(0, cap).forEach(function(ln, i){
+      var y = top + 20 + i * lh;
+      if(ln.tag) g.push(T(x, y, ln.tag + '.', size, {bold:true}));
+      g.push(T(x + size * 2.4, y, ln.text, size));
+    });
+  });
+  if(feet.length === 1 && cols.length === 1){
+    var other = feet[0] === 'R' ? 'LEFT FOOT' : 'RIGHT FOOT';
+    g.push(T(colX[1], top, other + ': not on this order', 11, {black:true, ls:'1', fill:GREY}));
+  }
+  /* pattern key */
+  var ky = 1066;
+  g.push(E('line', {x1:40, y1:ky-13, x2:810, y2:ky-13, stroke:INK, 'stroke-width':'0.8'}));
+  var key = [['cut','Relief (take away)'],['add','Build up (add)'],['flag','Problem or other']];
+  key.forEach(function(k, i){
+    var x = 40 + i * 170, a = {x:x, y:ky-5, width:26, height:14, stroke:INK, 'stroke-width':'1.6'};
+    if(k[0] === 'cut') a.fill = 'url(#pat-cut)'; else if(k[0] === 'add') a.fill = 'url(#pat-add)'; else { a.fill = '#ffffff'; a['stroke-dasharray'] = '5 3'; a['stroke-width'] = '2.2'; }
+    g.push(E('rect', a)); g.push(T(x + 33, ky + 6, k[1], 10.5));
+  });
+  var now = new Date(), mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][now.getMonth()];
+  g.push(T(810, ky + 6, 'Made ' + mo + ' ' + now.getDate() + ' ' + now.getFullYear() + ' · CAST foot orthotic v' + BUILD, 9.5, {anchor:'end', fill:GREY}));
+  return E('g', {id:'legend', 'pointer-events':'none'}, g);
+}
+
+function headerLayer(){
+  var g = [];
+  if(logoNode){ var l = logoNode.cloneNode(true); l.setAttribute('x','40'); l.setAttribute('y','32'); l.setAttribute('width','250'); l.setAttribute('height','42'); l.setAttribute('preserveAspectRatio','xMinYMid meet'); g.push(l); }
+  else g.push(T(40, 62, 'YANKE BIONICS', 24, {black:true, ls:'1'}));
+  g.push(T(40, 104, 'PLANTAR MARKUP', 22, {black:true, ls:'1'}));
+  var adj = S.mode === 'adjust', chipW = adj ? 132 : 112;
+  g.push(E('rect', {x:282, y:85, width:chipW, height:24, fill: adj ? INK : '#ffffff', stroke:INK, 'stroke-width':'2'}));
+  g.push(T(282 + chipW/2, 102, adj ? 'ADJUSTMENT' : 'NEW ORDER', 13, {black:true, anchor:'middle', fill: adj ? '#ffffff' : INK, ls:'1'}));
+  g.push(T(40, 126, 'Sole view. You are looking at the bottom of the foot.', 10.5, {fill:GREY}));
+  /* ID stamp, top right corner */
+  var x = 548, w = 262;
+  g.push(E('rect', {x:x, y:24, width:w, height:124, fill:'#ffffff', stroke:INK, 'stroke-width':'2.5'}));
+  g.push(T(x+10, 39, 'PATIENT CODE', 9, {bold:true, ls:'1'}));
+  g.push(T(x+10, 68, S.code ? S.code : '____', 30, {mono:true, bold:true, ls:'3'}));
+  g.push(T(x+w-10, 39, 'SIDE', 9, {bold:true, ls:'1', anchor:'end'}));
+  g.push(T(x+w-10, 64, S.side === 'B' ? 'BILATERAL' : (S.side === 'R' ? 'RIGHT' : 'LEFT'), 16, {black:true, anchor:'end'}));
+  g.push(E('line', {x1:x, y1:78, x2:x+w, y2:78, stroke:INK, 'stroke-width':'1'}));
+  var rows = [];
+  if(S.invoice.trim()) rows.push('Invoice: ' + S.invoice.trim());
+  if(S.pid.trim()) rows.push('Patient ID: ' + S.pid.trim());
+  if(S.visit) rows.push('Visit: ' + fmtDate(S.visit));
+  rows.push('Clinician: ' + (S.clin || '____'));
+  if(!rows.length) rows.push('No other job details given');
+  /* one row per line at full width, so nothing typed is cut short */
+  rows.forEach(function(r, i){ var rw = textW(r, 10.5, false), fs = rw > w - 20 ? Math.max(6, 10.5 * (w - 20) / rw) : 10.5; g.push(T(x + 10, 93 + i * 15.5, r, Math.floor(fs * 10) / 10)); });
+  return E('g', {id:'header', 'pointer-events':'none'}, g);
+}
+
+function defs(){
+  var d = E('defs');
+  var cut = E('pattern', {id:'pat-cut', width:7, height:7, patternUnits:'userSpaceOnUse', patternTransform:'rotate(45)'}, [
+    E('rect', {width:7, height:7, fill:'#ffffff', 'fill-opacity':'0.6'}),
+    E('line', {x1:0, y1:0, x2:0, y2:7, stroke:INK, 'stroke-width':'2.4'})]);
+  var add = E('pattern', {id:'pat-add', width:8, height:8, patternUnits:'userSpaceOnUse'}, [
+    E('rect', {width:8, height:8, fill:GREEN, 'fill-opacity':'0.7'}),
+    E('circle', {cx:4, cy:4, r:1.5, fill:INK})]);
+  d.appendChild(cut); d.appendChild(add);
+  d.appendChild(E('clipPath', {id:'clip-foot'}, [E('path', {d:SIL})]));
+  d.appendChild(E('clipPath', {id:'clip-body'}, [E('path', {d:BODY})]));
+  return d;
+}
+
+function viewBoxNow(){
+  if(UI.view === 'full') return [0, 0, 850, 1100];
+  if(UI.view === 'foot') return UI.foot === 'R' ? [50, 146, 370, 640] : [430, 146, 370, 640];
+  return [30, 146, 790, 640];
+}
+function fitSheet(vbArg){
+  /* size the sheet to its box by hand so it never letterboxes */
+  var wrapEl = document.getElementById('sheetwrap'), vb = (vbArg && vbArg.length === 4) ? vbArg : (VB.anim ? VB.cur : viewBoxNow());
+  var aw = wrapEl.clientWidth - 12, ah = wrapEl.clientHeight - 12;
+  if(aw < 40 || ah < 40) return;
+  var k = Math.min(aw / vb[2], ah / vb[3]);
+  sheet.style.width = Math.floor(vb[2] * k) + 'px'; sheet.style.height = Math.floor(vb[3] * k) + 'px';
+}
+function tweenView(change){
+  /* glide the view from where it is to where it is going, instead of cutting */
+  var from = (VB.cur || viewBoxNow()).slice(); change(); var to = viewBoxNow();
+  if(FX.reduce || from.join() === to.join()){ VB.anim = null; VB.cur = to; refresh(); return; }
+  var t0 = performance.now(), dur = 340, me = {from:from, to:to};
+  VB.anim = me; VB.cur = from; refresh();
+  (function step(){
+    if(VB.anim !== me) return;
+    var t = Math.min(1, (performance.now() - t0) / dur), e = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+    VB.cur = from.map(function(v, i){ return v + (to[i] - v) * e; });
+    sheet.setAttribute('viewBox', VB.cur.map(r1).join(' ')); fitSheet(VB.cur);
+    if(t < 1) requestAnimationFrame(step); else { VB.anim = null; VB.cur = to; render(); }
+  })();
+}
+function ghostNode(k){
+  /* preview of where a preset will land, shown while the pointer is over its button */
+  var p = preset(k); if(!p) return null;
+  var m = newPresetMark(k), g = applyXf(m);
+  var a = {fill:'#1f7ae0', 'fill-opacity':'0.12', stroke:'#1f7ae0', 'stroke-width':'2.6', 'stroke-dasharray':'7 4', 'class':'fx-ants', 'pointer-events':'none'};
+  var kids = [];
+  (g.ell||[]).forEach(function(e){ kids.push(E('ellipse', Object.assign({cx:r1(e.cx),cy:r1(e.cy),rx:r1(e.rx),ry:r1(e.ry)}, a))); });
+  if(g.poly) kids.push(E('path', Object.assign({d: g.smooth ? smoothPath(g.poly) : polyPath(g.poly)}, a)));
+  return E('g', {'data-ui':'1', 'pointer-events':'none', 'clip-path': g.clip ? (g.body ? 'url(#clip-body)' : 'url(#clip-foot)') : null}, kids);
+}
+function chipText(m){
+  var a = amountText(m); if(isPost(m)) a = a.split(' (')[0];
+  if(S.mode === 'adjust'){ var f = fixOf(m.fix); if(!f) return 'no fix chosen'; if(f.k === 'remove' || f.k === 'smooth' || f.k === 'assess') return f.label.toLowerCase(); }
+  return a || '';
+}
+function render(){
+  while(sheet.firstChild) sheet.removeChild(sheet.firstChild);
+  sheet.appendChild(defs());
+  /* only what the current view shows is drawn; the export always draws the full sheet */
+  /* while the view is gliding, everything is drawn so nothing pops in at the end */
+  var gliding = !!VB.anim;
+  var vb = gliding ? [0, 0, 850, 1100] : viewBoxNow(), full = UI.view === 'full' || gliding;
+  sheet.appendChild(E('rect', {x:vb[0], y:vb[1], width:vb[2], height:vb[3], fill:'#ffffff', 'data-bg':'1'}));
+  if(full) sheet.appendChild(headerLayer());
+  ['R','L'].forEach(function(foot){
+    if(UI.view === 'foot' && foot !== UI.foot && !gliding) return;
+    var f = FRAME[foot], p = toSheet(foot, 0, 0);
+    var inUse = (S.side === 'B' || S.side === foot);
+    /* foot label and medial / lateral cues, upright */
+    var cx = f.x + FOOT_W/2;
+    sheet.appendChild(T(cx, 168, foot === 'R' ? 'RIGHT' : 'LEFT', 15, {black:true, anchor:'middle', ls:'2', fill: inUse ? INK : GREY}));
+    if(inUse){
+      var mp = toSheet(foot, 240, 300), lp = toSheet(foot, 10, 300);
+      sheet.appendChild(T(mp[0], mp[1], 'medial', 9, {fill:GREY, anchor:'middle'}));
+      sheet.appendChild(T(lp[0], lp[1], 'lateral', 9, {fill:GREY, anchor:'middle'}));
+    }
+    if(UI.foot === foot && inUse) sheet.appendChild(E('rect', {'data-ui':'1', x:f.x-12, y:152, width:FOOT_W+24, height:Math.round(FOOT_H*FY)+34, rx:10, fill:'none', stroke:'#1f7ae0', 'stroke-width':'1.5', 'stroke-dasharray':'2 6', 'pointer-events':'none'}));
+    var tr = foot === 'R' ? 'translate('+f.x+' '+f.y+') scale(1 '+FY+')' : 'translate('+(f.x+FOOT_W)+' '+f.y+') scale(-1 '+FY+')';
+    var grp = E('g', {id:'foot-'+foot, transform:tr, 'data-foot':foot});
+    grp.appendChild(E('rect', {x:-12, y:0, width:FOOT_W+24, height:FOOT_H+10, fill:'#ffffff', 'fill-opacity':'0', 'data-footbg':foot}));
+    grp.appendChild(footArt(foot));
+    if(inUse){
+      /* wide region marks go underneath so smaller marks on top of them stay easy to grab */
+      var wide = function(m){ return ['post','heelel','ffel','poron'].indexOf(m.k) >= 0; };
+      S.feet[foot].filter(wide).forEach(function(m){ grp.appendChild(markNode(foot, m)); });
+      S.feet[foot].filter(function(m){ return !wide(m); }).forEach(function(m){ grp.appendChild(markNode(foot, m)); });
+    }
+    if(UI.ghost && foot === UI.foot && inUse){ var gh = ghostNode(UI.ghost); if(gh) grp.appendChild(gh); }
+    if(UI.stroke && UI.stroke.foot === foot && UI.stroke.pts.length > 1)
+      grp.appendChild(E('path', {'data-ui':'1', d:'M' + UI.stroke.pts.map(function(q){return r1(q[0])+' '+r1(q[1]);}).join(' L'), fill:'none', stroke:'#1f7ae0', 'stroke-width':'2.5', 'stroke-linecap':'round', 'pointer-events':'none'}));
+    sheet.appendChild(grp);
+    var ll = landmarkLabels(foot); if(ll) sheet.appendChild(ll);
+    if(!inUse) sheet.appendChild(T(cx, f.y + 290, 'Not on this order', 12, {anchor:'middle', fill:GREY}));
+  });
+  var co = calloutLayer();
+  sheet.appendChild(co.node);
+  if(full) sheet.appendChild(legendLayer(co.legend));
+  /* a small tag rides with the selected mark so its amount is visible while you work */
+  var sm = selMark();
+  if(sm && (S.side === 'B' || S.side === UI.sel.foot) && !(UI.view === 'foot' && UI.sel.foot !== UI.foot)){
+    var sb = applyXf(sm).box, top = Math.min(sb.y0, sb.y1), tag = UI.sel.foot + (S.feet[UI.sel.foot].indexOf(sm) + 1), ct = chipText(sm);
+    var label = tag + (ct ? '  ' + ct : ''), cw = Math.max(34, label.length * 6.4 + 16);
+    var cp = toSheet(UI.sel.foot, Math.min(Math.max(sb.cx, 30), 230), top), cy = cp[1] - 30 < 156 ? toSheet(UI.sel.foot, 0, Math.max(sb.y0, sb.y1))[1] + 12 : cp[1] - 30;
+    sheet.appendChild(E('g', {'data-ui':'1', 'pointer-events':'none'}, [
+      E('rect', {x:r1(cp[0] - cw/2), y:r1(cy), width:r1(cw), height:20, rx:10, fill:'#1f7ae0'}),
+      T(cp[0], cy + 14, label, 11, {fill:'#ffffff', anchor:'middle', bold:true})]));
+  }
+  var show = gliding ? VB.cur : viewBoxNow();
+  if(!gliding) VB.cur = show;
+  sheet.setAttribute('viewBox', show.map(r1).join(' '));
+  fitSheet(show);
+  sheet.classList.toggle('draw', UI.tool === 'draw');
+}
+
+/* ---------- panels ---------- */
+function H(tag, attrs, kids){
+  var e = document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k === 'text') e.textContent = attrs[k]; else if(k === 'on') for(var ev in attrs.on) e.addEventListener(ev, attrs.on[ev]); else if(attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k]); }
+  if(kids) kids.forEach(function(c){ if(c) e.appendChild(c); });
+  return e;
+}
+function miniFoot(p){
+  /* a tiny foot showing where this mark lands */
+  var m = newPresetMark(p.k), g = p.geom(m), col = p.act === 'build' ? GREEN : '#ffffff';
+  var a = {fill:col, stroke:col, 'stroke-width':'16', 'stroke-linejoin':'round'}, kids = [];
+  (g.ell||[]).forEach(function(e){ kids.push(E('ellipse', Object.assign({cx:e.cx,cy:e.cy,rx:e.rx,ry:e.ry}, a))); });
+  if(g.poly) kids.push(E('path', Object.assign({d: g.smooth ? smoothPath(g.poly) : polyPath(g.poly)}, a)));
+  return E('svg', {viewBox:'0 0 260 560', width:20, height:43, 'aria-hidden':'true', focusable:'false'}, [
+    E('path', {d:SIL, fill:'#6a6264'}),
+    E('g', {'clip-path': g.body ? 'url(#clip-body)' : 'url(#clip-foot)'}, kids)]);
+}
+function setGhost(k){ if(UI.ghost === k) return; UI.ghost = k; render(); }
+function renderPalette(){
+  var root = document.getElementById('palette'); root.textContent = '';
+  root.appendChild(H('h2', {text:'Add to the ' + (UI.foot === 'R' ? 'right' : 'left') + ' foot'}));
+  var drawBtn = H('button', {type:'button', 'class':'pbtn wide' + (UI.tool === 'draw' ? ' on btn' : ''), id:'drawtool', on:{click:function(){ setTool(UI.tool === 'draw' ? 'select' : 'draw'); }}},
+    [H('i', {'class':'flag'}), H('span', {text: UI.tool === 'draw' ? 'Drawing: trace a shape on the foot (tap to cancel)' : 'Draw a shape (ulcer, scar, wound, anything unusual)'})]);
+  var g0 = H('div', {'class':'pgrid'}, [drawBtn]); root.appendChild(g0);
+  if(S.mode === 'adjust'){
+    root.appendChild(H('h2', {text:'What is wrong'}));
+    var pg = H('div', {'class':'pgrid'});
+    PROBLEMS.slice(0,7).forEach(function(pr){
+      pg.appendChild(H('button', {type:'button', 'class':'pbtn', on:{click:function(){ addProblem(pr); }}}, [H('i', {'class':'flag'}), H('span', {text:pr})]));
+    });
+    root.appendChild(pg);
+  }
+  var groups = [];
+  PRESETS.forEach(function(p){ if(groups.indexOf(p.grp) < 0) groups.push(p.grp); });
+  groups.forEach(function(gname){
+    root.appendChild(H('h2', {text:gname}));
+    var grid = H('div', {'class':'pgrid'});
+    PRESETS.filter(function(p){return p.grp === gname;}).forEach(function(p){
+      var pb = H('button', {type:'button', 'class':'pbtn', 'data-preset':p.k, on:{
+        click:function(){ UI.ghost = null; UI.ghostHold = p.k; addPreset(p.k); },
+        pointerenter:function(ev){ if(ev.pointerType === 'mouse' && UI.ghostHold !== p.k) setGhost(p.k); },
+        pointerleave:function(){ UI.ghostHold = null; setGhost(null); },
+        focus:function(){ if(pb.matches(':focus-visible')) setGhost(p.k); },
+        blur:function(){ setGhost(null); }}}, [H('span', {text:p.label})]);
+      pb.insertBefore(miniFoot(p), pb.firstChild);
+      grid.appendChild(pb);
+    });
+    root.appendChild(grid);
+  });
+}
+function selMark(){ if(!UI.sel) return null; var a = S.feet[UI.sel.foot]; for(var i=0;i<a.length;i++) if(a[i].id === UI.sel.id) return a[i]; return null; }
+function renderEditor(){
+  var root = document.getElementById('editor'); root.textContent = '';
+  var m = selMark();
+  root.appendChild(H('h2', {text:'Selected mark'}));
+  if(!m){ root.appendChild(H('div', {'class':'empty', text:'Nothing selected. Tap a mark on the foot, or add one from the list.'})); return; }
+  var idx = S.feet[UI.sel.foot].indexOf(m) + 1;
+  root.appendChild(H('div', {style:'font-weight:700;margin-bottom:4px', text: UI.sel.foot + idx + '. ' + markName(m)}));
+  var p = preset(m.k);
+  if(m.digits){
+    root.appendChild(H('label', {text:'Which ' + p.dword + 's (1 is the big toe side)'}));
+    var dg = H('div', {'class':'digits'});
+    [1,2,3,4,5].forEach(function(d){
+      dg.appendChild(H('button', {type:'button', 'class': m.digits.indexOf(d) >= 0 ? 'on' : '', 'data-digit':d, text:String(d), on:{click:function(){
+        var i = m.digits.indexOf(d);
+        if(i >= 0){ if(m.digits.length === 1){ toast('Keep at least one, or delete the mark.'); return; } m.digits.splice(i,1); } else { m.digits.push(d); m.digits.sort(); }
+        m.xf = {tx:0,ty:0,sx:1,sy:1}; commit();
+      }}}));
+    });
+    root.appendChild(dg);
+  }
+  if(m.k === 'post'){
+    root.appendChild(H('label', {text:'Which part of the foot'}));
+    var rg = H('div', {style:'display:grid;grid-template-columns:1fr 1fr;gap:6px'});
+    ['ff','mf','hf','full'].forEach(function(r){
+      rg.appendChild(H('button', {type:'button', 'class':'btn sm' + (m.region === r ? ' on' : ''), 'data-region':r, text:POST_REGIONS[r].label, on:{click:function(){ m.region = r; m.xf = {tx:0,ty:0,sx:1,sy:1}; commit(); }}}));
+    });
+    root.appendChild(rg);
+  }
+  if(m.side){
+    root.appendChild(H('label', {text:'Which side'}));
+    var sg = H('div', {'class':'seg'});
+    [['medial','Medial'],['lateral','Lateral']].forEach(function(o){
+      sg.appendChild(H('button', {type:'button', 'class': m.side === o[0] ? 'on' : '', 'data-side':o[0], text:o[1], on:{click:function(){ m.side = o[0]; m.xf = {tx:0,ty:0,sx:1,sy:1}; commit(); }}}));
+    });
+    root.appendChild(sg);
+  }
+  if(m.k === 'free' && S.mode === 'new'){
+    root.appendChild(H('label', {text:'What should the lab do here'}));
+    var ag = H('div', {'class':'seg'});
+    [['relief','Relief'],['build','Build up']].forEach(function(o){
+      ag.appendChild(H('button', {type:'button', 'class': m.act === o[0] ? 'on' : '', text:o[1], on:{click:function(){ m.act = o[0]; commit(); }}}));
+    });
+    root.appendChild(ag);
+  }
+  if(S.mode === 'adjust' || m.k === 'prob'){
+    root.appendChild(H('label', {'for':'ed-prob', text:'What is wrong'}));
+    var ps = H('select', {id:'ed-prob', on:{change:function(){ m.prob = ps.value; commit(); }}});
+    ps.appendChild(H('option', {value:'', text:'Not stated'}));
+    PROBLEMS.forEach(function(pr){ var o = H('option', {value:pr, text:pr}); if(m.prob === pr) o.selected = true; ps.appendChild(o); });
+    root.appendChild(ps);
+  }
+  if(S.mode === 'adjust'){
+    root.appendChild(H('label', {'for':'ed-fix', text:'What should the lab do'}));
+    var fs = H('select', {id:'ed-fix', on:{change:function(){ m.fix = fs.value; if(m.unit === 'none' && (m.fix === 'deepen' || m.fix === 'addrel' || m.fix === 'addbld' || m.fix === 'reduce')) m.unit = 'mm'; commit(); }}});
+    fs.appendChild(H('option', {value:'', text:'Choose a fix'}));
+    FIXES.forEach(function(f){ var o = H('option', {value:f.k, text:f.label}); if(m.fix === f.k) o.selected = true; fs.appendChild(o); });
+    root.appendChild(fs);
+  }
+  /* amount */
+  var hideAmt = (S.mode === 'adjust' && (m.fix === 'remove' || m.fix === 'smooth' || m.fix === 'assess')) || (S.mode === 'new' && m.k === 'prob');
+  if(!hideAmt && isPost(m)) postEditor(root, m);
+  else if(!hideAmt){
+    root.appendChild(H('label', {'for':'ed-val', text: S.mode === 'adjust' ? 'By how much' : 'How much'}));
+    var row = H('div', {'class':'amt'});
+    var us = H('select', {id:'ed-unit', style:'flex:0 0 112px', 'aria-label':'Unit', on:{change:function(){
+      m.unit = us.value; m.val = m.unit === 'level' ? 'Moderate' : (m.unit === 'in' ? '1/8' : (m.unit === 'mm' ? '5' : '')); commit(); }}});
+    Object.keys(UNITS).forEach(function(u){ var o = H('option', {value:u, text:UNITS[u]}); if(m.unit === u) o.selected = true; us.appendChild(o); });
+    if(m.unit === 'mm' || m.unit === 'deg'){
+      var step = 1, gset = null;
+      var inp = H('input', {type:'text', id:'ed-val', inputmode:'decimal', maxlength:'5', value:m.val, placeholder:'?', on:{input:function(){
+        var v = inp.value.replace(',', '.').replace(/[^0-9.]/g,''); var n = parseFloat(v);
+        m.val = isFinite(n) ? String(Math.min(99, Math.round(n*10)/10)) : ''; if(gset) gset(m.val); typed('val' + m.id); },
+        blur:function(){ if(inp.value !== m.val) inp.value = m.val; }}});
+      row.appendChild(H('button', {type:'button', 'class':'btn', 'aria-label':'Less', text:'-', on:{click:function(){ var n = parseFloat(m.val); n = isFinite(n) ? Math.max(0, n - step) : 0; m.val = String(Math.round(n*10)/10); commit(); }}}));
+      row.appendChild(inp);
+      row.appendChild(H('button', {type:'button', 'class':'btn', 'aria-label':'More', text:'+', on:{click:function(){ var n = parseFloat(m.val); n = isFinite(n) ? Math.min(99, n + step) : 1; m.val = String(Math.round(n*10)/10); commit(); }}}));
+    } else if(m.unit === 'in' || m.unit === 'level'){
+      var vs = H('select', {id:'ed-val', on:{change:function(){ m.val = vs.value; commit(); }}});
+      (m.unit === 'in' ? FRACS : LEVELS).forEach(function(v){ var o = H('option', {value:v, text:v}); if(m.val === v) o.selected = true; vs.appendChild(o); });
+      row.appendChild(vs);
+    }
+    row.appendChild(us);
+    root.appendChild(row);
+    if(m.unit === 'mm'){
+      /* where this amount sits against the usual 3 to 10 mm range */
+      var gg = H('div', {'class':'gauge', 'aria-hidden':'true'}), mk = H('div', {'class':'mk'});
+      gg.appendChild(H('div', {'class':'track'})); gg.appendChild(H('div', {'class':'band'})); gg.appendChild(mk);
+      [[0,'0'],[20,'3'],[66.7,'10'],[100,'15+']].forEach(function(l){ var e = H('div', {'class':'lab', text:l[1]}); e.style.left = l[0] + '%'; if(l[0] === 0) e.style.transform = 'none'; if(l[0] === 100) e.style.transform = 'translateX(-100%)'; gg.appendChild(e); });
+      var place = function(v){ var n = parseFloat(v); if(!isFinite(n)){ mk.style.opacity = '0.25'; mk.style.left = '0%'; mk.classList.remove('over'); } else { mk.style.opacity = '1'; mk.style.left = Math.min(100, n / 15 * 100) + '%'; mk.classList.toggle('over', n < 3 || n > 10); } };
+      place(GAUGE_PREV[m.id] !== undefined ? GAUGE_PREV[m.id] : m.val);
+      var target = m.val; requestAnimationFrame(function(){ place(target); });
+      GAUGE_PREV[m.id] = m.val;
+      gset = function(v){ place(v); GAUGE_PREV[m.id] = v; };
+      root.appendChild(gg);
+      root.appendChild(H('div', {'class':'hint', text:'Green is the usual 3 to 10 mm. Type any number if this one is outside that.'}));
+    }
+  }
+  root.appendChild(H('label', {'for':'ed-note', text:'Note for this mark (optional)'}));
+  var nt = H('input', {type:'text', id:'ed-note', maxlength:'90', value:m.note, placeholder:'Example: healing ulcer, keep clear', on:{input:function(){ m.note = nt.value.replace(/\s+/g,' ').replace(/^ /,'').slice(0,90); typed('note' + m.id); }}});
+  root.appendChild(nt);
+  root.appendChild(H('div', {'class':'row', style:'margin-top:10px'}, [
+    H('button', {type:'button', 'class':'btn sm', text:'Copy to other foot', on:{click:copySelToOther}}),
+    H('button', {type:'button', 'class':'btn sm', text:'Reset size', on:{click:function(){ m.xf.sx = 1; m.xf.sy = 1; commit(); }}}),
+    H('button', {type:'button', 'class':'btn sm danger', id:'delmark', text:'Delete', on:{click:deleteSel}})
+  ]));
+}
+var INCH16 = (function(){ var a = []; for(var i = 1; i <= 16; i++) a.push(sixteenths(i)); return a; })();
+function postEditor(root, m){
+  /* three linked boxes. Type in any one and the other two fill in. */
+  if(typeof m.pw !== 'string') m.pw = '';
+  root.appendChild(H('label', {text: (S.mode === 'adjust' ? 'Change the post by' : 'Post height') + ' (type in any box, the others convert)'}));
+  var grid = H('div', {style:'display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px'});
+  function numBox(id, lab){ var i = H('input', {type:'text', id:id, inputmode:'decimal', maxlength:'5', placeholder:'?', 'aria-label':lab, style:'text-align:center;font-weight:700'}); return i; }
+  var mmI = numBox('ed-post-mm', 'Millimeters'), dgI = numBox('ed-post-deg', 'Degrees');
+  var inS = H('select', {id:'ed-post-in', 'aria-label':'Inches'});
+  inS.appendChild(H('option', {value:'', text:'?'}));
+  INCH16.forEach(function(f){ inS.appendChild(H('option', {value:f, text:f})); });
+  var wI = numBox('ed-post-w', 'Post width in millimeters');
+  var note = H('div', {'class':'hint', id:'ed-post-hint'});
+  function cell(el, cap){ return H('div', {}, [el, H('div', {'class':'hint', style:'text-align:center', text:cap})]); }
+  grid.appendChild(cell(mmI, 'mm')); grid.appendChild(cell(inS, 'inch')); grid.appendChild(cell(dgI, 'degrees'));
+  root.appendChild(grid);
+  root.appendChild(H('label', {'for':'ed-post-w', text:'Post width in mm (needed for degrees)'}));
+  root.appendChild(wI); root.appendChild(note);
+  function clean(el, max){
+    var raw = el.value.replace(',', '.'), tidy = raw.replace(/[^0-9.]/g,''), n = parseFloat(tidy);
+    if(raw.indexOf('/') >= 0) toast('For a fraction, use the inch list.');
+    if(tidy !== raw) el.value = tidy;                       /* letters and minus signs drop out as you type */
+    if(isFinite(n) && n > max){ el.value = String(max); toast('The most this box takes is ' + max + '.'); }
+    return isFinite(n) ? String(Math.min(max, Math.round(n * 10) / 10)) : '';
+  }
+  function fill(skip){
+    var pv = postValues(m), ae = document.activeElement;
+    if(skip !== mmI && ae !== mmI) mmI.value = m.unit === 'mm' ? m.val : (isFinite(pv.mm) ? fix1(pv.mm) : '');
+    if(skip !== dgI && ae !== dgI) dgI.value = m.unit === 'deg' ? m.val : (isFinite(pv.deg) ? fix1(pv.deg) : '');
+    if(skip !== inS){ var want = m.unit === 'in' ? m.val : (INCH16.indexOf(pv.inch) >= 0 ? pv.inch : ''); if(inS.value !== want) inS.value = want; }
+    if(skip !== wI && ae !== wI) wI.value = m.pw;
+    [mmI, inS, dgI].forEach(function(el){ el.style.borderColor = ''; });
+    var src = m.unit === 'mm' ? mmI : (m.unit === 'in' ? inS : dgI);
+    if((m.val || '').trim()) src.style.borderColor = '#b0d235';
+    var t = '';
+    if(!(m.val || '').trim()) t = 'No amount yet.';
+    else if(!isFinite(pv.w)) t = m.unit === 'deg' ? 'Add the post width to see mm and inches.' : 'Add the post width to see degrees.';
+    else if(pv.inch && !pv.inchExact && m.unit !== 'in' && pv.inch.indexOf('under') !== 0) t = 'Inches are rounded to the nearest 1/16. The lab sees the number you typed first.';
+    else if(isFinite(pv.mm) && pv.mm > 25.4 * 1.03) t = 'Over 1 inch, so the inch box stays empty. The sheet still prints the inch value.';
+    else t = 'The lab sees the number you typed first, with the others beside it.';
+    note.textContent = t;
+  }
+  mmI.addEventListener('input', function(){ m.unit = 'mm'; m.val = clean(mmI, 99); fill(mmI); typed('pmm' + m.id); });
+  dgI.addEventListener('input', function(){ m.unit = 'deg'; m.val = clean(dgI, 45); fill(dgI); typed('pdg' + m.id); });
+  wI.addEventListener('input', function(){ m.pw = clean(wI, 200); fill(wI); typed('pw' + m.id); });
+  inS.addEventListener('change', function(){ if(inS.value){ m.unit = 'in'; m.val = inS.value; } else { m.val = ''; } fill(inS); UI.typing = null; typed('pin' + m.id); });
+  [mmI, dgI, wI].forEach(function(el){ el.addEventListener('blur', function(){ fill(null); }); });
+  /* a box may already hold a converted number: select it on entry so typing replaces it */
+  [mmI, dgI, wI].forEach(function(el){
+    var fresh = false;
+    el.addEventListener('focus', function(){ try{ el.select(); fresh = true; }catch(e){} });
+    el.addEventListener('mouseup', function(ev){ if(fresh){ ev.preventDefault(); fresh = false; } });
+    el.addEventListener('input', function(){ fresh = false; });
+  });
+  fill(null);
+}
+function syncChrome(){
+  if(document.body.dataset.mode !== S.mode) document.body.dataset.mode = S.mode;
+  document.querySelectorAll('#modeseg button').forEach(function(b){ b.classList.toggle('on', b.dataset.mode === S.mode); });
+  document.querySelectorAll('#sideseg button').forEach(function(b){ b.classList.toggle('on', b.dataset.side === S.side); });
+  document.querySelectorAll('#footseg button').forEach(function(b){ b.classList.toggle('on', b.dataset.foot === UI.foot); b.disabled = !(S.side === 'B' || S.side === b.dataset.foot); });
+  document.getElementById('undo').disabled = !undoStack.length;
+  document.getElementById('redo').disabled = !redoStack.length;
+  document.getElementById('lmk').classList.toggle('on', UI.landmarks);
+  document.getElementById('viewbtn').textContent = 'View: ' + ({foot:'one foot', feet:'both feet', full:'full sheet'})[UI.view];
+  var ok = codeOk();
+  document.getElementById('codehint').classList.toggle('err', !!S.code && !ok);
+  document.getElementById('clinhint').classList.toggle('err', !!S.clin && !clinOk());
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.toggle('on', document.body.dataset.open === b.dataset.tab); });
+}
+function syncInputs(){
+  ['code','invoice','pid','visit','clin','gnote'].forEach(function(k){ var e = document.getElementById(k); if(e.value !== S[k]) e.value = S[k]; });
+}
+function refresh(){ render(); renderPalette(); renderEditor(); syncChrome(); coachSync(); }
+function codeOk(){ return /^[a-z]{2,4}$/.test(S.code); }
+
+/* ---------- actions ---------- */
+function snapshot(){ return JSON.stringify(S); }
+function saveDraft(){ if(!COACH.on) SS.set(K_DRAFT, lastSnap); }   /* practice marks never become the saved draft */
+var lastSnap = null;
+function commit(){
+  /* call after any change to S */
+  var now = snapshot();
+  if(lastSnap !== null && now !== lastSnap){ undoStack.push(lastSnap); if(undoStack.length > 80) undoStack.shift(); redoStack.length = 0; }
+  lastSnap = now; UI.typing = null;
+  saveDraft();
+  refresh();
+}
+function typed(key){
+  /* a field changed while typing: save and redraw the sheet without rebuilding the panels,
+     so the next click still lands. One undo step per field visit. */
+  var now = snapshot();
+  if(now === lastSnap) return;
+  if(UI.typing !== key){ undoStack.push(lastSnap); if(undoStack.length > 80) undoStack.shift(); redoStack.length = 0; UI.typing = key; }
+  lastSnap = now; saveDraft(); COACH.typedAt = Date.now();
+  render(); syncChrome(); coachSync();
+}
+function clampXf(m){
+  var b = bboxOf(baseGeom(m));
+  m.xf.tx = Math.min(250 - b.cx, Math.max(10 - b.cx, m.xf.tx));
+  m.xf.ty = Math.min(555 - b.cy, Math.max(10 - b.cy, m.xf.ty));
+}
+function restore(json){
+  var keepSel = UI.sel;
+  S = cleanState(JSON.parse(json)); lastSnap = snapshot(); saveDraft();
+  UI.sel = null; if(!(S.side === 'B' || S.side === UI.foot)) UI.foot = S.side;
+  syncInputs(); refresh();
+}
+function undo(){ if(!undoStack.length) return; redoStack.push(lastSnap); restore(undoStack.pop()); }
+function redo(){ if(!redoStack.length) return; undoStack.push(lastSnap); restore(redoStack.pop()); }
+function setTool(t){ UI.tool = t; UI.stroke = null; if(t === 'draw'){ UI.sel = null; if(narrow()) closePanels(); toast('Trace the shape on the foot. Lift to finish.'); } refresh(); }
+function narrow(){ return window.matchMedia('(max-width:1050px)').matches; }
+function closePanels(){ delete document.body.dataset.open; syncChrome(); }
+function activeFootUsable(){ return S.side === 'B' || S.side === UI.foot; }
+function addMark(m){
+  if(!activeFootUsable()) UI.foot = S.side;
+  if(S.feet[UI.foot].length >= 12){ toast('12 marks is the most one foot can hold on a sheet.'); return null; }
+  m.id = nextId++; S.feet[UI.foot].push(m);
+  UI.sel = {foot:UI.foot, id:m.id}; fxMark(m.id); UI.tool = 'select';
+  commit();
+  if(narrow()){ document.body.dataset.open = 'edit'; syncChrome(); }
+  return m;
+}
+function newPresetMark(k){
+  var p = preset(k);
+  var m = {k:k, act:p.act, unit:p.unit, val:p.val, note:'', prob:'', fix:'', xf:{tx:0,ty:0,sx:1,sy:1}};
+  if(p.digits) m.digits = p.digits.slice();
+  if(p.side) m.side = p.side;
+  if(p.region) m.region = p.region;
+  if(isPost(m)) m.pw = '';
+  return m;
+}
+function addPreset(k){
+  var p = preset(k), m = newPresetMark(k);
+  if(S.mode === 'adjust') m.fix = p.act === 'build' ? 'reduce' : 'deepen';
+  /* nudge a repeat of the same spot preset so it does not hide the first */
+  var same = S.feet[UI.foot].filter(function(o){ return o.k === k; }).length;
+  if(same && !p.digits){ var o = ((same - 1) % 5) + 1; m.xf.tx = (same % 2 ? 1 : -1) * 12 * o; m.xf.ty = -16 * o; clampXf(m); }
+  addMark(m);
+}
+function addProblem(pr){
+  var n = S.feet[UI.foot].filter(function(o){ return o.k === 'prob'; }).length;
+  addMark({k:'prob', act:'flag', unit:'mm', val:'', note:'', prob:pr, fix:'', cx:128 + (n%3)*30 - 30, cy:290 + (Math.floor(n/3)%4)*44, xf:{tx:0,ty:0,sx:1,sy:1}});
+}
+function deleteSel(){
+  var m = selMark(); if(!m) return;
+  var a = S.feet[UI.sel.foot]; a.splice(a.indexOf(m),1); UI.sel = null; commit();
+}
+function cloneMark(m){ var c = JSON.parse(JSON.stringify(m)); c.id = nextId++; return c; }
+function copySelToOther(){
+  var m = selMark(); if(!m) return;
+  var other = UI.sel.foot === 'R' ? 'L' : 'R';
+  if(S.feet[other].length >= 12){ toast('The other foot is full.'); return; }
+  var cm = cloneMark(m); fxMark(cm.id);
+  S.side = 'B'; S.feet[other].push(cm); commit(); toast('Copied to the ' + (other === 'R' ? 'right' : 'left') + ' foot, mirrored.');
+}
+function mirrorAll(){
+  var from = UI.foot, to = from === 'R' ? 'L' : 'R';
+  if(!S.feet[from].length){ toast('No marks on the ' + (from === 'R' ? 'right' : 'left') + ' foot to mirror.'); return; }
+  if(S.feet[to].length && !window.confirm('Replace the marks on the ' + (to === 'R' ? 'right' : 'left') + ' foot with a mirror of this foot?')) return;
+  S.feet[to] = S.feet[from].map(cloneMark); S.feet[to].forEach(function(c, i){ fxMark(c.id, i * 90); }); S.side = 'B'; commit();
+  toast('Mirrored to the ' + (to === 'R' ? 'right' : 'left') + ' foot. Each side can still be edited on its own.');
+}
+function setSide(side){
+  if(side === S.side) return;
+  S.side = side; if(side !== 'B') UI.foot = side;
+  if(UI.sel && !(side === 'B' || side === UI.sel.foot)) UI.sel = null;
+  commit();
+}
+function loadExample(){
+  if(COACH.on) coachEnd();
+  if((S.feet.R.length || S.feet.L.length) && !window.confirm('Replace the current markup with the example?')) return;
+  var clin = S.clin;
+  S = cleanState({mode:'new', side:'B', code:'jsmi', invoice:'48213', visit:'2026-12-14', clin:clin || 'EX', gnote:'Example only. Not a real patient.',
+    feet:{R:[
+      {k:'metrel', digits:[2,3], unit:'mm', val:'5'},
+      {k:'metarch', unit:'level', val:'Moderate'},
+      {k:'free', act:'relief', unit:'mm', val:'4', note:'healing ulcer, keep clear', pts:[[108,450],[124,432],[148,436],[160,456],[152,480],[128,488],[110,474]]},
+      {k:'heelel', unit:'in', val:'1/4'}
+    ], L:[
+      {k:'b5', unit:'mm', val:'6'},
+      {k:'morton', unit:'in', val:'1/8'}
+    ]}});
+  var n = 0; ['R','L'].forEach(function(f){ S.feet[f].forEach(function(mk){ fxMark(mk.id, (n++) * 110); }); });
+  UI.sel = null; UI.foot = 'R'; syncInputs(); commit(); toast('Example loaded. Tap any mark to change it.');
+}
+function clearAll(){
+  if(COACH.on){ if(window.confirm('End the walkthrough and clear the practice marks?')) coachEnd(); return; }
+  if(!window.confirm('Clear everything and start a new markup?')) return;
+  var clin = S.clin; S = blankState(); S.clin = clin; UI.sel = null; UI.foot = 'R'; syncInputs(); commit();
+}
+
+/* ---------- pointer handling on the sheet ---------- */
+function footPoint(foot, ev){
+  var g = document.getElementById('foot-' + foot); if(!g) return null;
+  var m = g.getScreenCTM(); if(!m) return null;
+  var p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
+  return [p.x, p.y];
+}
+function findMark(foot, id){ var a = S.feet[foot]; for(var i=0;i<a.length;i++) if(a[i].id === id) return a[i]; return null; }
+sheet.addEventListener('pointerdown', function(ev){
+  if(ev.button !== undefined && ev.button > 0) return;
+  var t = ev.target, footEl = t.closest ? t.closest('[data-foot]') : null, foot = footEl ? footEl.getAttribute('data-foot') : null;
+  if(t.getAttribute && t.getAttribute('data-badge')){
+    var pr = t.getAttribute('data-badge').split(':'); UI.foot = pr[0]; UI.sel = {foot:pr[0], id:Number(pr[1])}; UI.tool = 'select'; refresh();
+    if(narrow()){ document.body.dataset.open = 'edit'; syncChrome(); } return;
+  }
+  if(!foot || !(S.side === 'B' || S.side === foot)){ if(UI.sel){ UI.sel = null; refresh(); } return; }
+  ev.preventDefault();
+  /* leave any field first so what was typed is kept */
+  var ae = document.activeElement; if(ae && ae !== document.body && ae.blur && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) ae.blur();
+  UI.typing = null;
+  try{ sheet.setPointerCapture(ev.pointerId); }catch(e){}
+  var pt = footPoint(foot, ev);
+  if(UI.tool === 'draw'){
+    UI.foot = foot; UI.sel = null; UI.stroke = {foot:foot, pts:[[Math.min(256,Math.max(4,pt[0])), Math.min(556,Math.max(4,pt[1]))]]}; UI.drag = {type:'draw', foot:foot}; render(); return;
+  }
+  var hid = t.getAttribute('data-handle'), mid = t.getAttribute('data-mark');
+  if(hid){
+    var hm = findMark(foot, Number(hid)); if(!hm) return;
+    UI.drag = {type:'resize', foot:foot, m:hm, base:bboxOf(baseGeom(hm)), moved:false}; return;
+  }
+  if(mid){
+    var mm = findMark(foot, Number(mid)); if(!mm) return;
+    UI.foot = foot; UI.sel = {foot:foot, id:mm.id};
+    UI.drag = {type:'move', foot:foot, m:mm, start:pt, tx:mm.xf.tx, ty:mm.xf.ty, moved:false};
+    refresh(); return;
+  }
+  /* empty part of the foot */
+  var changed = UI.foot !== foot || UI.sel; UI.foot = foot; UI.sel = null; if(changed) refresh();
+});
+sheet.addEventListener('pointermove', function(ev){
+  var d = UI.drag; if(!d) return;
+  var pt = footPoint(d.foot, ev); if(!pt) return;
+  if(d.type === 'draw'){
+    var last = UI.stroke.pts[UI.stroke.pts.length-1];
+    if(Math.hypot(pt[0]-last[0], pt[1]-last[1]) > 2 && UI.stroke.pts.length < 1500){ UI.stroke.pts.push([Math.min(256,Math.max(4,pt[0])), Math.min(556,Math.max(4,pt[1]))]); render(); }
+  } else if(d.type === 'move'){
+    var dx = pt[0]-d.start[0], dy = pt[1]-d.start[1];
+    if(!d.moved && Math.hypot(dx,dy) < 2) return;
+    d.moved = true;
+    d.m.xf.tx = d.tx + dx; d.m.xf.ty = d.ty + dy; clampXf(d.m);
+    render();
+  } else if(d.type === 'resize'){
+    d.moved = true;
+    var hw = Math.max(4, d.base.x1 - d.base.cx), hh = Math.max(4, d.base.y1 - d.base.cy);
+    d.m.xf.sx = Math.min(6, Math.max(0.15, (pt[0] - 5 - d.base.cx - d.m.xf.tx) / hw));
+    d.m.xf.sy = Math.min(6, Math.max(0.15, (pt[1] - 5 - d.base.cy - d.m.xf.ty) / hh));
+    render();
+  }
+});
+function endDrag(ev){
+  var d = UI.drag; if(!d) return; UI.drag = null;
+  try{ sheet.releasePointerCapture(ev.pointerId); }catch(e){}
+  if(d.type === 'draw'){
+    var pts = simplify(UI.stroke.pts, 5); UI.stroke = null;
+    var xs = pts.map(function(p){return p[0];}), ys = pts.map(function(p){return p[1];});
+    var w = Math.max.apply(null,xs) - Math.min.apply(null,xs), h = Math.max.apply(null,ys) - Math.min.apply(null,ys);
+    if(pts.length < 4 || (w < 8 && h < 8)){ toast('That was too small to be a shape. Drag around the area to trace it.'); refresh(); return; }
+    UI.foot = d.foot;
+    var m = {k:'free', act:'relief', unit:'mm', val:'', note:'', prob:'', fix: S.mode === 'adjust' ? 'addrel' : '', pts:pts.slice(0,400), xf:{tx:0,ty:0,sx:1,sy:1}};
+    if(addMark(m)) toast('Shape added. Set how much relief or build up it needs.');
+    else { UI.tool = 'select'; refresh(); }
+    return;
+  }
+  if(d.moved) commit();
+}
+sheet.addEventListener('pointerup', endDrag);
+sheet.addEventListener('pointercancel', function(ev){ if(UI.drag && UI.drag.type === 'draw'){ UI.stroke = null; UI.drag = null; refresh(); } else endDrag(ev); });
+
+document.addEventListener('keydown', function(ev){
+  var tag = (ev.target.tagName || '').toLowerCase();
+  if(tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  if(document.querySelector('dialog[open]')) return;
+  var z = (ev.ctrlKey || ev.metaKey) && !ev.altKey;
+  if(z && ev.key.toLowerCase() === 'z'){ ev.preventDefault(); if(ev.shiftKey) redo(); else undo(); return; }
+  if(z && ev.key.toLowerCase() === 'y'){ ev.preventDefault(); redo(); return; }
+  if(ev.key === 'Escape'){ if(UI.tool === 'draw') setTool('select'); else if(UI.sel){ UI.sel = null; refresh(); } return; }
+  var m = selMark(); if(!m) return;
+  if(ev.key === 'Delete' || ev.key === 'Backspace'){ ev.preventDefault(); deleteSel(); return; }
+  var step = ev.shiftKey ? 10 : 2, dir = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[ev.key];
+  if(dir){ ev.preventDefault(); var sx = UI.sel.foot === 'L' ? -1 : 1; m.xf.tx += dir[0]*step*sx; m.xf.ty += dir[1]*step; clampXf(m); commit(); }
+});
+
+/* ---------- export ---------- */
+function sheetString(){
+  var was = {view:UI.view, sel:UI.sel, stroke:UI.stroke, ghost:UI.ghost, fresh:FX.fresh, intro:FX.intro};
+  VB.anim = null;                                   /* stop any view glide so the full sheet is what gets drawn */
+  FX.fresh = {}; FX.intro = 0;                      /* the export is drawn at rest, no motion state in it */
+  UI.view = 'full'; UI.sel = null; UI.stroke = null; UI.ghost = null; render();
+  var c = sheet.cloneNode(true);
+  UI.view = was.view; UI.sel = was.sel; UI.stroke = was.stroke; UI.ghost = was.ghost; FX.fresh = was.fresh; FX.intro = was.intro; render();
+  c.querySelectorAll('[data-ui]').forEach(function(n){ n.parentNode.removeChild(n); });
+  c.querySelectorAll('[class]').forEach(function(n){
+    var keep = (n.getAttribute('class') || '').split(/\s+/).filter(function(k){ return k && k.indexOf('fx-') !== 0; });
+    if(keep.length) n.setAttribute('class', keep.join(' ')); else n.removeAttribute('class');
+  });
+  c.querySelectorAll('[pathLength]').forEach(function(n){ n.removeAttribute('pathLength'); });
+  c.removeAttribute('id'); c.removeAttribute('class'); c.removeAttribute('role'); c.removeAttribute('aria-label');
+  c.setAttribute('viewBox','0 0 850 1100'); c.setAttribute('width','1700'); c.setAttribute('height','2200');
+  c.setAttribute('xmlns', NS);
+  return new XMLSerializer().serializeToString(c);
+}
+function rasterize(){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(new Blob([sheetString()], {type:'image/svg+xml;charset=utf-8'}));
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var cv = document.createElement('canvas'); cv.width = 1700; cv.height = 2200;
+        var cx = cv.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0,0,1700,2200); cx.drawImage(img, 0, 0, 1700, 2200);
+        URL.revokeObjectURL(url); resolve(cv);
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('The sheet could not be drawn.')); };
+    img.src = url;
+  });
+}
+function canvasBlob(cv, type, q){ return new Promise(function(res, rej){ cv.toBlob(function(b){ if(b) res(b); else rej(new Error('Could not make the image.')); }, type, q); }); }
+function pdfFromJpeg(jpegBytes, w, h){
+  /* one US Letter page holding the sheet as a JPEG */
+  var enc = new TextEncoder(), parts = [], offsets = [], pos = 0;
+  function push(x){ var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); pos += b.length; }
+  function obj(n, body){ offsets[n] = pos; push(n + ' 0 obj\n' + body + '\nendobj\n'); }
+  push('%PDF-1.4\n%âãÏÓ\n');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  offsets[4] = pos;
+  push('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpegBytes.length + ' >>\nstream\n');
+  push(jpegBytes); push('\nendstream\nendobj\n');
+  var content = 'q 612 0 0 792 0 0 cm /Im0 Do Q';
+  obj(5, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+  var xref = pos, s = 'xref\n0 6\n0000000000 65535 f \n';
+  for(var i=1;i<=5;i++) s += ('0000000000' + offsets[i]).slice(-10) + ' 00000 n \n';
+  s += 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+  push(s);
+  return new Blob(parts, {type:'application/pdf'});
+}
+function fileBase(){
+  var d = new Date(), pad = function(n){ return ('0'+n).slice(-2); };
+  return (S.code || 'nocode') + (S.clin ? '_' + S.clin.toLowerCase() : '') + '_fo_plantar_' + (S.mode === 'adjust' ? 'adjust' : 'new') + '_' + d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+}
+function download(blob, name){
+  var a = document.createElement('a'), url = URL.createObjectURL(blob);
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+}
+var exportCanvas = null, shareFile = null;
+function makeFile(kind){
+  if(kind === 'png') return canvasBlob(exportCanvas, 'image/png').then(function(b){ return new File([b], fileBase() + '.png', {type:'image/png'}); });
+  if(kind === 'jpg') return canvasBlob(exportCanvas, 'image/jpeg', 0.92).then(function(b){ return new File([b], fileBase() + '.jpg', {type:'image/jpeg'}); });
+  return canvasBlob(exportCanvas, 'image/jpeg', 0.92).then(function(b){ return b.arrayBuffer(); }).then(function(buf){
+    return new File([pdfFromJpeg(new Uint8Array(buf), 1700, 2200)], fileBase() + '.pdf', {type:'application/pdf'}); });
+}
+function exportProblems(){
+  var p = [];
+  if(!codeOk()) p.push({block:true, text:'Add the patient code first. First initial plus first 3 letters of the last name, letters only.'});
+  if(!clinOk()) p.push({block:true, text:'Add your clinician initials, 2 to 4 letters, so the lab knows who sent this.'});
+  var n = 0, nofix = 0, total = 0;
+  ['R','L'].forEach(function(f){ if(S.side === 'B' || S.side === f) S.feet[f].forEach(function(m){ total++; if(needsAmount(m)) n++; if(S.mode === 'adjust' && !m.fix) nofix++; }); });
+  if(!total) p.push({block:true, text:'There are no marks on the sheet yet.'});
+  if(n) p.push({text: n + (n === 1 ? ' mark has' : ' marks have') + ' no amount. The sheet will print AMOUNT? there.'});
+  var degNoW = 0;
+  ['R','L'].forEach(function(f){ if(S.side === 'B' || S.side === f) S.feet[f].forEach(function(m){ if(isPost(m) && m.unit === 'deg' && (m.val || '').trim() && !isFinite(postValues(m).w)) degNoW++; }); });
+  if(degNoW) p.push({text: degNoW + (degNoW === 1 ? ' post is' : ' posts are') + ' in degrees with no post width, so the sheet cannot show mm or inches for it.'});
+  if(nofix) p.push({text: nofix + (nofix === 1 ? ' mark has' : ' marks have') + ' no fix chosen.'});
+  sheetString();   /* draws the full sheet once, which measures the legend */
+  if(LEG.cut) p.push({block:true, text:'There is more here than one sheet can hold. Shorten the notes, remove a few marks, or export one foot per sheet.'});
+  var hidden = S.side === 'R' ? S.feet.L.length : (S.side === 'L' ? S.feet.R.length : 0);
+  if(hidden) p.push({text:'The ' + (S.side === 'R' ? 'left' : 'right') + ' foot has ' + hidden + (hidden === 1 ? ' mark that is' : ' marks that are') + ' not on this sheet, because the side is set to ' + (S.side === 'R' ? 'Right' : 'Left') + '.'});
+  return p;
+}
+function openExport(){
+  closePanels();
+  var probs = exportProblems(), blocked = probs.some(function(p){return p.block;});
+  if(blocked){
+    toast(probs.filter(function(p){return p.block;})[0].text);
+    if(!codeOk() || !clinOk()){ if(narrow()){ document.body.dataset.open = 'job'; syncChrome(); } document.getElementById(codeOk() ? 'clin' : 'code').focus(); }
+    return;
+  }
+  var w = document.getElementById('exwarn'); w.textContent = '';
+  probs.forEach(function(p){ w.appendChild(H('p', {style:'color:var(--warn);font-weight:600', text:p.text})); });
+  var dlg = document.getElementById('exdlg');
+  document.getElementById('sharebtn').style.display = (navigator.share && navigator.canShare) ? '' : 'none';
+  rasterize().then(function(cv){
+    exportCanvas = cv; shareFile = null;
+    makeFile('jpg').then(function(f){ shareFile = f; }).catch(function(){});
+    var pv = document.getElementById('prev'); pv.classList.remove('fx-feed'); pv.src = cv.toDataURL('image/jpeg', 0.6); void pv.offsetWidth; pv.classList.add('fx-feed');
+    if(!dlg.open) dlg.showModal();
+    coachSync();
+  }).catch(function(e){ toast('Export did not work: ' + e.message); });
+}
+document.getElementById('exdlg').addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-ex]'); if(!b) return;
+  var kind = b.dataset.ex, dlg = document.getElementById('exdlg');
+  if(kind === 'close'){ dlg.close(); return; }
+  if(!exportCanvas) return;
+  if(kind === 'pdf' || kind === 'jpg' || kind === 'png'){
+    makeFile(kind).then(function(f){ download(f, f.name); toast('Saved ' + f.name); }).catch(function(e){ toast('Could not save: ' + e.message); });
+  } else if(kind === 'copy'){
+    if(!(navigator.clipboard && window.ClipboardItem)){ toast('This browser cannot copy images. Use Save JPG instead.'); return; }
+    try{
+      navigator.clipboard.write([new ClipboardItem({'image/png': canvasBlob(exportCanvas, 'image/png')})])
+        .then(function(){ toast('Image copied. Paste it into your email.'); })
+        .catch(function(){ toast('Copy was blocked. Use Save JPG instead.'); });
+    }catch(e){ toast('Copy was blocked. Use Save JPG instead.'); }
+  } else if(kind === 'share'){
+    if(!shareFile){ toast('Still getting the picture ready. Try Share again in a moment.'); return; }
+    try{
+      if(!navigator.canShare({files:[shareFile]})){ toast('This device cannot share files. Use Save JPG instead.'); return; }
+      navigator.share({files:[shareFile], title:'Plantar markup ' + S.code}).catch(function(e){ if(e && e.name !== 'AbortError') toast('Share did not work. Use Save JPG instead.'); });
+    }catch(e){ toast('Share did not work. Use Save JPG instead.'); }
+  }
+});
+
+/* ---------- working file ---------- */
+function saveJob(){
+  var blob = new Blob([JSON.stringify({app:'lab-order-markup', v:1, saved:new Date().toISOString(), state:S}, null, 1)], {type:'application/json'});
+  download(blob, fileBase() + '_working.json'); toast('Working file saved.');
+}
+document.getElementById('jobfile').addEventListener('change', function(ev){
+  var f = ev.target.files[0]; ev.target.value = ''; if(!f) return;
+  if(f.size > 400000){ toast('That file is too big to be a working file.'); return; }
+  var r = new FileReader();
+  r.onload = function(){
+    try{
+      var o = JSON.parse(String(r.result));
+      if(!o || o.app !== 'lab-order-markup' || !o.state) throw new Error('not ours');
+      if(COACH.on) coachEnd();
+      var clin = S.clin; S = cleanState(o.state); S.clin = deviceInitials() || S.clin || clin;   /* the person opening the file is the one sending it */
+      UI.sel = null; UI.foot = S.side === 'L' ? 'L' : 'R'; syncInputs(); commit(); toast('Working file opened.');
+    }catch(e){ toast('That is not a CAST working file.'); }
+  };
+  r.onerror = function(){ toast('The file could not be read.'); };
+  r.readAsText(f);
+});
+
+/* ---------- wiring ---------- */
+var toastT = null;
+function toast(msg){ var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 3400); }
+document.getElementById('modeseg').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if(!b || b.dataset.mode === S.mode) return; S.mode = b.dataset.mode;
+  if(S.mode === 'adjust') ['R','L'].forEach(function(f){ S.feet[f].forEach(function(m){ if(!m.fix && m.k !== 'prob') m.fix = m.act === 'build' ? 'reduce' : 'deepen'; }); });
+  commit(); });
+document.getElementById('sideseg').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if(b) setSide(b.dataset.side); });
+document.getElementById('footseg').addEventListener('click', function(ev){ var b = ev.target.closest('button'); if(!b || b.disabled) return; if(b.dataset.foot === UI.foot && !UI.sel) return; tweenView(function(){ UI.foot = b.dataset.foot; UI.sel = null; }); });
+document.getElementById('undo').addEventListener('click', undo);
+document.getElementById('redo').addEventListener('click', redo);
+document.getElementById('mirror').addEventListener('click', mirrorAll);
+document.getElementById('lmk').addEventListener('click', function(){ UI.landmarks = !UI.landmarks; LS.set(K_PREF, JSON.stringify({landmarks:UI.landmarks})); refresh(); });
+document.getElementById('viewbtn').addEventListener('click', function(){ tweenView(function(){ UI.view = ({foot:'feet', feet:'full', full:'foot'})[UI.view]; }); });
+if(window.ResizeObserver) new ResizeObserver(function(){ fitSheet(); }).observe(document.getElementById('sheetwrap')); else window.addEventListener('resize', fitSheet);
+document.getElementById('exportbtn').addEventListener('click', openExport);
+document.getElementById('savejob').addEventListener('click', saveJob);
+document.getElementById('loadjob').addEventListener('click', function(){ document.getElementById('jobfile').click(); });
+document.getElementById('example').addEventListener('click', loadExample);
+document.getElementById('clearall').addEventListener('click', clearAll);
+function openHelp(first){
+  var d = document.getElementById('helpdlg');
+  document.getElementById('helptitle').textContent = first ? 'Welcome to CAST' : 'Help';
+  d.querySelectorAll('details').forEach(function(x, i){ x.open = (i === 0); });
+  if(!d.open) d.showModal(); d.scrollTop = 0;
+}
+document.getElementById('helpbtn').addEventListener('click', function(){ openHelp(false); });
+document.getElementById('helpbtn2').addEventListener('click', function(){ closePanels(); openHelp(false); });
+document.getElementById('helpok').addEventListener('click', function(){ document.getElementById('helpdlg').close(); });
+document.getElementById('helpok2').addEventListener('click', function(){ document.getElementById('helpdlg').close(); });
+['helpdlg','exdlg'].forEach(function(id){ var d = document.getElementById(id); d.addEventListener('click', function(ev){ if(ev.target === d) d.close(); }); });
+document.getElementById('helpex').addEventListener('click', function(){ if(COACH.on) coachEnd(); var n0 = lastSnap; loadExample(); if(lastSnap !== n0) document.getElementById('helpdlg').close(); });
+document.getElementById('helptour').addEventListener('click', function(){ document.getElementById('helpdlg').close(); coachStart(); });
+document.getElementById('tabs').addEventListener('click', function(ev){
+  var b = ev.target.closest('button'); if(!b) return;
+  if(b.dataset.tab === 'export'){ openExport(); return; }
+  if(document.body.dataset.open === b.dataset.tab) delete document.body.dataset.open; else document.body.dataset.open = b.dataset.tab;
+  syncChrome();
+});
+document.getElementById('clin').addEventListener('paste', function(ev){
+  /* a pasted full name becomes its initials */
+  var t = (ev.clipboardData || window.clipboardData); if(!t) return;
+  ev.preventDefault(); var v = toInitials(t.getData('text')); var e = ev.target; e.value = v; S.clin = v; LS.set(K_CLIN, v); typed('jobclin'); syncChrome();
+});
+['code','invoice','pid','visit','clin','gnote'].forEach(function(k){
+  var e = document.getElementById(k);
+  e.addEventListener('input', function(){
+    var v = e.value;
+    if(k === 'code'){ v = v.toLowerCase().replace(/[^a-z]/g,'').slice(0,4); if(e.value !== v) e.value = v; }
+    if(k === 'clin'){ v = v.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,4); if(e.value !== v) e.value = v; }
+    S[k] = v; if(k === 'clin') LS.set(K_CLIN, v);
+    typed('job' + k);
+  });
+});
+window.addEventListener('beforeunload', function(ev){ if(!SS.ok && (S.feet.R.length || S.feet.L.length)){ ev.preventDefault(); ev.returnValue = ''; } });
+
+
+/* ---------- walkthrough: a sample foot orthotic request, one step at a time ---------- */
+function rMark(k){ return S.feet.R.filter(function(m){ return m.k === k; })[0] || null; }
+function lMark(k){ return S.feet.L.filter(function(m){ return m.k === k; })[0] || null; }
+function selectMark(foot, m){ UI.foot = foot; UI.sel = {foot:foot, id:m.id}; }
+var STEPS = [
+  { t:'This walkthrough marks up the sample request, one step at a time. Do each step yourself, or press Show me and it is done for you.' },
+  { t:'Order type. A device that has not been made yet is a New order. A device that came back for changes is an Adjustment. This one is new, so leave it as it is.', tab:'job', target:'#modeseg' },
+  { t:'The request is for both feet. Choose Bilateral.', tab:'job', target:'#sideseg [data-side="B"]',
+    done:function(){ return S.side === 'B'; }, show:function(){ setSide('B'); } },
+  { t:'Type the patient code: first initial plus the first 3 letters of the last name. For this sample, type jsmi.', tab:'job', target:'#code',
+    done:function(){ return /^[a-z]{4}$/.test(S.code); }, show:function(){ S.code = 'jsmi'; syncInputs(); commit(); } },
+  { t:'Type your clinician initials. They print on the sheet next to the patient code, so the lab knows who sent it. This device remembers them.', tab:'job', target:'#clin',
+    done:function(){ return clinOk(); } },
+  { t:function(){ return 'Add the first mark. Under Reliefs, choose Metatarsal relief.' + (window.matchMedia && window.matchMedia('(hover:hover)').matches ? ' Hold the pointer over it first to see where it will land.' : ' The small foot on the button shows where it will land.'); }, tab:'add', target:'[data-preset="metrel"]',
+    enter:function(){ if(UI.foot !== 'R'){ UI.foot = 'R'; UI.sel = null; } },
+    done:function(){ return !!rMark('metrel'); }, show:function(){ UI.foot = 'R'; addPreset('metrel'); } },
+  { t:'The request says mets 2 and 3. Number 2 is already lit. Tap 3 as well.', tab:'edit', target:'#editor .digits',
+    enter:function(){ var m = rMark('metrel'); if(m) selectMark('R', m); },
+    done:function(){ var m = rMark('metrel'); return !!m && m.digits.join() === '2,3'; },
+    show:function(){ var m = rMark('metrel'); if(!m){ UI.foot = 'R'; addPreset('metrel'); m = rMark('metrel'); } m.digits = [2,3]; m.xf = {tx:0,ty:0,sx:1,sy:1}; selectMark('R', m); commit(); } },
+  { t:'It asks for 6 mm. Press the plus button once, or type 6. The white line shows where 6 sits against the usual 3 to 10 mm.', tab:'edit', target:'#editor .amt',
+    enter:function(){ var m = rMark('metrel'); if(m) selectMark('R', m); },
+    done:function(){ var m = rMark('metrel'); return !!m && m.unit === 'mm' && m.val === '6'; },
+    show:function(){ var m = needMet(); m.unit = 'mm'; m.val = '6'; selectMark('R', m); commit(); } },
+  { t:'Now the arch. Under Build ups, choose Metatarsal arch. It comes in as Moderate, which is what the request asks for.', tab:'add', target:'[data-preset="metarch"]',
+    enter:function(){ if(UI.foot !== 'R'){ UI.foot = 'R'; UI.sel = null; } },
+    done:function(){ return !!rMark('metarch'); }, show:function(){ UI.foot = 'R'; addPreset('metarch'); } },
+  { t:'The ulcer has no ready-made mark, so draw it. Choose Draw a shape, then trace a small circle on the right heel and lift.', tab:'add', target:'#drawtool',
+    enter:function(){ if(UI.foot !== 'R'){ UI.foot = 'R'; UI.sel = null; } },
+    done:function(){ return !!rMark('free'); },
+    show:function(){ needUlcer(); } },
+  { t:'Tell the lab what the shape is. Leave it on Relief, set 4 mm, and add a note such as healing ulcer.', tab:'edit', target:'#editor .amt',
+    enter:function(){ var m = rMark('free'); if(m) selectMark('R', m); },
+    done:function(){ var m = rMark('free'); return !!m && m.act === 'relief' && m.val === '4' && !!(m.note || '').trim(); },
+    show:function(){ var m = needUlcer(); m.act = 'relief'; m.unit = 'mm'; m.val = '4'; if(!(m.note || '').trim()) m.note = 'healing ulcer'; selectMark('R', m); commit(); } },
+  { t:'Both feet get the same reliefs. Press Mirror to other foot and the right foot is copied across, flipped.', target:'#mirror',
+    enter:function(){ if(UI.foot !== 'R' || UI.sel){ UI.foot = 'R'; UI.sel = null; } },
+    done:function(){ return S.feet.L.length >= 2; },
+    show:function(){ needMet(); S.feet.L = S.feet.R.map(cloneMark); S.feet.L.forEach(function(c, i){ fxMark(c.id, i * 90); }); S.side = 'B'; UI.foot = 'R'; UI.sel = null; commit(); } },
+  { t:'The ulcer is only on the right. On the left foot, tap the drawn shape and press Delete.', tab:'edit', target:function(){ return document.getElementById('delmark') ? '#delmark' : '#footseg [data-foot="L"]'; },
+    enter:function(){ var m = lMark('free'); if(m) selectMark('L', m); else { UI.foot = 'L'; UI.sel = null; } },
+    done:function(){ return S.feet.L.length >= 1 && !lMark('free'); },
+    show:function(){ needMet(); S.feet.L = S.feet.R.filter(function(m){ return m.k !== 'free'; }).map(cloneMark); S.side = 'B'; UI.foot = 'L'; UI.sel = null; commit(); } },
+  { t:'Last step. Press Export to see the page the lab gets. From there you can save a PDF or picture, copy it, or share it.', target:function(){ return narrow() ? '#tabs [data-tab="export"]' : '#exportbtn'; },
+    done:function(){ return document.getElementById('exdlg').open; }, show:function(){ openExport(); } },
+  { t:'That is a complete request. Finish takes the practice marks away and puts your own sheet back as you left it. Help has the full guide whenever you need it.', last:true }
+];
+function needMet(){ var m = rMark('metrel'); if(!m){ UI.foot = 'R'; addPreset('metrel'); m = rMark('metrel'); m.digits = [2,3]; } return m; }
+function needUlcer(){
+  var m = rMark('free');
+  if(!m){ UI.foot = 'R'; addMark({k:'free', act:'relief', unit:'mm', val:'', note:'', prob:'', fix:'', pts:[[108,450],[124,432],[148,436],[160,456],[152,480],[128,488],[110,474]], xf:{tx:0,ty:0,sx:1,sy:1}}); m = rMark('free'); }
+  return m;
+}
+function coachStart(){
+  if(COACH.on) coachEnd(true);
+  /* the real sheet and its undo history are put away and come back when the walkthrough ends */
+  COACH.saved = { snap:snapshot(), undo:undoStack.slice(), redo:redoStack.slice() };
+  undoStack.length = 0; redoStack.length = 0;
+  COACH.on = true; COACH.i = 0; COACH.last = null;
+  var clin = S.clin; S = blankState(); S.clin = clin; S.gnote = 'Practice sheet. Not a real patient.';
+  lastSnap = snapshot();
+  UI.sel = null; UI.foot = 'R'; UI.tool = 'select'; UI.ghost = null; UI.view = narrow() ? 'foot' : 'feet';
+  document.getElementById('coach').hidden = false; document.getElementById('coach').classList.remove('showreq');
+  syncInputs(); refresh(); fitSheet();
+}
+function coachEnd(quiet){
+  if(!COACH.on) return;
+  clearTimeout(COACH.timer); COACH.timer = null; COACH.on = false; COACH.last = null;
+  document.getElementById('coach').hidden = true;
+  document.querySelectorAll('.coach-target').forEach(function(e){ e.classList.remove('coach-target'); });
+  var sv = COACH.saved, had = false; COACH.saved = null;
+  if(sv){ try{ S = cleanState(JSON.parse(sv.snap)); }catch(e){ S = blankState(); } undoStack = sv.undo; redoStack = sv.redo; }
+  else { S = blankState(); undoStack = []; redoStack = []; }
+  had = !!(S.feet.R.length || S.feet.L.length || S.code || S.invoice || S.pid || S.gnote);
+  if(!clinOk()) S.clin = deviceInitials() || S.clin;
+  lastSnap = snapshot(); UI.typing = null; saveDraft();
+  UI.sel = null; UI.foot = S.side === 'L' ? 'L' : 'R'; UI.tool = 'select';
+  syncInputs(); refresh(); fitSheet();
+  if(quiet !== true) toast(had ? 'Practice marks cleared. Your sheet is back as you left it.' : 'Practice marks cleared. Ready for a real one.');
+}
+function coachGo(i){
+  clearTimeout(COACH.timer); COACH.timer = null;
+  COACH.i = Math.max(0, Math.min(STEPS.length - 1, i));
+  var st = STEPS[COACH.i];
+  if(st.enter) st.enter();
+  document.getElementById('coach').classList.remove('showreq');
+  if(narrow()){ if(st.tab) document.body.dataset.open = st.tab; else delete document.body.dataset.open; }
+  refresh();
+}
+function coachSync(){
+  var bar = document.getElementById('coach');
+  if(!COACH.on){ if(!bar.hidden) bar.hidden = true; return; }
+  var st = STEPS[COACH.i], done = st.done ? !!st.done() : true;
+  document.getElementById('coach-n').textContent = 'Step ' + (COACH.i + 1) + ' of ' + STEPS.length + '.';
+  document.getElementById('coach-t').textContent = (typeof st.t === 'function' ? st.t() : st.t) + (st.done && done ? ' Done.' : '');
+  var show = document.getElementById('coach-show'), next = document.getElementById('coach-next'), end = document.getElementById('coach-end');
+  show.style.display = (st.show && !done) ? '' : 'none';
+  next.disabled = !done; next.textContent = st.last ? 'Finish' : 'Next';
+  end.style.display = st.last ? 'none' : ''; end.textContent = narrow() ? 'End' : 'End walkthrough';
+  /* point at the control for this step. Panels are rebuilt on every change, so this is re-applied each time. */
+  document.querySelectorAll('.coach-target').forEach(function(e){ e.classList.remove('coach-target'); });
+  var sel = typeof st.target === 'function' ? st.target() : st.target, el = sel ? document.querySelector(sel) : null;
+  if(el && (!done || !st.done)){ el.classList.add('coach-target'); if(COACH.last !== COACH.i && el.scrollIntoView){ try{ el.scrollIntoView({block:'nearest'}); }catch(e){} } }
+  COACH.last = COACH.i;
+  /* a finished step moves on by itself after a beat */
+  if(st.done && done && !st.last && !COACH.timer){
+    var at = COACH.i;
+    var tick = function(){
+      COACH.timer = null; if(!COACH.on || COACH.i !== at) return;
+      var a = document.activeElement, typing = a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(button|checkbox|radio|range|file|date)$/.test(a.type)));
+      if(typing && Date.now() - COACH.typedAt < 2200){ COACH.timer = setTimeout(tick, 500); return; }   /* never pull a box away mid-word */
+      coachGo(at + 1);
+    };
+    COACH.timer = setTimeout(tick, 900);
+  }
+}
+document.getElementById('coach-next').addEventListener('click', function(){ var st = STEPS[COACH.i]; if(st.last){ coachEnd(); return; } coachGo(COACH.i + 1); });
+document.getElementById('coach-show').addEventListener('click', function(){ var st = STEPS[COACH.i]; if(st.show){ if(narrow() && st.tab !== 'edit' && st.tab !== 'job') closePanels(); st.show(); coachSync(); } });
+document.getElementById('coach-end').addEventListener('click', function(){ coachEnd(); });
+document.getElementById('coach-reqbtn').addEventListener('click', function(){ document.getElementById('coach').classList.toggle('showreq'); fitSheet(); });
+
+/* ---------- version badge and update check ---------- */
+var badge = document.getElementById('verbadge');
+badge.textContent = 'v' + BUILD + ' · ' + BUILD_DATE;
+function fetchDeployedBuild(){
+  return fetch(location.pathname + '?_=' + Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http'); return r.text(); })
+    .then(function(t){ var m = t.match(/<meta name="build" content="([^"]+)"/); return m ? m[1] : null; });
+}
+function goToBuild(b){
+  if(COACH.on) coachEnd();
+  SS.set(K_DRAFT, snapshot());
+  var done = function(){ location.replace(location.pathname + '?v=' + encodeURIComponent(b)); };
+  var jobs = [];
+  if('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistration().then(function(r){ return r ? r.update() : null; }).catch(function(){}));
+  if(window.caches) jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf('lomarkup-') === 0; }).map(function(k){ return caches.delete(k); })); }).catch(function(){}));
+  Promise.all(jobs).then(done, done);
+}
+badge.addEventListener('click', function(){
+  toast('Version ' + BUILD + ' (' + BUILD_DATE + '). Checking for an update.');
+  fetchDeployedBuild().then(function(b){
+    if(b && b !== BUILD){ toast('Version ' + b + ' is available. Updating now.'); setTimeout(function(){ goToBuild(b); }, 900); }
+    else toast('You have the newest version (' + BUILD + ').');
+  }).catch(function(){ toast('Could not check for an update. No connection.'); });
+});
+(function buster(){
+  if(location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  fetchDeployedBuild().then(function(b){
+    if(b && b !== BUILD && SS.get('lom.bust') !== b){ SS.set('lom.bust', b); goToBuild(b); }
+  }).catch(function(){});
+})();
+if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+
+/* ---------- boot ---------- */
+(function boot(){
+  var banner = document.getElementById('banner'), msgs = [];
+  if(location.protocol !== 'https:' && location.protocol !== 'http:') msgs.push('This is running from a downloaded file. Open it from its web address so saving, sharing and installing work.');
+  if(!SS.ok) msgs.push('This browser is not keeping your work between reloads. Use Save working file before you close the tab.');
+  if(msgs.length){ banner.textContent = msgs.join(' '); banner.classList.add('show'); }
+  try{ var pf = JSON.parse(LS.get(K_PREF) || '{}'); if(pf && pf.landmarks === false) UI.landmarks = false; }catch(e){}
+  var draft = SS.get(K_DRAFT);
+  if(!draft){ var old = SS.get('lom.draft.v1'); if(old){ draft = old; SS.set(K_DRAFT, old); try{ sessionStorage.removeItem('lom.draft.v1'); }catch(e){} } }   /* a sheet saved by v0.1.x */
+  if(draft){ try{ S = cleanState(JSON.parse(draft)); }catch(e){ S = blankState(); } }
+  var dev = deviceInitials(); if(dev) S.clin = dev;   /* this device's initials win over an older draft */
+  UI.foot = S.side === 'L' ? 'L' : 'R';
+  if(narrow()) UI.view = 'foot';
+  FX.intro = performance.now(); if(!FX.reduce) sheet.classList.add('fx-sheet');
+  lastSnap = snapshot();
+  syncInputs(); refresh();
+  /* logos: header uses the reversed logo, the sheet uses the standard logo */
+  fetch('logo-rev.svg').then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(){
+    var img = new Image(); img.alt = 'Yanke Bionics'; img.onload = function(){ var s = document.getElementById('logoslot'); s.textContent = ''; s.appendChild(img); }; img.src = 'logo-rev.svg';
+  }).catch(function(){});
+  fetch('logo.svg').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
+    var doc = new DOMParser().parseFromString(t, 'image/svg+xml'), root = doc.documentElement;
+    if(!root || root.nodeName.toLowerCase() !== 'svg' || root.querySelector('script, foreignObject')) return;
+    logoNode = document.importNode(root, true); logoNode.removeAttribute('id'); render();
+  }).catch(function(){});
+  if(LS.ok && !LS.get(K_SEEN)){ LS.set(K_SEEN, '1'); try{ openHelp(true); }catch(e){} }
+})();
+</script>
+</body>
+</html>
