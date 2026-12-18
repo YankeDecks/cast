@@ -1,6 +1,6 @@
 # CAST (Clinician Annotated Sketch Tool): roadmap
 
-State: v0.6.0, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
+State: v0.7.0, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
 
 ## What it is
 
@@ -74,6 +74,14 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
 ## Shipped in v0.4.4 (Dec 18 2026)
 - Solid ankle AFO, lateral view: the heel follows the round of the heel instead of coming to a corner (Mot's note).
 - Mot signed off the two devices and straps as good enough to move on (Dec 18 2026).
+
+### v0.7.0 (Dec 18 2026)
+- Footplate length for every AFO (not the CROW): full foot, sulcus length, proximal to the met heads. Side views cut the device at FPCUT (lat 127/95, med 33/69). Unpicked prints FOOTPLATE? and warns. Adjusting the footplate trim around reliefs uses the trim line tools. (Roger)
+- Leg alignment (Roger, Mot): tibia varus/valgus and forward/back, foot inverted/everted and toes up/down, 1 degree steps, max 15. Taps within a second undo as one step. Ankle turn point (PIV) sits just under the malleoli so they go with the tibia. A tipped foot rests on its lowest sole point (tiltLift). A tilted view shrinks about the ground (tiltFit, floor 0.6) so the leg below the knee stays in its column; only the thigh is trimmed. Badge lanes stay at the column edges. A mark dragged across the ankle joins the piece it was dropped on (settlePiece). The leg is cut at the ankle (PIV) along the half-angle line and the upper piece turns; marks whose centre is above the ankle turn with it and drag in their own frame; plumb line and tibia line print. Header prints "Tibia set ...".
+- KAFO: anterior or posterior thigh shell (S.thigh); strap edges per choice (TRIMX kafo / kafoA).
+- CROW: boxy, roomier toe box on the side views and a wider toe box from the front.
+- Header line now "Device: ... Footplate: ... Tibia set ..." and shrinks to fit.
+- Floor reaction AFO: Mot is redrawing it himself in the drawing tool.
 
 ### v0.6.0 (Dec 18 2026)
 - Seven more AFO devices drafted for Mot to correct: Articulated AFO, Dorsi assist (PLS), Semi-rigid, Short solid ankle, Floor reaction AFO, CROW walker, KAFO. Made from his solid ankle and short articulated shapes by dev/build_devices.py; full set in cast-device-shapes.json for the drawing tool.
