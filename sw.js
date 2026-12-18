@@ -1,5 +1,5 @@
 /* CAST service worker. Cache name matches the version badge. */
-var CACHE = 'lomarkup-v0.3.4';
+var CACHE = 'lomarkup-v0.4.3';
 var FILES = ['./', 'index.html', 'fo.html', 'afo.html', 'logo.svg', 'logo-rev.svg', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); }).then(function(){ return self.skipWaiting(); }));

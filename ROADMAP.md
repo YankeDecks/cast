@@ -1,6 +1,6 @@
 # CAST (Clinician Annotated Sketch Tool): roadmap
 
-State: v0.3.4, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
+State: v0.4.3, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
 
 ## What it is
 
@@ -55,11 +55,41 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
   - Help and Export close on a tap outside; Help has a second Close at the bottom. Welcome does not auto-open when storage is blocked.
   - Sheet text is wrapped by measured width, so capitals stay in their column. An amount of 0 counts as missing.
 
+## Live address
+- The app is served from the Yanke GitHub account: https://yankedecks.github.io/cast/ (the drawing tool is at /cast/shapes.html). It is not on Mot's personal account.
+
+## Device shapes, first pass (Dec 18 2026)
+- Mot drew Solid ankle AFO (lateral, medial, posterior) and Short articulated AFO (lateral, anterior, medial, heel cup on posterior). tools: dev/build_devices.py squares them up and fills the missing views; output dev/cast-device-shapes.json.
+- Shared heights (art y): solid ankle top trim 287. Short articulated: calf section top 344, joint ears end 449, foot section ears start 464, posterior edge of calf 433, anterior edge 415, heel cup top 481.
+- Anterior view of the solid ankle is drawn as the shell edges down both sides with the front open. Awaiting Mot's check.
+- Open question to Mot: is the short articulated calf section closed across the front, as his side views suggest?
+- shapes.html v0.1.1: every new shape starts as a Device outline (the second shape used to start as a dashed Trim line).
+
 ## Device shapes builder tool, shapes.html v0.1.0 (Dec 18 2026)
 - Mot's own tool for drawing the device shapes over the leg, not linked from the hub. Lives beside the app at shapes.html with its own version number; it is not in the service worker list.
 - Built from tools/shapes.src.html by tools/build_shapes.py, which takes the leg art from app/afo.html. Rebuild it whenever the leg art changes.
 - Saves cast-device-shapes.json: per device, per view, shapes in the leg art's own coordinates (w by 560), with points and a ready path. That file feeds the AFO device overlay (AFO step 2).
 - Ground line and leg tilt per view are saved in the file. If Mot uses tilt, the AFO tool has to tilt its art the same way.
+
+## Shipped in v0.4.3 (Dec 18 2026)
+- Mot's ruling: the strap's default place is lower, with roughly 1 inch of clearance below the top trim line. The top strap's upper edge now starts one inch (18 art units) under the trim.
+
+## Shipped in v0.4.2 (Dec 18 2026)
+- Mot's rulings: the strap must be shiftable to wherever the clinician wants it on the device; a device comes with its top strap only; a lower strap is an extra that is sometimes requested, never a default.
+- Picking a device adds its top strap (one mark, kept on the lateral view) when the sheet has none. It can be dragged up, down and sideways (kept on the leg), and its length trimmed. An untouched top strap follows a change of device to the new height.
+- A strap placed on one view is echoed on the other three views at the same height, drawn the way it looks from there. One mark, one legend line.
+- Tapping Strap adds an extra strap in the first free height below.
+
+## Shipped in v0.4.1 (Dec 18 2026)
+- Straps redrawn to Mot's correction: a strap does not circle the leg. It anchors on the plastic about half an inch in from the device's front edge, crosses the open front of the limb, passes through a chafe and doubles back on Velcro. Side views draw it from that anchor to the front of the leg with a chafe mark at the anchor; the anterior view draws it across the front; there is no strap on the posterior view. With no device shown, the anchor is assumed 70 percent of the way forward from the back of the leg.
+- Mot's correction, same day: the short articulated top shell is an anterior shell, open at the back so the limb can go in. From behind it is a trough (two side walls), and its strap crosses the back. The bottom shell is right as drawn. Straps now cross whichever side of the device is open at that height (front on the solid ankle and the short's foot section, back on the short's top shell); on the closed side's front or back view only the strap's two ends show.
+- Open question to Mot: which side carries the chafe.
+
+## Shipped in v0.4.0 (Dec 18 2026)
+- AFO device overlay: Device select (none, Solid ankle AFO, Short articulated AFO) draws the device over the leg on all four views, under the marks, mirrored with the leg. The sheet prints "Device shown: name". Shapes come from tools/devices.json (Mot's drawings, squared up); build_afo.py turns them into paths.
+- AFO straps: Strap mark that spans the leg wherever it is dragged, with a declared width of 5/8, 1, 1-1/2 or 2 inch (18 art units per inch). Can be turned for an angled strap. No amount or fix needed. Mot's ruling Dec 18: clinicians place straps and declare the width.
+- What's-new bar lists the two newest items plus a count of earlier ones, so it cannot push the tool off a phone screen.
+- Not built yet: trim line marks, and recording whether a mark is on the limb or on the device. The strap width list is my guess and needs Mot's check.
 
 ## Shipped in v0.3.4 (Dec 18 2026)
 - App icon is now a CAST wordmark (green on pure black, Archivo Black, sized for the maskable safe zone). Same file names, icon-192.png and icon-512.png. Mot's foot icon is kept in tools/ as a backup.

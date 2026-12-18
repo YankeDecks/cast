@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="0.3.4">
+<meta name="build" content="0.4.3">
 <meta name="build-date" content="Dec 18 2026">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a1718">
@@ -216,7 +216,7 @@ body[data-mode=adjust] .top{border-bottom-color:var(--warn)}
   <span class="sp"></span>
   <a class="btn sm" id="hubbtn" href="./">All devices</a>
   <button class="btn sm" id="helpbtn" type="button">Help</button>
-  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.3.4 · Dec 18 2026</button>
+  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.4.3 · Dec 18 2026</button>
 </header>
 <section class="coach" id="coach" hidden aria-label="Walkthrough">
   <div class="coach-req" id="coach-req"><b>Sample request (made up)</b>
@@ -1911,6 +1911,10 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.se
 
 /* ---------- what's new and staying current ---------- */
 var WHATSNEW = [
+  {v:'0.4.3', items:['AFO: the top strap now starts about an inch below the top trim line.']},
+  {v:'0.4.2', items:['AFO: a device now comes with its top strap. Drag it anywhere on the device; it shows on all four views. Tap Strap only for an extra lower one.']},
+  {v:'0.4.1', items:['AFO: straps anchor on the device and cross its open side. The short articulated top shell is open at the back.']},
+  {v:'0.4.0', items:['AFO: show a device over the leg. Pick Solid ankle AFO or Short articulated AFO under Device and it is drawn on all four views.','AFO: straps. Tap Strap, drag it into place and pick its width: 5/8, 1, 1-1/2 or 2 inch.']},
   {v:'0.3.4', items:['The app icon now says CAST, since the app covers more than the foot.']},
   {v:'0.3.3', items:['Home: the Foot orthotic tile shows the letters FO, to match the other devices.']},
   {v:'0.3.2', items:['AFO: the 5th met head mark sits lower and further back on the lateral view.']},
@@ -1939,7 +1943,10 @@ function showNews(){
     if(items.length){
       document.getElementById('news-h').textContent = 'Updated to v' + BUILD + '. New since you last opened CAST:';
       var ul = document.getElementById('news-list'); ul.textContent = '';
-      items.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      /* newest two only, so a long list never pushes the tool off a phone screen */
+      var more = Math.max(0, items.length - 2);
+      items.slice(0, 2).forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      if(more){ var lm = document.createElement('li'); lm.textContent = 'Plus ' + more + (more === 1 ? ' earlier change.' : ' earlier changes.'); ul.appendChild(lm); }
       bar.hidden = false;
     }
   }
