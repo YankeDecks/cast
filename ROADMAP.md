@@ -1,6 +1,6 @@
 # CAST (Clinician Annotated Sketch Tool): roadmap
 
-State: v0.2.1, Dec 15 2026. Hub built. Foot orthotic (plantar) is the first device tool. AFO and KAFO tiles show as Coming. Landmark and preset placement needs a clinician's review.
+State: v0.3.0, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
 
 ## What it is
 
@@ -10,6 +10,7 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
 
 - index.html: the CAST hub (device picker, clinician initials)
 - fo.html: foot orthotic tool (plantar view)
+- afo.html: AFO leg tool. GENERATED from fo.html by tools/build_afo.py (kept with the working files, not in the repo). Change shared behavior in fo.html, then rebuild afo.html. Change leg-only things in the build script.
 - sw.js: offline cache, name must match the version badge
 - manifest.webmanifest, icon-192.png, icon-512.png: install files
 - logo.svg, logo-rev.svg: brand logos, loaded at runtime
@@ -54,6 +55,14 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
   - Help and Export close on a tap outside; Help has a second Close at the bottom. Welcome does not auto-open when storage is blocked.
   - Sheet text is wrapped by measured width, so capitals stay in their column. An amount of 0 counts as missing.
 
+## Shipped in v0.3.0 (Dec 18 2026)
+- AFO leg tool (afo.html). Bare right leg on four views (outside, front, inside, back) traced from four frames of Mot's rotation video. Left leg is the same art mirrored. View buttons and two turn arrows snap between the four (Mot's ruling: snap to 4).
+- Marks belong to the view they were made on. Badges are lettered L lateral, A anterior, M medial, P posterior. The sheet prints all four views and a two column legend.
+- One sheet per leg, matching the right and left lab order copies. No bilateral sheet.
+- Draft mark list per view (Claude's proposal, not yet corrected by Mot): malleoli, navicular, base of 5th, 1st met head, fibular head, tibial crest, instep, Achilles, heel, spot relief, spot build up, and under Fit: More room here, Snug up here.
+- No walkthrough or example in the AFO tool yet. Help is rewritten for it.
+- Hub: AFO tile opens. KAFO still Coming.
+
 ## Shipped in v0.2.1 (Dec 15 2026)
 - Foot control group (from Michael's review): Pronation control (arch support plus heel ring, medial) and Supination control (heel ring). Mild, Moderate or Strong, or mm. Export warns if one foot has both.
 - Every mark turns: round turn handle above the selection, Turn left and Turn right 15 degree buttons, [ and ] keys. Works on drawn shapes. Resize follows the turn. Reset size and turn puts a mark back.
@@ -92,7 +101,10 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
 - Hosting location and rollout approval
 - Presets the lab order has that are not here yet
 - Rotate handle for marks
-- Up the leg: AFO next (fo.html pattern, its own page and diagrams), then KAFO
+- AFO step 2: device overlay toggle over the leg (short articulated and solid ankle first), trim line marks, strap and joint marks. Marks say whether they are on the limb or the device. Trim line presets go past Roger and Sophia before rollout.
+- Mot to correct the AFO landmark spots and the mark list
+- AFO walkthrough
+- KAFO after the AFO (needs leg art that runs higher than mid thigh)
 - Pull shared code (stamp, export, Help, badge) into one file when the second tool is built
 
 ## Known limits (from the Dec 14 2026 break review)
@@ -110,7 +122,7 @@ Added Dec 15 2026:
 
 ## Version bump checklist
 
-1. meta name="build" and meta name="build-date" in index.html AND fo.html (and any new device page)
+1. meta name="build" and meta name="build-date" in index.html AND fo.html, then run tools/build_afo.py so afo.html picks them up
 2. The badge text in each page (it is also rewritten on load from the meta tags)
 3. CACHE in sw.js, and add any new page to FILES
 4. WHATSNEW in every page: add a line for each change a clinician will notice

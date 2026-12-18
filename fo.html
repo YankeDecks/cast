@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="0.2.1">
-<meta name="build-date" content="Dec 15 2026">
+<meta name="build" content="0.3.0">
+<meta name="build-date" content="Dec 18 2026">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a1718">
 <title>Foot orthotic · CAST</title>
@@ -216,7 +216,7 @@ body[data-mode=adjust] .top{border-bottom-color:var(--warn)}
   <span class="sp"></span>
   <a class="btn sm" id="hubbtn" href="./">All devices</a>
   <button class="btn sm" id="helpbtn" type="button">Help</button>
-  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.2.1 · Dec 15 2026</button>
+  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.3.0 · Dec 18 2026</button>
 </header>
 <section class="coach" id="coach" hidden aria-label="Walkthrough">
   <div class="coach-req" id="coach-req"><b>Sample request (made up)</b>
@@ -1680,7 +1680,7 @@ document.getElementById('exdlg').addEventListener('click', function(ev){
 
 /* ---------- working file ---------- */
 function saveJob(){
-  var blob = new Blob([JSON.stringify({app:'lab-order-markup', v:1, saved:new Date().toISOString(), state:S}, null, 1)], {type:'application/json'});
+  var blob = new Blob([JSON.stringify({app:'lab-order-markup', tool:'fo', v:1, saved:new Date().toISOString(), state:S}, null, 1)], {type:'application/json'});
   download(blob, fileBase() + '_working.json'); toast('Working file saved.');
 }
 document.getElementById('jobfile').addEventListener('change', function(ev){
@@ -1691,6 +1691,7 @@ document.getElementById('jobfile').addEventListener('change', function(ev){
     try{
       var o = JSON.parse(String(r.result));
       if(!o || o.app !== 'lab-order-markup' || !o.state) throw new Error('not ours');
+      if(o.tool && o.tool !== 'fo'){ toast('That working file is from another CAST tool. Open it there.'); return; }
       if(COACH.on) coachEnd();
       var clin = S.clin; S = cleanState(o.state); S.clin = deviceInitials() || S.clin || clin;   /* the person opening the file is the one sending it */
       UI.sel = null; UI.foot = S.side === 'L' ? 'L' : 'R'; syncInputs(); commit(); toast('Working file opened.');
@@ -1910,6 +1911,8 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.se
 
 /* ---------- what's new and staying current ---------- */
 var WHATSNEW = [
+  {v:'0.3.0', items:['New tool: AFO. Mark the leg on four views (outside, front, inside, back), one sheet per leg.',
+                     'The AFO device overlay and trim lines are not in yet. They come next.']},
   {v:'0.2.1', items:['Foot orthotic: new Foot control marks. Pronation control (arch support plus heel ring) and Supination control (heel ring).',
                      'Foot orthotic: turn any mark, drawn shapes included, with the round handle above it or the Turn buttons.',
                      'CAST checks for a newer version and asks you to refresh when there is one. This list shows what changed.']},
