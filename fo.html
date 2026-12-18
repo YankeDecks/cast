@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="0.4.3">
+<meta name="build" content="0.5.0">
 <meta name="build-date" content="Dec 18 2026">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a1718">
@@ -151,7 +151,7 @@ dialog#helpdlg{max-height:88vh;overflow:auto}
 @keyframes fxants{to{stroke-dashoffset:-22}}
 @keyframes fxintro{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes fxfeed{from{clip-path:inset(0 0 100% 0);transform:translateY(-16px)}to{clip-path:inset(0 0 0 0);transform:none}}
-@keyframes fxsheet{from{transform:translateY(18px) rotate(-1.2deg);opacity:0}}
+@keyframes fxsheet{from{opacity:0}}
 @keyframes fxpanel{from{transform:translateY(40px);opacity:0}}
 #sheet .fx-draw{stroke-dasharray:100;animation:fxdraw .42s ease-out backwards, fxfill .3s ease-out backwards}
 #sheet .fx-pop{transform-box:fill-box;transform-origin:center;animation:fxpop .26s ease-out backwards}
@@ -216,7 +216,7 @@ body[data-mode=adjust] .top{border-bottom-color:var(--warn)}
   <span class="sp"></span>
   <a class="btn sm" id="hubbtn" href="./">All devices</a>
   <button class="btn sm" id="helpbtn" type="button">Help</button>
-  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.4.3 · Dec 18 2026</button>
+  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.5.0 · Dec 18 2026</button>
 </header>
 <section class="coach" id="coach" hidden aria-label="Walkthrough">
   <div class="coach-req" id="coach-req"><b>Sample request (made up)</b>
@@ -977,8 +977,9 @@ function defs(){
 
 function viewBoxNow(){
   if(UI.view === 'full') return [0, 0, 850, 1100];
-  if(UI.view === 'foot') return UI.foot === 'R' ? [50, 146, 370, 640] : [430, 146, 370, 640];
-  return [30, 146, 790, 640];
+  if(UI.view === 'foot') return UI.foot === 'R' ? [44, 146, 386, 640] : [430, 146, 370, 640];
+  /* the whole width of the sheet, so the lettered badges at the outer edges are never cut off */
+  return [0, 146, 850, 640];
 }
 function fitSheet(vbArg){
   /* size the sheet to its box by hand so it never letterboxes */
@@ -1911,6 +1912,8 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.se
 
 /* ---------- what's new and staying current ---------- */
 var WHATSNEW = [
+  {v:'0.5.0', items:['All four views now fit the screen, so no lettered badge is cut off at the edges, and the sheet no longer tilts when the page opens.','AFO trim lines: draw the new trim line where you want the device cut, or drop an arrow on the edge to move it and say how far.','AFO straps: the chafe is on the medial side and can be flipped to lateral.']},
+  {v:'0.4.4', items:['AFO: the solid ankle device follows the round of the heel on the lateral view.']},
   {v:'0.4.3', items:['AFO: the top strap now starts about an inch below the top trim line.']},
   {v:'0.4.2', items:['AFO: a device now comes with its top strap. Drag it anywhere on the device; it shows on all four views. Tap Strap only for an extra lower one.']},
   {v:'0.4.1', items:['AFO: straps anchor on the device and cross its open side. The short articulated top shell is open at the back.']},

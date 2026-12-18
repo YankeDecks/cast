@@ -1,6 +1,6 @@
 # CAST (Clinician Annotated Sketch Tool): roadmap
 
-State: v0.4.3, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
+State: v0.5.0, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
 
 ## What it is
 
@@ -70,6 +70,21 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
 - Built from tools/shapes.src.html by tools/build_shapes.py, which takes the leg art from app/afo.html. Rebuild it whenever the leg art changes.
 - Saves cast-device-shapes.json: per device, per view, shapes in the leg art's own coordinates (w by 560), with points and a ready path. That file feeds the AFO device overlay (AFO step 2).
 - Ground line and leg tilt per view are saved in the file. If Mot uses tilt, the AFO tool has to tilt its art the same way.
+
+## Shipped in v0.4.4 (Dec 18 2026)
+- Solid ankle AFO, lateral view: the heel follows the round of the heel instead of coming to a corner (Mot's note).
+- Mot signed off the two devices and straps as good enough to move on (Dec 18 2026).
+
+### v0.5.0 (Dec 18 2026)
+- AFO straps: chafe on the medial side by default, flippable to lateral per strap; side views show the chafe loop on the chafe side and a rivet on the other; legend says which side.
+- AFO trim lines: Draw a trim line (open dashed line, no amount) and a Move the trim line arrow (mm or inch, points the way the line should move). Both stay on their own view, carry a problem in Adjustment mode, and have key entries on the sheet.
+- Four-view frame widened to the full sheet so edge badges are never cut off (both tools); foot tool right-foot close-up widened; the page-open tilt is gone (fade only).
+
+## Next up, in the order proposed to Mot
+1. Trim line marks on the device (raise, lower, flare, cut back) and recording whether a mark is on the limb or the device.
+2. More AFO device types, drawn by Mot in shapes.html.
+3. Answers still owed by Mot: which side carries the chafe; the strap widths the lab stocks.
+4. Sign-offs and real-device testing before rollout; KAFO after that.
 
 ## Shipped in v0.4.3 (Dec 18 2026)
 - Mot's ruling: the strap's default place is lower, with roughly 1 inch of clearance below the top trim line. The top strap's upper edge now starts one inch (18 art units) under the trim.
