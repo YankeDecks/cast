@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="0.3.0">
+<meta name="build" content="0.3.1">
 <meta name="build-date" content="Dec 18 2026">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a1718">
@@ -99,7 +99,7 @@ h2{font:900 13px/1.2 "Arial Black",Arial,sans-serif;text-transform:uppercase;let
 <header class="top">
   <span id="logoslot"><span class="wm">YANKE BIONICS</span></span>
   <span class="sp"></span>
-  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.3.0 · Dec 18 2026</button>
+  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.3.1 · Dec 18 2026</button>
 </header>
 <div class="newsbar" id="newsbar" role="status" hidden><div class="nb-t"><b id="news-h">Updated.</b><ul id="news-list"></ul></div><div class="nb-b"><button class="btn sm" id="news-ok" type="button">Got it</button></div></div>
 <div class="newsbar" id="updbar" role="status" hidden><div class="nb-t"><b id="upd-t">A new version is ready.</b></div><div class="nb-b"><button class="btn sm" id="upd-go" type="button">Refresh now</button><button class="btn sm" id="upd-later" type="button">Later</button></div></div>
@@ -253,7 +253,8 @@ if(location.protocol === 'https:' || location.protocol === 'http:'){
 if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 /* ---------- what's new and staying current ---------- */
 var WHATSNEW = [
-  {v:'0.3.0', items:['New tool: AFO. Mark the leg on four views (outside, front, inside, back), one sheet per leg.',
+  {v:'0.3.1', items:['AFO: the views are named Lateral, Anterior, Medial and Posterior. Landmark spots moved to match the leg, and a 5th met head mark is added.']},
+  {v:'0.3.0', items:['New tool: AFO. Mark the leg on four views (lateral, anterior, medial, posterior), one sheet per leg.',
                      'The AFO device overlay and trim lines are not in yet. They come next.']},
   {v:'0.2.1', items:['Foot orthotic: new Foot control marks. Pronation control (arch support plus heel ring) and Supination control (heel ring).',
                      'Foot orthotic: turn any mark, drawn shapes included, with the round handle above it or the Turn buttons.',
@@ -299,7 +300,7 @@ document.addEventListener('visibilitychange', function(){
 window.addEventListener('online', autoCheck);
 var UPD_NOTE = '';
 /* devices and features added since this device last opened CAST get a tag */
-var FEATURES = {fo:'0.2.1', afo:'0.3.0'};   /* last version that added something to each tool */
+var FEATURES = {fo:'0.2.1', afo:'0.3.1'};   /* last version that added something to each tool */
 if(SEEN_AT_LOAD){
   document.querySelectorAll('[data-added]').forEach(function(t){ if(cmpV(t.dataset.added, SEEN_AT_LOAD) > 0){ var tag = document.createElement('span'); tag.className = 'newtag'; tag.textContent = 'NEW'; t.querySelector('.t').appendChild(tag); } });
   document.querySelectorAll('[data-newfor]').forEach(function(t){ if(cmpV(FEATURES[t.dataset.newfor], SEEN_AT_LOAD) > 0) t.hidden = false; });

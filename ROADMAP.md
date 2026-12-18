@@ -1,6 +1,6 @@
 # CAST (Clinician Annotated Sketch Tool): roadmap
 
-State: v0.3.0, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
+State: v0.3.1, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
 
 ## What it is
 
@@ -54,6 +54,10 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
   - Phone step 12 opens Edit mark and rings Delete. Bar is shorter on short screens. Load an example, Open working file and Start over end the walkthrough cleanly.
   - Help and Export close on a tap outside; Help has a second Close at the bottom. Welcome does not auto-open when storage is blocked.
   - Sheet text is wrapped by measured width, so capitals stay in their column. An amount of 0 counts as missing.
+
+## Shipped in v0.3.1 (Dec 18 2026)
+- AFO views renamed to Lateral, Anterior, Medial, Posterior (Mot's ruling). Landmark spots moved to where Mot dragged them: base of 5th and fibular head on lateral; medial malleolus, heel and 1st met head on medial; Achilles, both malleoli and heel on posterior. Added 5th met head relief on lateral.
+- Not yet confirmed by Mot: which side is lateral on the posterior view (built with lateral on the viewer's right for a right leg), and the anterior view spots.
 
 ## Shipped in v0.3.0 (Dec 18 2026)
 - AFO leg tool (afo.html). Bare right leg on four views (outside, front, inside, back) traced from four frames of Mot's rotation video. Left leg is the same art mirrored. View buttons and two turn arrows snap between the four (Mot's ruling: snap to 4).
