@@ -1,6 +1,6 @@
 # CAST (Clinician Annotated Sketch Tool): roadmap
 
-State: v0.5.0, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
+State: v0.6.0, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
 
 ## What it is
 
@@ -74,6 +74,12 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
 ## Shipped in v0.4.4 (Dec 18 2026)
 - Solid ankle AFO, lateral view: the heel follows the round of the heel instead of coming to a corner (Mot's note).
 - Mot signed off the two devices and straps as good enough to move on (Dec 18 2026).
+
+### v0.6.0 (Dec 18 2026)
+- Seven more AFO devices drafted for Mot to correct: Articulated AFO, Dorsi assist (PLS), Semi-rigid, Short solid ankle, Floor reaction AFO, CROW walker, KAFO. Made from his solid ankle and short articulated shapes by dev/build_devices.py; full set in cast-device-shapes.json for the drawing tool.
+- Articulated AFO asks for ankle motion (free motion, 90 degree stop, adjustable stop); the header prints it, a stop shows at the back of the posterior view, export warns if it is not picked.
+- Ankle and knee joints (shape kind joint) draw as white rings.
+- Default top strap sits 1 inch under each device's top trim (KAFO thigh cuff 40, FRO 255, short ones 344, the rest 287). CROW gets no automatic strap (closed clamshell). Picking No device removes an untouched automatic strap. Ankle motion clears when you leave the articulated AFO.
 
 ### v0.5.0 (Dec 18 2026)
 - AFO straps: chafe on the medial side by default, flippable to lateral per strap; side views show the chafe loop on the chafe side and a rivet on the other; legend says which side.
