@@ -1,6 +1,6 @@
 # CAST (Clinician Annotated Sketch Tool): roadmap
 
-State: v0.3.2, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
+State: v0.3.4, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
 
 ## What it is
 
@@ -54,6 +54,18 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
   - Phone step 12 opens Edit mark and rings Delete. Bar is shorter on short screens. Load an example, Open working file and Start over end the walkthrough cleanly.
   - Help and Export close on a tap outside; Help has a second Close at the bottom. Welcome does not auto-open when storage is blocked.
   - Sheet text is wrapped by measured width, so capitals stay in their column. An amount of 0 counts as missing.
+
+## Device shapes builder tool, shapes.html v0.1.0 (Dec 18 2026)
+- Mot's own tool for drawing the device shapes over the leg, not linked from the hub. Lives beside the app at shapes.html with its own version number; it is not in the service worker list.
+- Built from tools/shapes.src.html by tools/build_shapes.py, which takes the leg art from app/afo.html. Rebuild it whenever the leg art changes.
+- Saves cast-device-shapes.json: per device, per view, shapes in the leg art's own coordinates (w by 560), with points and a ready path. That file feeds the AFO device overlay (AFO step 2).
+- Ground line and leg tilt per view are saved in the file. If Mot uses tilt, the AFO tool has to tilt its art the same way.
+
+## Shipped in v0.3.4 (Dec 18 2026)
+- App icon is now a CAST wordmark (green on pure black, Archivo Black, sized for the maskable safe zone). Same file names, icon-192.png and icon-512.png. Mot's foot icon is kept in tools/ as a backup.
+
+## Shipped in v0.3.3 (Dec 18 2026)
+- Hub: Foot orthotic tile shows the letters FO instead of the foot picture (Mot's ruling: lettered tiles for every device). The foot is still the app icon.
 
 ## Shipped in v0.3.2 (Dec 18 2026)
 - AFO lateral view: 5th met head mark moved down and posterior to where Mot placed it (frame 238,744 to 227,750).
