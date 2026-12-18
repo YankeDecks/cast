@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="0.3.1">
+<meta name="build" content="0.3.2">
 <meta name="build-date" content="Dec 18 2026">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a1718">
@@ -99,7 +99,7 @@ h2{font:900 13px/1.2 "Arial Black",Arial,sans-serif;text-transform:uppercase;let
 <header class="top">
   <span id="logoslot"><span class="wm">YANKE BIONICS</span></span>
   <span class="sp"></span>
-  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.3.1 · Dec 18 2026</button>
+  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.3.2 · Dec 18 2026</button>
 </header>
 <div class="newsbar" id="newsbar" role="status" hidden><div class="nb-t"><b id="news-h">Updated.</b><ul id="news-list"></ul></div><div class="nb-b"><button class="btn sm" id="news-ok" type="button">Got it</button></div></div>
 <div class="newsbar" id="updbar" role="status" hidden><div class="nb-t"><b id="upd-t">A new version is ready.</b></div><div class="nb-b"><button class="btn sm" id="upd-go" type="button">Refresh now</button><button class="btn sm" id="upd-later" type="button">Later</button></div></div>
@@ -253,6 +253,7 @@ if(location.protocol === 'https:' || location.protocol === 'http:'){
 if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 /* ---------- what's new and staying current ---------- */
 var WHATSNEW = [
+  {v:'0.3.2', items:['AFO: the 5th met head mark sits lower and further back on the lateral view.']},
   {v:'0.3.1', items:['AFO: the views are named Lateral, Anterior, Medial and Posterior. Landmark spots moved to match the leg, and a 5th met head mark is added.']},
   {v:'0.3.0', items:['New tool: AFO. Mark the leg on four views (lateral, anterior, medial, posterior), one sheet per leg.',
                      'The AFO device overlay and trim lines are not in yet. They come next.']},
