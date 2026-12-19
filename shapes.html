@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="build" content="0.1.0">
+<meta name="build" content="0.1.2">
 <meta name="theme-color" content="#1a1718">
 <title>CAST device shapes</title>
 <link rel="icon" href="icon-192.png">
@@ -87,7 +87,7 @@ details li{margin:5px 0}
   <h1>Device shapes</h1>
   <span class="tag">Builder tool</span>
   <span class="sp"></span>
-  <button class="badge" id="badge" type="button" title="Tap to check for a newer version">v0.1.0 · Dec 18 2026</button>
+  <button class="badge" id="badge" type="button" title="Tap to check for a newer version">v0.1.2 · Dec 18 2026</button>
 </div>
 <div class="bar" id="updbar" hidden><span id="upd-t"></span><button class="btn" id="upd-save" type="button" hidden>Save file first</button><button class="btn go" id="upd-go" type="button">Refresh now</button><button class="btn" id="upd-later" type="button">Later</button></div>
 <div class="warn" id="warn"></div>
@@ -104,7 +104,7 @@ details li{margin:5px 0}
 <script>
 (function(){
 'use strict';
-var BUILD = '0.1.0';
+var BUILD = '0.1.2';
 var VIEWS = ['lat','ant','med','post'];
 var VNAME = {lat:'Lateral', ant:'Anterior', med:'Medial', post:'Posterior'};
 var VLONG = {lat:'LATERAL', ant:'ANTERIOR', med:'MEDIAL', post:'POSTERIOR'};
@@ -374,7 +374,7 @@ function renderSide(){
   h += '<div class="row"><span class="dim" style="flex:1">Ground line</span>' + B('g-nudge', 'Up', {arg:'-0.5'}) + B('g-nudge', 'Down', {arg:'0.5'}) + '</div>';
   h += '<div class="row" style="margin-top:6px"><span class="dim" style="flex:1">Tilt the leg</span>' + B('tilt', 'Left', {arg:'-0.5'}) + '<span class="val">' + L.tilt.toFixed(1) + '&deg;</span>' + B('tilt', 'Right', {arg:'0.5'}) + '</div>';
   h += '<div class="row" style="margin-top:6px">' + B('snap', UI.snap ? 'Snapping is on' : 'Snapping is off', {on:UI.snap, title:'Points snap to the ground line and line up level with the points next to them'}) + B('g-reset', 'Reset ground and tilt') + '</div>';
-  h += '<h2>File</h2><div class="row">' + B('save', 'Save file', {cls:'go'}) + B('open', 'Open file') + B('copy', 'Copy data') + B('pic', 'Save picture') + '</div><p class="dim">The saved file is what goes into CAST. It holds every device and view.</p>';
+  h += '<h2>File</h2><div class="row">' + B('save', 'Save file', {cls:'go'}) + B('open', 'Open file') + B('copy', 'Copy data') + B('pic', 'Save picture') + '</div><div class="row" style="margin-top:8px">' + B('latest', 'Get new devices') + '</div><p class="dim">The saved file is what goes into CAST. It holds every device and view. Get new devices adds any device from the newest drafts that this tool does not have yet, and leaves the ones you have alone.</p>';
   h += '<details id="help"' + (UI.help ? ' open' : '') + '><summary>How this works</summary><ol><li>Pick a device and a view. All four views of the right leg stay on screen; CAST mirrors the shapes for a left leg.</li><li>Curve pen: tap along the edge. The line bends through your points. Tap twice on the last spot to finish. Switch New points to Corner for a sharp turn; two corners in a row make a straight line.</li><li>Freehand: draw it in one stroke, then fix it up with Edit.</li><li>Edit: drag points, drag the whole shape, tap the line to add a point. Pick a point to turn it into a curve or a corner, or delete it.</li><li>Ground: the dashed green line is the floor. Drag its tab or nudge it. With snapping on, a point dropped near the floor lands on it, and a point you drag lines up with the points next to it.</li><li>Tilt the leg only if the foot does not sit flat on the ground line.</li><li>Name each shape and say what it is (outline, trim line, strap, joint, pad). Save the file when a device is done.</li></ol><p class="dim">Keys: Ctrl Z undo, Enter finish, Delete removes the picked point, C curve or corner, 1 to 4 pick a view.</p></details>';
   document.getElementById('side').innerHTML = h;
 }
@@ -455,7 +455,7 @@ svg.addEventListener('pointerdown', function(e){
     if(s.pts.length >= 400){ toast('This line is at its limit of 400 points. Finish it and start another.'); return; }
   } else {
     if(shapes(v).length >= 60){ toast('This view is full at 60 shapes. Delete one first.'); return; }
-    s = {id:uid(), name:nextName(v), kind:shapes(v).length ? 'trim' : 'outline', closed:false, hide:false, pts:[]};
+    s = {id:uid(), name:nextName(v), kind:'outline', closed:false, hide:false, pts:[]};
     shapes(v).push(s); UI.draw = UI.sel = s.id;
   }
   var q = clampPt(v, l); s.pts.push({x:q.x, y:q.y, c:UI.corner}); UI.pt = s.pts.length - 1; UI.hover = null;
@@ -505,7 +505,7 @@ function endPtr(e){
     pts = pts.map(function(p){ return {x:p.x, y:UI.snap && Math.abs(p.y - g) < 3 ? g : p.y, c:false}; });
     if(shapes(a.v).length >= 60){ toast('This view is full at 60 shapes. Delete one first.'); render(); return; }
     if(pts.length > 400) pts = rdp(raw, 4).slice(0, 400).map(function(p){ return {x:p.x, y:p.y, c:false}; });
-    var s = {id:uid(), name:nextName(a.v), kind:shapes(a.v).length ? 'trim' : 'outline', closed:closed && pts.length > 2, hide:false, pts:pts};
+    var s = {id:uid(), name:nextName(a.v), kind:'outline', closed:closed && pts.length > 2, hide:false, pts:pts};
     shapes(a.v).push(s); UI.sel = s.id; UI.pt = null;
   }
   commit();
@@ -561,6 +561,27 @@ var ACT = {
   fit:function(){ fit(); },
   view:function(a){ setView(a); },
   pick:function(a){ finishDraw(true); if(UI.sel === a){ UI.sel = null; } else UI.sel = a; UI.pt = null; render(); },
+  'latest':function(){
+    finishDraw(true);
+    fetch('cast-device-shapes.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(txt){
+      var o = null; try{ o = JSON.parse(txt); }catch(e){ toast('The drafts file is there but could not be read.'); return; }
+      if(!o || o.app !== 'cast-device-shapes' || !Array.isArray(o.devices) || !o.devices.length){ toast('The drafts file is not a device shapes file.'); return; }
+      var inc = cleanState(o), have = {}, ids = {}, added = [], full = [];
+      S.devices.forEach(function(d){ have[d.name.trim().toLowerCase()] = 1; ids[d.id] = 1; VIEWS.forEach(function(v){ d.views[v].forEach(function(x){ ids[x.id] = 1; }); }); });
+      inc.devices.forEach(function(d){
+        if(!d.name.trim()) d.name = 'Device';
+        if(have[d.name.trim().toLowerCase()]) return;
+        if(S.devices.length >= 40){ full.push(d.name); return; }
+        /* a device or shape id already in use gets a new one, so picking and deleting stay separate */
+        if(ids[d.id]) d.id = uid(); ids[d.id] = 1;
+        VIEWS.forEach(function(v){ d.views[v].forEach(function(x){ if(ids[x.id]) x.id = uid(); ids[x.id] = 1; }); });
+        S.devices.push(d); added.push(d.name); have[d.name.trim().toLowerCase()] = 1;
+      });
+      if(!added.length){ toast(full.length ? '40 devices is the limit, so these were not added: ' + full.join(', ') + '.' : 'You already have every device in the newest drafts.'); return; }
+      S.cur = S.devices[S.devices.length - added.length].id; UI.sel = null; UI.pt = null; commit();
+      toast('Added ' + added.length + (added.length === 1 ? ' device: ' : ' devices: ') + added.join(', ') + '.' + (full.length ? ' 40 is the limit, so not added: ' + full.join(', ') + '.' : '') + ' Undo takes them out.');
+    }).catch(function(){ toast('Could not get the drafts. Check that cast-device-shapes.json is in the cast folder and you are online.'); });
+  },
   'dev-new':function(){ if(S.devices.length >= 40){ toast('40 devices is the limit. Delete one first.'); return; } finishDraw(true); var d = blankDevice('New device ' + (S.devices.length + 1)); S.devices.push(d); S.cur = d.id; UI.sel = null; UI.pt = null; commit(); toast('New device added. Give it a name.'); },
   'dev-dup':function(){ if(S.devices.length >= 40){ toast('40 devices is the limit. Delete one first.'); return; } finishDraw(true); var o = JSON.parse(JSON.stringify(dev())); o.id = uid(); o.name = (o.name + ' copy').slice(0, 60); VIEWS.forEach(function(v){ o.views[v].forEach(function(s){ s.id = uid(); }); }); S.devices.push(o); S.cur = o.id; UI.sel = null; UI.pt = null; commit(); toast('Copied. You are now on the copy.'); },
   'dev-del':function(){ if(S.devices.length < 2) return; arm('dev', function(){ finishDraw(true); var id = S.cur; S.devices = S.devices.filter(function(d){ return d.id !== id; }); S.cur = S.devices[0].id; UI.sel = null; UI.pt = null; commit(); toast('Device deleted. Undo brings it back.'); }); },

@@ -1,6 +1,6 @@
 # CAST (Clinician Annotated Sketch Tool): roadmap
 
-State: v0.7.0, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
+State: v0.8.0, Dec 18 2026. Hub, foot orthotic tool, and the AFO leg tool (bare leg, four views). The AFO device overlay and trim lines are next. Landmark and preset placement on both tools needs a clinician's review.
 
 ## What it is
 
@@ -74,6 +74,12 @@ A flat-file web app with a hub. The clinician opens CAST, picks a device, marks 
 ## Shipped in v0.4.4 (Dec 18 2026)
 - Solid ankle AFO, lateral view: the heel follows the round of the heel instead of coming to a corner (Mot's note).
 - Mot signed off the two devices and straps as good enough to move on (Dec 18 2026).
+
+### v0.8.0 (Dec 18 2026)
+- Plantar view ('plant', badge S) on every device: the FO tool's right sole (PL_SIL, PL_LINES, MH, SUL, TOEPAD, TOEFULL copied from fo.html at build time), mirrored for a left leg. FO presets (met relief, toe relief, met arch, toe crest, toe filler, Morton, post, heel and forefoot elevation, poron, pronation and supination control) plus navicular, base of 5th, spot relief and spot build up; trim line tools and drawn shapes. (Mot, Dec 18: clinicians need plantar requests for every device.)
+- The footplate shows on the sole cut at PLCUT (sulcus along the toe crease, proximal just behind the met heads).
+- Layout: while the sole has marks (or is the open view) the four leg views shrink to 0.8 and the sole takes a fifth column; otherwise the sheet is unchanged. The export shows the sole only when it has marks; the layout never changes during a drag; the plantar legend goes in the emptier column.
+- Drawing tool v0.1.2: Get new devices button pulls cast-device-shapes.json from the cast folder and adds only devices whose names it does not have (new ids if any clash). Keep that file in the repo and replace it whenever new drafts ship.
 
 ### v0.7.0 (Dec 18 2026)
 - Footplate length for every AFO (not the CROW): full foot, sulcus length, proximal to the met heads. Side views cut the device at FPCUT (lat 127/95, med 33/69). Unpicked prints FOOTPLATE? and warns. Adjusting the footplate trim around reliefs uses the trim line tools. (Roger)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="0.7.0">
+<meta name="build" content="0.8.0">
 <meta name="build-date" content="Dec 18 2026">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1a1718">
@@ -99,7 +99,7 @@ h2{font:900 13px/1.2 "Arial Black",Arial,sans-serif;text-transform:uppercase;let
 <header class="top">
   <span id="logoslot"><span class="wm">YANKE BIONICS</span></span>
   <span class="sp"></span>
-  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.7.0 · Dec 18 2026</button>
+  <button class="badge" id="verbadge" type="button" title="Tap to check for an update">v0.8.0 · Dec 18 2026</button>
 </header>
 <div class="newsbar" id="newsbar" role="status" hidden><div class="nb-t"><b id="news-h">Updated.</b><ul id="news-list"></ul></div><div class="nb-b"><button class="btn sm" id="news-ok" type="button">Got it</button></div></div>
 <div class="newsbar" id="updbar" role="status" hidden><div class="nb-t"><b id="upd-t">A new version is ready.</b></div><div class="nb-b"><button class="btn sm" id="upd-go" type="button">Refresh now</button><button class="btn sm" id="upd-later" type="button">Later</button></div></div>
@@ -253,6 +253,7 @@ if(location.protocol === 'https:' || location.protocol === 'http:'){
 if('serviceWorker' in navigator && location.protocol === 'https:'){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
 /* ---------- what's new and staying current ---------- */
 var WHATSNEW = [
+  {v:'0.8.0', items:['Plantar view for every device: the sole from the foot tool, with the footplate cut to length. Met pads, reliefs, posts, shapes and trim lines go there.','It prints as a fifth view only when it has marks.']},
   {v:'0.7.0', items:['Footplate length on every AFO, cut to match on the side views.','Tip the tibia and the foot at the ankle. KAFO thigh shell choice. Roomier CROW toe box.']},
   {v:'0.6.0', items:['AFO devices: articulated AFO (pick free motion, 90 degree stop or adjustable stop), dorsi assist (PLS), semi-rigid, short solid ankle, floor reaction AFO, CROW walker and KAFO.','Ankle and knee joints show as white rings on the device.']},
   {v:'0.5.0', items:['All four views now fit the screen, so no lettered badge is cut off at the edges, and the sheet no longer tilts when the page opens.','AFO trim lines: draw the new trim line where you want the device cut, or drop an arrow on the edge to move it and say how far.','AFO straps: the chafe is on the medial side and can be flipped to lateral.']},
@@ -314,7 +315,7 @@ document.addEventListener('visibilitychange', function(){
 window.addEventListener('online', autoCheck);
 var UPD_NOTE = '';
 /* devices and features added since this device last opened CAST get a tag */
-var FEATURES = {fo:'0.2.1', afo:'0.7.0'};   /* last version that added something to each tool */
+var FEATURES = {fo:'0.2.1', afo:'0.8.0'};   /* last version that added something to each tool */
 if(SEEN_AT_LOAD){
   document.querySelectorAll('[data-added]').forEach(function(t){ if(cmpV(t.dataset.added, SEEN_AT_LOAD) > 0){ var tag = document.createElement('span'); tag.className = 'newtag'; tag.textContent = 'NEW'; t.querySelector('.t').appendChild(tag); } });
   document.querySelectorAll('[data-newfor]').forEach(function(t){ if(cmpV(FEATURES[t.dataset.newfor], SEEN_AT_LOAD) > 0) t.hidden = false; });
